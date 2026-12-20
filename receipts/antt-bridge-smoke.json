@@ -44,8 +44,10 @@
           {
             "errors": [
               {
+                "column": 7,
                 "end": 66,
                 "kind": "Scope",
+                "line": 5,
                 "message": "`no_such_name` is not in scope",
                 "start": 54
               }
@@ -137,6 +139,39 @@
         "module": "M",
         "stopped": null,
         "verdict": "rejected"
+      }
+    },
+    "examples/hole.antt --allow-holes": {
+      "exit": 0,
+      "report": {
+        "accepted": true,
+        "axioms": [],
+        "declarations": [
+          {
+            "errors": [],
+            "goals": 0,
+            "name": "\u2115",
+            "obligations": 0,
+            "status": "admitted"
+          },
+          {
+            "errors": [],
+            "goals": 0,
+            "name": "add",
+            "obligations": 0,
+            "status": "admitted"
+          },
+          {
+            "errors": [],
+            "goals": 1,
+            "name": "two_plus_two",
+            "obligations": 0,
+            "status": "has-holes"
+          }
+        ],
+        "module": "M",
+        "stopped": null,
+        "verdict": "accepted-with-holes"
       }
     }
   }

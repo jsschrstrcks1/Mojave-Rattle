@@ -1,11 +1,11 @@
 //! CLI wrapper around `antt-bridge` (in-process AnTT surface checker).
 
-use antt_bridge::{check_surface_with_modules, VerificationReceipt};
+use antt_bridge::{check_surface_with_config, CheckConfig, VerificationReceipt};
 use std::fs;
 use std::process::ExitCode;
 
 fn usage() -> ExitCode {
-    eprintln!("usage: antt-bridge check FILE [--module NAME] [--lib MODULE=FILE]... [--receipt FILE]");
+    eprintln!("usage: antt-bridge check FILE [--module NAME] [--lib MODULE=FILE]... [--allow-holes] [--receipt FILE]");
     ExitCode::from(2)
 }
 
@@ -21,8 +21,10 @@ fn main() -> ExitCode {
     let mut module = "M".to_string();
     let mut libs: Vec<(String, String)> = Vec::new();
     let mut receipt_path: Option<String> = None;
+    let mut allow_holes = false;
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--allow-holes" => allow_holes = true,
             "--module" => {
                 let Some(value) = args.next() else {
                     return usage();
@@ -66,7 +68,12 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    let report = check_surface_with_modules(&source, &module, &libs);
+    let report = check_surface_with_config(
+        &source,
+        &module,
+        &libs,
+        CheckConfig { allow_holes },
+    );
     let json = serde_json::to_string_pretty(&report.to_json())
         .expect("report JSON serializes");
     println!("{json}");

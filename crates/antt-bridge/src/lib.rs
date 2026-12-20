@@ -11,22 +11,40 @@ use antt_terms::with_large_stack;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
-/// One elaborator/kernel diagnostic with its byte span in the input text.
+/// One elaborator/kernel diagnostic with its byte span and 1-based line/column.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Diagnostic {
     pub kind: String,
     pub message: String,
     pub start: u32,
     pub end: u32,
+    pub line: u32,
+    pub column: u32,
+}
+
+fn line_col(source: &str, byte: u32) -> (u32, u32) {
+    let end = (byte as usize).min(source.len());
+    let mut line = 1u32;
+    let mut line_start = 0usize;
+    for (i, b) in source.as_bytes()[..end].iter().enumerate() {
+        if *b == b'\n' {
+            line += 1;
+            line_start = i + 1;
+        }
+    }
+    (line, (end - line_start) as u32 + 1)
 }
 
 impl Diagnostic {
-    fn from_error(e: &ElabError) -> Self {
+    fn from_error(e: &ElabError, source: &str) -> Self {
+        let (line, column) = line_col(source, e.span.start);
         Diagnostic {
             kind: e.kind.name(),
             message: e.message.finding(),
             start: e.span.start,
             end: e.span.end,
+            line,
+            column,
         }
     }
 
@@ -36,6 +54,8 @@ impl Diagnostic {
             "message": self.message,
             "start": self.start,
             "end": self.end,
+            "line": self.line,
+            "column": self.column,
         })
     }
 }
@@ -162,6 +182,14 @@ impl VerificationReceipt {
     }
 }
 
+/// Options for a bridge check.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct CheckConfig {
+    /// Accept declarations whose signatures check but whose bodies have holes
+    /// (AnTT's `--allow-holes`); verdict becomes `accepted-with-holes`.
+    pub allow_holes: bool,
+}
+
 /// Check AnTT surface-language `source` as module `module` (e.g. `"M"`).
 ///
 /// Runs on AnTT's large-stack worker thread, as AnTT requires for elaboration and
@@ -177,6 +205,16 @@ pub fn check_surface_with_modules(
     module: &str,
     modules: &[(String, String)],
 ) -> CheckReport {
+    check_surface_with_config(source, module, modules, CheckConfig::default())
+}
+
+/// Check with explicit config (`allow_holes`).
+pub fn check_surface_with_config(
+    source: &str,
+    module: &str,
+    modules: &[(String, String)],
+    config: CheckConfig,
+) -> CheckReport {
     let source = source.to_owned();
     let module = module.to_owned();
     let modules: Map<String, String> = modules
@@ -184,16 +222,20 @@ pub fn check_surface_with_modules(
         .map(|(name, text)| (name.clone(), text.clone()))
         .collect();
     with_large_stack(move |stack| {
-        let opts = CheckOptions::on(stack);
+        let opts = CheckOptions {
+            allow_holes: config.allow_holes,
+            ..CheckOptions::on(stack)
+        };
         let mut files = MemoryModules(modules);
         let checked = check_with(&source, &module, &mut files, opts);
 
         let stopped = checked
             .stopped
             .as_ref()
-            .map(Diagnostic::from_error);
+            .map(|e| Diagnostic::from_error(e, &source));
 
         let mut accepted = stopped.is_none();
+        let mut any_holes = false;
         let mut axioms = Vec::new();
         let declarations = checked
             .decls
@@ -202,12 +244,17 @@ pub fn check_surface_with_modules(
                 match d.status {
                     Status::Admitted => {}
                     Status::Axiom => axioms.push(d.name.clone()),
+                    Status::HasHoles if config.allow_holes => any_holes = true,
                     _ => accepted = false,
                 }
                 Declaration {
                     name: d.name.clone(),
                     status: d.status.name().to_string(),
-                    errors: d.errors.iter().map(Diagnostic::from_error).collect(),
+                    errors: d
+                        .errors
+                        .iter()
+                        .map(|e| Diagnostic::from_error(e, &source))
+                        .collect(),
                     goals: d.goals.len(),
                     obligations: d.obligations.len(),
                 }
@@ -216,6 +263,8 @@ pub fn check_surface_with_modules(
 
         let verdict = if !accepted {
             "rejected"
+        } else if any_holes {
+            "accepted-with-holes"
         } else if axioms.is_empty() {
             "accepted"
         } else {
@@ -305,6 +354,30 @@ two_plus_two = Prim.refl
         let thm = r.declarations.iter().find(|d| d.name == "thm").expect("thm declaration");
         assert_eq!(thm.status, "has-holes");
         assert_eq!(thm.goals, 1);
+
+        let allowed = check_surface_with_config(
+            &src,
+            "M",
+            &[],
+            CheckConfig { allow_holes: true },
+        );
+        assert!(allowed.accepted, "report: {}", allowed.to_json());
+        assert_eq!(allowed.verdict, "accepted-with-holes");
+        let thm = allowed.declarations.iter().find(|d| d.name == "thm").expect("thm declaration");
+        assert_eq!(thm.status, "has-holes");
+        assert_eq!(thm.goals, 1);
+    }
+
+    #[test]
+    fn diagnostics_carry_line_and_column() {
+        let r = check_surface(INVALID_SCOPE, "M");
+        let diag = &r.diagnostics()[0];
+        assert_eq!(diag.kind, "Scope");
+        assert_eq!(diag.line, 5);
+        assert_eq!(diag.column, 7);
+        let json = r.to_json();
+        assert_eq!(json["declarations"][1]["errors"][0]["line"], 5);
+        assert_eq!(json["declarations"][1]["errors"][0]["column"], 7);
     }
 
     #[test]
