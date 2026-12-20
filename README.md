@@ -32,7 +32,7 @@ per folder).
 - **Rust bridge (`crates/antt-bridge`): PASS natively.** Links `antt-elab` and `antt-terms` directly
   (no shell-out to the `antt` executable) and checks surface-language source in memory via
   `check_with` on AnTT's large-stack worker, including in-memory multi-module imports
-  (`from lib.Base use ...`) and open-goal reporting. `cargo test -p antt-bridge` → 6 passed;
+  (`from lib.Base use ...`) and open-goal reporting. `cargo test -p antt-bridge` → 7 passed;
   CLI smoke: `valid.antt` and `theorem.antt` exit 0 (`accepted`), `app.antt` (with
   `--lib lib.Base=...`) exits 0, `invalid.antt` exits 1 (Scope error with line/column),
   `hole.antt` exits 1 with `has-holes`/`goals: 1`, and `hole.antt --allow-holes` exits 0 with
@@ -51,6 +51,8 @@ per folder).
   `check_surface_with_config(..., CheckConfig { allow_holes }) -> CheckReport`, with `Diagnostic`
   (byte span plus 1-based line/column), `Declaration`, `CheckReport::to_json()`, and `diagnostics()`.
   Declaration statuses include `has-holes` with `goals` count for unfinished proofs.
+- Receipts: `VerificationReceipt::from_check` and `verify_receipt_json` recompute and require an
+  exact field match, refusing edited source, report, or receipt.
 - CLI: `antt-bridge check FILE [--module NAME] [--lib MODULE=FILE]... [--allow-holes] [--receipt FILE]`
   prints a JSON report and exits 0 (accepted / accepted-with-holes / accepted-with-axioms),
   1 (rejected), 2 (usage/read error); `--receipt` also writes a digest-bound

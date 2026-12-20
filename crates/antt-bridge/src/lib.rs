@@ -182,6 +182,37 @@ impl VerificationReceipt {
     }
 }
 
+/// Verify a serialized receipt against the checked source and report.
+///
+/// Recomputes the expected receipt and requires an exact field match, so any edit to the
+/// source, the report, or the receipt is refused.
+pub fn verify_receipt_json(
+    receipt_json: &str,
+    source: &str,
+    module: &str,
+    report: &CheckReport,
+) -> Result<(), String> {
+    let actual: Value =
+        serde_json::from_str(receipt_json).map_err(|err| format!("invalid receipt JSON: {err}"))?;
+    let expected = VerificationReceipt::from_check(source, module, report).to_json();
+    if actual == expected {
+        return Ok(());
+    }
+    if let (Some(actual_obj), Some(expected_obj)) = (actual.as_object(), expected.as_object()) {
+        for (key, expected_value) in expected_obj {
+            if actual_obj.get(key) != Some(expected_value) {
+                return Err(format!("receipt field `{key}` mismatch"));
+            }
+        }
+        for key in actual_obj.keys() {
+            if !expected_obj.contains_key(key) {
+                return Err(format!("unexpected receipt field `{key}`"));
+            }
+        }
+    }
+    Err("receipt does not match the checked source and report".to_string())
+}
+
 /// Options for a bridge check.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct CheckConfig {
@@ -394,5 +425,27 @@ two_plus_two = Prim.refl
         assert_eq!(a.schema, "mojave-rattle-verification-receipt-v1");
         let c = VerificationReceipt::from_check(&format!("{VALID}\n-- changed\n"), "M", &check_surface(&format!("{VALID}\n-- changed\n"), "M"));
         assert_ne!(a.source_sha256, c.source_sha256);
+    }
+
+    #[test]
+    fn receipt_verification_detects_tampering() {
+        let report = check_surface(VALID, "M");
+        let receipt = VerificationReceipt::from_check(VALID, "M", &report);
+        let json = receipt.to_json().to_string();
+
+        assert_eq!(verify_receipt_json(&json, VALID, "M", &report), Ok(()));
+
+        // Edited source no longer matches the receipt.
+        let changed = format!("{VALID}\n-- changed\n");
+        let changed_report = check_surface(&changed, "M");
+        assert!(verify_receipt_json(&json, &changed, "M", &changed_report).is_err());
+
+        // Edited receipt field is refused.
+        let mut tampered = receipt.to_json();
+        tampered["verdict"] = json!("accepted-with-holes");
+        assert_eq!(
+            verify_receipt_json(&tampered.to_string(), VALID, "M", &report),
+            Err("receipt field `verdict` mismatch".to_string())
+        );
     }
 }
