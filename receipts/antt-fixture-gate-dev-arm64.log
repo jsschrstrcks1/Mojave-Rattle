@@ -1,0 +1,19 @@
+    Finished `test` profile [optimized] target(s) in 0.23s
+     Running tests/fixture_gate.rs (target/debug/build/antt/f3134dc1030f50e7/out/fixture_gate-f3134dc1030f50e7)
+
+running 11 tests
+test for_each_kind_of_note_that_the_fixtures_draw_there_is_one_that_draws_it ... ok
+test fixtures_pass_under_the_largest_step_limit ... ok
+test native_text_library_gate ... ok
+test the_bytes_of_a_text_are_those_that_rust_gives ... ok
+test library_gate ... ok
+test native_library_gate ... ok
+test an_item_loaded_from_the_cache_has_the_graph_that_was_elaborated ... ok
+test the_advice_at_a_native_operation_is_what_the_library_runs ... ok
+test fixture_gate ... ok
+test native_fixture_gate ... ok
+test surface_fixture_gate has been running for over 60 seconds
+test surface_fixture_gate ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 90.01s
+

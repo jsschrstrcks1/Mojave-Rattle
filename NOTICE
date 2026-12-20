@@ -1,0 +1,11 @@
+Mojave-Rattle
+Copyright 2026 the Mojave-Rattle contributors
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository vendors unmodified source from Anthropic PBC's Rattle repository
+(https://github.com/anthropics/rattle), commit
+3237c1496bb7566637d2bacf51c67d8c984d4e56 ("Initial release"), under `vendor/antt/`.
+That source is licensed under the Apache License, Version 2.0. See
+`vendor/antt/LICENSE` and `vendor/antt/NOTICE.md` for upstream notices and the
+third-party attributions that apply to the vendored tree.

@@ -1,0 +1,44 @@
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.0
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.11
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling antt-matches v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-matches)
+   Compiling antt-elab v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-elab)
+   Compiling antt-meter v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-meter)
+   Compiling antt v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt)
+   Compiling cc v1.4.3
+   Compiling num-traits v0.2.19
+   Compiling libmimalloc-sys v0.1.49
+   Compiling antt-appendvec v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-appendvec)
+   Compiling antt-process-sys v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-process-sys)
+   Compiling antt-bytes v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-bytes)
+   Compiling antt-terms v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-terms)
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.6
+   Compiling antt-ide v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-ide)
+   Compiling antt-values v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-values)
+   Compiling antt-judge v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/kernels/judge)
+   Compiling antt-formats v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-formats)
+   Compiling antt-lsp v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-lsp)
+   Compiling mimalloc v0.1.52
+   Compiling antt-tree v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-tree)
+   Compiling antt-text v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-text)
+   Compiling antt-refiner v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-refiner)
+   Compiling antt-native v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-native)
+   Compiling antt-tactics v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-tactics)
+   Compiling antt-cli v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-cli)
+    Finished `test` profile [optimized] target(s) in 4m 27s
+     Running tests/fixture_gate.rs (target/debug/build/antt/f3134dc1030f50e7/out/fixture_gate-f3134dc1030f50e7)
+
+running 3 tests
+test native_text_library_gate ... ok
+test library_gate ... ok
+test native_library_gate ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 2.52s
+

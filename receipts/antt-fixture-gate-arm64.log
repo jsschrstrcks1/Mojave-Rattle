@@ -1,0 +1,51 @@
+   Compiling antt-elab v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-elab)
+   Compiling antt-tree v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-tree)
+   Compiling antt-appendvec v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-appendvec)
+   Compiling antt-bytes v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-bytes)
+   Compiling antt-terms v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-terms)
+   Compiling antt-ide v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-ide)
+   Compiling antt-formats v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-formats)
+   Compiling antt-lsp v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-lsp)
+   Compiling antt-refiner v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-refiner)
+   Compiling antt-text v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-text)
+   Compiling antt-native v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-native)
+   Compiling antt-tactics v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-tactics)
+   Compiling antt-cli v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt-cli)
+   Compiling antt v0.0.0 (/Users/<user>/Mojave-Rattle/vendor/antt/crates/antt)
+    Finished `release` profile [optimized] target(s) in 22m 34s
+     Running tests/fixture_gate.rs (target/release/build/antt/589f609813e69599/out/fixture_gate-589f609813e69599)
+
+running 11 tests
+test native_library_gate ... FAILED
+test library_gate ... FAILED
+test for_each_kind_of_note_that_the_fixtures_draw_there_is_one_that_draws_it ... ok
+test fixtures_pass_under_the_largest_step_limit ... ok
+test native_text_library_gate ... ok
+test the_bytes_of_a_text_are_those_that_rust_gives ... ok
+test an_item_loaded_from_the_cache_has_the_graph_that_was_elaborated ... ok
+test the_advice_at_a_native_operation_is_what_the_library_runs ... ok
+test fixture_gate ... ok
+test native_fixture_gate ... ok
+test surface_fixture_gate ... ok
+
+failures:
+
+---- native_library_gate stdout ----
+
+thread 'native_library_gate' (2635501) panicked at crates/antt/tests/fixture_gate.rs:979:9:
+run this gate with debug assertions on, as plain `cargo test` does: without them the kernel does not check again what it derives for a data declaration
+
+---- library_gate stdout ----
+
+thread 'library_gate' (2635496) panicked at crates/antt/tests/fixture_gate.rs:1255:9:
+run this gate with debug assertions on, as plain `cargo test` does: without them the kernel does not check again what it derives for a data declaration
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    library_gate
+    native_library_gate
+
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 54.00s
+
+error: test failed, to rerun pass `-p antt --test fixture_gate`

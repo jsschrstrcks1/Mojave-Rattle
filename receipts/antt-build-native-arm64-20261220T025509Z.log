@@ -1,0 +1,57 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded autocfg v1.5.0
+  Downloaded itoa v1.0.18
+  Downloaded mimalloc v0.1.52
+  Downloaded shlex v2.0.1
+  Downloaded num-integer v0.1.47
+  Downloaded zmij v1.0.23
+  Downloaded find-msvc-tools v0.1.11
+  Downloaded num-traits v0.2.19
+  Downloaded serde_core v1.0.229
+  Downloaded memchr v2.8.3
+  Downloaded cc v1.4.3
+  Downloaded num-bigint v0.4.6
+  Downloaded serde_json v1.0.151
+  Downloaded libmimalloc-sys v0.1.49
+  Downloaded libc v0.2.189
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.0
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.11
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling antt-matches v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-matches)
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling antt-proved-store v0.0.0 (<scratchpad>/antt-probe/antt/kernels/proved/store)
+   Compiling antt-meter v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-meter)
+   Compiling antt-elab v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-elab)
+   Compiling antt-core v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-core)
+   Compiling cc v1.4.3
+   Compiling antt v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt)
+   Compiling num-traits v0.2.19
+   Compiling libmimalloc-sys v0.1.49
+   Compiling antt-appendvec v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-appendvec)
+   Compiling antt-process-sys v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-process-sys)
+   Compiling antt-bytes v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-bytes)
+   Compiling antt-terms v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-terms)
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.6
+   Compiling antt-ide v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-ide)
+   Compiling antt-values v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-values)
+   Compiling antt-judge v0.0.0 (<scratchpad>/antt-probe/antt/kernels/judge)
+   Compiling antt-proved-wide v0.0.0 (<scratchpad>/antt-probe/antt/kernels/proved/wide)
+   Compiling antt-proved-kernel v0.0.0 (<scratchpad>/antt-probe/antt/kernels/proved/kernel)
+   Compiling antt-formats v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-formats)
+   Compiling antt-lsp v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-lsp)
+   Compiling antt-text v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-text)
+   Compiling antt-tree v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-tree)
+   Compiling antt-proved v0.0.0 (<scratchpad>/antt-probe/antt/kernels/proved)
+   Compiling mimalloc v0.1.52
+   Compiling antt-refiner v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-refiner)
+   Compiling antt-native v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-native)
+   Compiling antt-tactics v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-tactics)
+   Compiling antt-cli v0.0.0 (<scratchpad>/antt-probe/antt/crates/antt-cli)
+    Finished `release` profile [optimized] target(s) in 25m 10s

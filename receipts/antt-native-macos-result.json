@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-20",
+  "host": {
+    "arch": "arm64",
+    "cpu": "Apple M4 Max",
+    "os": "macOS 27.0",
+    "memory_gib": 36
+  },
+  "toolchain": {
+    "rustc": "1.100.1 (Homebrew stable)",
+    "cargo": "1.100.1",
+    "cc": "Apple clang 21.0.0"
+  },
+  "upstream": {
+    "repo": "https://github.com/anthropics/rattle",
+    "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "vendored": "vendor/antt (sparse antt/, excluding antt/mathlib and antt/bench)"
+  },
+  "build": {
+    "command": "cargo build --release -p antt -p antt-core",
+    "exit": 0,
+    "duration": "25m10s",
+    "artifacts": {
+      "antt": {"type": "Mach-O 64-bit executable arm64", "sha256": "f46e2fc33268c65d024acdcb9069a09a8112eb0b0dbb9280ce4428eb5ed19af0"},
+      "antt-core": {"type": "Mach-O 64-bit executable arm64", "sha256": "7c3dd1ea974060a71f9a408b494b0eead101b3ced7d12e394b0ad1d7b8221344"}
+    }
+  },
+  "fixture_gate": {
+    "release_run": {
+      "command": "cargo test --release -p antt --test fixture_gate",
+      "result": "9 passed; 2 failed",
+      "failures": ["library_gate", "native_library_gate"],
+      "cause": "Both gates assert at startup that debug assertions are on ('run this gate with debug assertions on, as plain cargo test does'); release profile disables debug assertions. Not a platform failure.",
+      "passed": ["fixture_gate", "surface_fixture_gate", "native_fixture_gate", "fixtures_pass_under_the_largest_step_limit", "native_text_library_gate", "the_bytes_of_a_text_are_those_that_rust_gives", "for_each_kind_of_note_that_the_fixtures_draw_there_is_one_that_draws_it", "an_item_loaded_from_the_cache_has_the_graph_that_was_elaborated", "the_advice_at_a_native_operation_is_what_the_library_runs"]
+    },
+    "dev_profile_run": {
+      "command": "cargo test -p antt --test fixture_gate",
+      "result": "11 passed; 0 failed; 90.01s",
+      "profile": "test (opt-level=1, debug=0, debug-assertions on)"
+    }
+  },
+  "not_run": [
+    "full devloop.sh gate",
+    "Rattle compiler bootstrap (bootstrap.sh, x86-64 Linux target)",
+    "antt/mathlib fixtures (excluded from sparse checkout)"
+  ]
+}
