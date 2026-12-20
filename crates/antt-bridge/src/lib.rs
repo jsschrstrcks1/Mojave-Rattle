@@ -103,11 +103,25 @@ impl CheckReport {
 /// Runs on AnTT's large-stack worker thread, as AnTT requires for elaboration and
 /// kernel checking. No filesystem, cache directory, plugin, or external process is used.
 pub fn check_surface(source: &str, module: &str) -> CheckReport {
+    check_surface_with_modules(source, module, &[])
+}
+
+/// Check `source` as `module`, resolving `from <module> use ...` imports from
+/// `modules` (name -> source text) entirely in memory.
+pub fn check_surface_with_modules(
+    source: &str,
+    module: &str,
+    modules: &[(String, String)],
+) -> CheckReport {
     let source = source.to_owned();
     let module = module.to_owned();
+    let modules: Map<String, String> = modules
+        .iter()
+        .map(|(name, text)| (name.clone(), text.clone()))
+        .collect();
     with_large_stack(move |stack| {
         let opts = CheckOptions::on(stack);
-        let mut files = MemoryModules(Map::default());
+        let mut files = MemoryModules(modules);
         let checked = check_with(&source, &module, &mut files, opts);
 
         let stopped = checked
@@ -192,5 +206,40 @@ bad = no_such_name
         assert!(!r.accepted);
         assert_eq!(r.verdict, "rejected");
         assert!(!r.diagnostics().is_empty(), "expected a diagnostic");
+    }
+
+    const BASE_MODULE: &str = "\
+pub data ℕ : Type 0 where
+  zero : ℕ
+  suc : ℕ → ℕ
+
+abbrev pub plus_two : ℕ → ℕ
+plus_two n = suc (suc n)
+";
+
+    const APP_MODULE: &str = "\
+from lib.Base use ℕ, zero, suc, plus_two
+
+abbrev two_plus_two : Prim.Id ℕ (plus_two (suc (suc zero))) (suc (suc (suc (suc zero))))
+two_plus_two = Prim.refl
+";
+
+    #[test]
+    fn checks_multi_module_import_in_memory() {
+        let modules = vec![("lib.Base".to_string(), BASE_MODULE.to_string())];
+        let r = check_surface_with_modules(APP_MODULE, "lib.App", &modules);
+        assert!(r.accepted, "report: {}", r.to_json());
+        assert_eq!(r.verdict, "accepted");
+    }
+
+    #[test]
+    fn reports_open_goals_for_holes() {
+        let src = format!("{VALID}\nthm : Prim.Id ℕ (add (suc zero) (suc zero)) (suc (suc zero))\nthm = ?\n");
+        let r = check_surface(&src, "M");
+        assert!(!r.accepted);
+        assert_eq!(r.verdict, "rejected");
+        let thm = r.declarations.iter().find(|d| d.name == "thm").expect("thm declaration");
+        assert_eq!(thm.status, "has-holes");
+        assert_eq!(thm.goals, 1);
     }
 }

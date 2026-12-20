@@ -1,0 +1,10 @@
+data ℕ : Type 0 where
+  zero : ℕ
+  suc : ℕ → ℕ
+
+abbrev add : ℕ → ℕ → ℕ
+add zero n = n
+add (suc m) n = suc (add m n)
+
+abbrev two_plus_two : Prim.Id ℕ (add (suc (suc zero)) (suc (suc zero))) (suc (suc (suc (suc zero))))
+two_plus_two = ?

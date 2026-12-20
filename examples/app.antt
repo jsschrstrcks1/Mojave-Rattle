@@ -1,0 +1,4 @@
+from lib.Base use ℕ, zero, suc, plus_two
+
+abbrev two_plus_two : Prim.Id ℕ (plus_two (suc (suc zero))) (suc (suc (suc (suc zero))))
+two_plus_two = Prim.refl

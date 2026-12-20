@@ -1,0 +1,6 @@
+pub data ℕ : Type 0 where
+  zero : ℕ
+  suc : ℕ → ℕ
+
+abbrev pub plus_two : ℕ → ℕ
+plus_two n = suc (suc n)

@@ -1,0 +1,6 @@
+data ℕ : Type 0 where
+  zero : ℕ
+  suc : ℕ → ℕ
+
+abbrev id_nat : (n : ℕ) → Prim.Id ℕ n n
+id_nat n = Prim.refl
