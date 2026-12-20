@@ -9,6 +9,7 @@ use antt_elab::hash::Map;
 use antt_elab::session::{check_with, CheckOptions, MemoryModules, Status};
 use antt_terms::with_large_stack;
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 
 /// One elaborator/kernel diagnostic with its byte span in the input text.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -95,6 +96,69 @@ impl CheckReport {
             out.extend(decl.errors.iter().cloned());
         }
         out
+    }
+}
+
+fn sha256_hex(bytes: &[u8]) -> String {
+    let digest = Sha256::digest(bytes);
+    let mut out = String::with_capacity(64);
+    for byte in digest {
+        use std::fmt::Write as _;
+        let _ = write!(out, "{byte:02x}");
+    }
+    out
+}
+
+/// Digest-bound verification receipt for one bridge check.
+#[derive(Clone, Debug)]
+pub struct VerificationReceipt {
+    pub schema: &'static str,
+    pub tool: &'static str,
+    pub tool_version: &'static str,
+    pub module: String,
+    pub source_sha256: String,
+    pub source_bytes: usize,
+    pub report_sha256: String,
+    pub verdict: String,
+    pub accepted: bool,
+    pub declaration_count: usize,
+    pub axioms: Vec<String>,
+}
+
+impl VerificationReceipt {
+    /// Bind the checked source text and the canonical JSON report into one receipt.
+    pub fn from_check(source: &str, module: &str, report: &CheckReport) -> Self {
+        let canonical_report =
+            serde_json::to_string(&report.to_json()).expect("report JSON serializes");
+        VerificationReceipt {
+            schema: "mojave-rattle-verification-receipt-v1",
+            tool: "antt-bridge",
+            tool_version: env!("CARGO_PKG_VERSION"),
+            module: module.to_string(),
+            source_sha256: sha256_hex(source.as_bytes()),
+            source_bytes: source.len(),
+            report_sha256: sha256_hex(canonical_report.as_bytes()),
+            verdict: report.verdict.clone(),
+            accepted: report.accepted,
+            declaration_count: report.declarations.len(),
+            axioms: report.axioms.clone(),
+        }
+    }
+
+    pub fn to_json(&self) -> Value {
+        json!({
+            "schema": self.schema,
+            "tool": self.tool,
+            "tool_version": self.tool_version,
+            "module": self.module,
+            "source_sha256": self.source_sha256,
+            "source_bytes": self.source_bytes,
+            "report_sha256": self.report_sha256,
+            "verdict": self.verdict,
+            "accepted": self.accepted,
+            "declaration_count": self.declaration_count,
+            "axioms": self.axioms,
+        })
     }
 }
 
@@ -241,5 +305,21 @@ two_plus_two = Prim.refl
         let thm = r.declarations.iter().find(|d| d.name == "thm").expect("thm declaration");
         assert_eq!(thm.status, "has-holes");
         assert_eq!(thm.goals, 1);
+    }
+
+    #[test]
+    fn digest_bound_receipt_is_deterministic() {
+        let r = check_surface(VALID, "M");
+        let a = VerificationReceipt::from_check(VALID, "M", &r);
+        let b = VerificationReceipt::from_check(VALID, "M", &r);
+        assert_eq!(a.source_sha256, b.source_sha256);
+        assert_eq!(a.report_sha256, b.report_sha256);
+        assert_eq!(a.source_sha256.len(), 64);
+        assert_eq!(a.report_sha256.len(), 64);
+        assert_eq!(a.verdict, "accepted");
+        assert!(a.accepted);
+        assert_eq!(a.schema, "mojave-rattle-verification-receipt-v1");
+        let c = VerificationReceipt::from_check(&format!("{VALID}\n-- changed\n"), "M", &check_surface(&format!("{VALID}\n-- changed\n"), "M"));
+        assert_ne!(a.source_sha256, c.source_sha256);
     }
 }

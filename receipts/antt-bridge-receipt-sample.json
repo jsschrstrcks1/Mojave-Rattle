@@ -1,0 +1,13 @@
+{
+  "accepted": true,
+  "axioms": [],
+  "declaration_count": 1,
+  "module": "lib.App",
+  "report_sha256": "46af323780ec393c2debb30b36a08a1fa13d13da4f1967a570e8d75d466e39b0",
+  "schema": "mojave-rattle-verification-receipt-v1",
+  "source_bytes": 160,
+  "source_sha256": "100002abf16262049e43fe77f935cb0f08555a693abe901e02d8eb2819be14a6",
+  "tool": "antt-bridge",
+  "tool_version": "0.1.0",
+  "verdict": "accepted"
+}

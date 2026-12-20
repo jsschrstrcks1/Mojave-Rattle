@@ -49,8 +49,11 @@ per folder).
   `check_surface_with_modules(source, module, &[(name, source)]) -> CheckReport`, with `Diagnostic`,
   `Declaration`, `CheckReport::to_json()`, and `diagnostics()`. Declaration statuses include
   `has-holes` with `goals` count for unfinished proofs.
-- CLI: `antt-bridge check FILE [--module NAME] [--lib MODULE=FILE]...` prints a JSON report and
-  exits 0 (accepted), 1 (rejected), 2 (usage/read error).
+- CLI: `antt-bridge check FILE [--module NAME] [--lib MODULE=FILE]... [--receipt FILE]`
+  prints a JSON report and exits 0 (accepted), 1 (rejected), 2 (usage/read error); `--receipt` also
+  writes a digest-bound `mojave-rattle-verification-receipt-v1` JSON (SHA-256 of the source and of
+  the canonical JSON report, verdict, declaration count, axioms) — see
+  `receipts/antt-bridge-receipt-sample.json`.
 - Workspace root `Cargo.toml` excludes `vendor/antt` (its own Cargo workspace) and enables
   `overflow-checks = true` in release.
 

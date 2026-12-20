@@ -9,3 +9,4 @@ description = "In-process Rust bridge to AnTT: check AnTT surface-language sourc
 antt-elab = { path = "../../vendor/antt/crates/antt-elab" }
 antt-terms = { path = "../../vendor/antt/crates/antt-terms" }
 serde_json = "1"
+sha2 = "0.10"
