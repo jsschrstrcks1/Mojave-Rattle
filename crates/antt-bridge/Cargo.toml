@@ -1,0 +1,11 @@
+[package]
+name = "antt-bridge"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "In-process Rust bridge to AnTT: check AnTT surface-language source natively on macOS arm64"
+
+[dependencies]
+antt-elab = { path = "../../vendor/antt/crates/antt-elab" }
+antt-terms = { path = "../../vendor/antt/crates/antt-terms" }
+serde_json = "1"

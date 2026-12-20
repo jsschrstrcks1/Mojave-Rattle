@@ -29,10 +29,31 @@ per folder).
   Receipt: `receipts/antt-fixture-gate-dev-arm64.log`.
 - Source is vendored under `vendor/antt` at upstream commit
   `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `vendor/ANTT_UPSTREAM.md`).
+- **Rust bridge (`crates/antt-bridge`): PASS natively.** Links `antt-elab` and `antt-terms` directly
+  (no shell-out to the `antt` executable) and checks surface-language source in memory via
+  `check_with` on AnTT's large-stack worker. `cargo test -p antt-bridge` → 2 passed; CLI smoke:
+  `examples/valid.antt` exits 0 (`accepted`, all declarations admitted) and `examples/invalid.antt`
+  exits 1 (`rejected`, Scope error for `no_such_name`). Receipt: `receipts/antt-bridge-smoke.json`.
 - Not yet run: full `devloop.sh` gate, Rattle compiler bootstrap (upstream targets x86-64 Linux),
   and `antt/mathlib` fixtures (excluded from the sparse checkout). AnTT's README warns it is only
   extensively tested on x86-64 Linux and hosts must build with `overflow-checks = true` for soundness
   (upstream Cargo.toml sets it in the release profile).
+
+## Rust bridge
+
+`crates/antt-bridge` is the isolated Rust adapter:
+
+- Library: `antt_bridge::check_surface(source, module) -> CheckReport`, with `Diagnostic`,
+  `Declaration`, `CheckReport::to_json()`, and `diagnostics()`.
+- CLI: `antt-bridge check FILE [--module NAME]` prints a JSON report and exits 0 (accepted),
+  1 (rejected), 2 (usage/read error).
+- Workspace root `Cargo.toml` excludes `vendor/antt` (its own Cargo workspace) and enables
+  `overflow-checks = true` in release.
+
+```sh
+CARGO_TARGET_DIR=vendor/antt/target cargo test -p antt-bridge
+CARGO_TARGET_DIR=vendor/antt/target cargo run -p antt-bridge -- check examples/valid.antt
+```
 
 ## Reproduce
 

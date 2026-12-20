@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["crates/antt-bridge"]
+exclude = ["vendor/antt"]
+
+[profile.dev]
+opt-level = 1
+debug = 0
+
+[profile.release]
+overflow-checks = true

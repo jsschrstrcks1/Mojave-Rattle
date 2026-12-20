@@ -1,0 +1,65 @@
+{
+  "host": "arm64 macOS (Apple M4 Max)",
+  "binary": "antt-bridge",
+  "checks": {
+    "examples/valid.antt": {
+      "exit": 0,
+      "report": {
+        "accepted": true,
+        "axioms": [],
+        "declarations": [
+          {
+            "errors": [],
+            "goals": 0,
+            "name": "\u2115",
+            "obligations": 0,
+            "status": "admitted"
+          },
+          {
+            "errors": [],
+            "goals": 0,
+            "name": "add",
+            "obligations": 0,
+            "status": "admitted"
+          }
+        ],
+        "module": "M",
+        "stopped": null,
+        "verdict": "accepted"
+      }
+    },
+    "examples/invalid.antt": {
+      "exit": 1,
+      "report": {
+        "accepted": false,
+        "axioms": [],
+        "declarations": [
+          {
+            "errors": [],
+            "goals": 0,
+            "name": "\u2115",
+            "obligations": 0,
+            "status": "admitted"
+          },
+          {
+            "errors": [
+              {
+                "end": 66,
+                "kind": "Scope",
+                "message": "`no_such_name` is not in scope",
+                "start": 54
+              }
+            ],
+            "goals": 0,
+            "name": "bad",
+            "obligations": 0,
+            "status": "rejected"
+          }
+        ],
+        "module": "M",
+        "stopped": null,
+        "verdict": "rejected"
+      }
+    }
+  }
+}

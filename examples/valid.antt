@@ -1,0 +1,7 @@
+data ℕ : Type 0 where
+  zero : ℕ
+  suc : ℕ → ℕ
+
+abbrev add : ℕ → ℕ → ℕ
+add zero n = n
+add (suc m) n = suc (add m n)
