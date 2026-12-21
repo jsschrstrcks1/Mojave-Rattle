@@ -31,9 +31,9 @@ test("curriculum shape: six levels, difficulty bands, train and heldout splits, 
   assert.deepEqual(curriculum.levels.map((l) => l.id), [1, 2, 3, 4, 5, 6]);
   const ids = curriculum.tasks.map((t) => t.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(curriculum.tasks.length, 60);
-  assert.equal(curriculum.tasks.filter((t) => t.split === "train").length, 45);
-  assert.equal(curriculum.tasks.filter((t) => t.split === "heldout").length, 15);
+  assert.equal(curriculum.tasks.length, 100);
+  assert.equal(curriculum.tasks.filter((t) => t.split === "train").length, 75);
+  assert.equal(curriculum.tasks.filter((t) => t.split === "heldout").length, 25);
   for (const band of ["easy", "medium", "hard", "phd"]) {
     assert.ok(curriculum.tasks.some((t) => t.difficulty === band), `missing difficulty band ${band}`);
   }
@@ -47,7 +47,7 @@ test("every reference and rejected answer matches the real native oracle", (t) =
   const res = verifyCurriculum({ curriculum, bridge });
   assert.equal(res.available, true);
   assert.equal(res.ok, true, JSON.stringify(res.results.filter((r) => !(r.reference_ok && r.rejected_ok))));
-  assert.equal(res.results.length, 60);
+  assert.equal(res.results.length, 100);
   for (const r of res.results) {
     assert.equal(r.reference_verdict, "accepted", r.task_id);
     assert.equal(r.reference_ok, true, r.task_id);
@@ -91,9 +91,9 @@ test("seed export emits train-only SFT/DPO rows with receipt bindings", (t) => {
   if (!bridge.ok) { t.skip(`antt-bridge unavailable: ${bridge.detail}`); return; }
   const heldoutIds = new Set(curriculum.tasks.filter((x) => x.split === "heldout").map((x) => x.id));
   const res = buildSeedRows({ curriculum, bridge });
-  assert.equal(res.skipped_heldout, 15);
-  assert.equal(res.rows.sft.length, 45);
-  assert.equal(res.rows.dpo.length, 45);
+  assert.equal(res.skipped_heldout, 25);
+  assert.equal(res.rows.sft.length, 75);
+  assert.equal(res.rows.dpo.length, 75);
   for (const row of res.rows.sft) {
     assert.equal(row.schema_version, "mojave-rattle-curriculum-row-v1");
     assert.equal(row.row_kind, "sft");
@@ -118,7 +118,7 @@ test("seed export emits train-only SFT/DPO rows with receipt bindings", (t) => {
 
 test("heldout benchmark exports prompts/specs only, never solutions", () => {
   const rows = benchmarkRows(curriculum);
-  assert.equal(rows.length, 15);
+  assert.equal(rows.length, 25);
   const heldout = curriculum.tasks.filter((x) => x.split === "heldout");
   assert.deepEqual(rows.map((r) => r.task_id).sort(), heldout.map((x) => x.id).sort());
   for (const row of rows) {
@@ -142,17 +142,17 @@ test("scoreAnswers evaluates a held-out answer set by level/difficulty and repor
   const heldout = curriculum.tasks.filter((x) => x.split === "heldout");
   const perfect = scoreAnswers({ curriculum, bridge, split: "heldout", answers: heldout.map((x) => ({ task_id: x.id, answer: x.reference })) });
   assert.equal(perfect.schema_version, "mojave-rattle-curriculum-score/1");
-  assert.equal(perfect.summary.total_tasks, 15);
-  assert.equal(perfect.summary.answered, 15);
-  assert.equal(perfect.summary.correct, 15);
+  assert.equal(perfect.summary.total_tasks, 25);
+  assert.equal(perfect.summary.answered, 25);
+  assert.equal(perfect.summary.correct, 25);
   assert.equal(perfect.summary.wrong, 0);
   assert.equal(perfect.summary.missing, 0);
   assert.equal(perfect.summary.complete, true);
   assert.equal(perfect.summary.all_ok, true);
   assert.equal(perfect.summary.score, 1);
   assert.match(perfect.score_sha256, /^[0-9a-f]{64}$/);
-  assert.equal(Object.values(perfect.by_level).reduce((n, b) => n + b.total, 0), 15);
-  assert.equal(Object.values(perfect.by_difficulty).reduce((n, b) => n + b.total, 0), 15);
+  assert.equal(Object.values(perfect.by_level).reduce((n, b) => n + b.total, 0), 25);
+  assert.equal(Object.values(perfect.by_difficulty).reduce((n, b) => n + b.total, 0), 25);
 
   const flawed = scoreAnswers({
     curriculum,
@@ -163,10 +163,10 @@ test("scoreAnswers evaluates a held-out answer set by level/difficulty and repor
       { task_id: heldout[heldout.length - 2].id, answer: heldout[heldout.length - 2].rejected },
     ],
   });
-  assert.equal(flawed.summary.answered, 14);
+  assert.equal(flawed.summary.answered, 24);
   assert.equal(flawed.summary.missing, 1);
   assert.equal(flawed.summary.wrong, 1);
-  assert.equal(flawed.summary.correct, 13);
+  assert.equal(flawed.summary.correct, 23);
   assert.equal(flawed.summary.complete, false);
   assert.equal(flawed.summary.all_ok, false);
   assert.equal(flawed.missing_tasks.length, 1);
@@ -184,9 +184,9 @@ test("auditCurriculum is clean and catches heldout leaks in training or benchmar
   const clean = auditCurriculum({ curriculum });
   assert.equal(clean.schema_version, "mojave-rattle-curriculum-audit/1");
   assert.equal(clean.ok, true, JSON.stringify(clean.findings));
-  assert.equal(clean.checked.tasks, 60);
-  assert.equal(clean.checked.train, 45);
-  assert.equal(clean.checked.heldout, 15);
+  assert.equal(clean.checked.tasks, 100);
+  assert.equal(clean.checked.train, 75);
+  assert.equal(clean.checked.heldout, 25);
   for (const band of ["easy", "medium", "hard", "phd"]) assert.ok(clean.checked.difficulties[band] > 0);
 
   const seed = buildSeedRows({ curriculum, bridge });
@@ -244,30 +244,30 @@ test("curriculum CLI validates, seeds, benchmarks and refuses heldout harvest", 
   assert.equal(cli.status, 0, cli.stderr);
   const report = JSON.parse(cli.stdout);
   assert.equal(report.ok, true);
-  assert.equal(report.results.length, 60);
+  assert.equal(report.results.length, 100);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mojave-curriculum-test-"));
   try {
     const seed = spawnSync(process.execPath, [path.join(ROOT, "scripts", "curriculum.mjs"), "seed", "--out-dir", dir, "--json"], { encoding: "utf8" });
     assert.equal(seed.status, 0, seed.stderr);
     const seedSummary = JSON.parse(seed.stdout);
-    assert.equal(seedSummary.sft, 45);
-    assert.equal(seedSummary.dpo, 45);
-    assert.equal(seedSummary.skipped_heldout, 15);
+    assert.equal(seedSummary.sft, 75);
+    assert.equal(seedSummary.dpo, 75);
+    assert.equal(seedSummary.skipped_heldout, 25);
     assert.ok(fs.existsSync(path.join(dir, "sft.jsonl")));
     assert.ok(fs.existsSync(path.join(dir, "dpo.jsonl")));
 
     const bench = spawnSync(process.execPath, [path.join(ROOT, "scripts", "curriculum.mjs"), "benchmark", "--out", path.join(dir, "heldout.jsonl"), "--json"], { encoding: "utf8" });
     assert.equal(bench.status, 0, bench.stderr);
     const benchSummary = JSON.parse(bench.stdout);
-    assert.equal(benchSummary.rows, 15);
+    assert.equal(benchSummary.rows, 25);
 
     const auditCli = spawnSync(process.execPath, [path.join(ROOT, "scripts", "curriculum.mjs"), "audit", "--sft", path.join(dir, "sft.jsonl"), "--dpo", path.join(dir, "dpo.jsonl"), "--benchmark", path.join(dir, "heldout.jsonl"), "--json"], { encoding: "utf8" });
     assert.equal(auditCli.status, 0, auditCli.stderr + auditCli.stdout);
     const audited = JSON.parse(auditCli.stdout);
     assert.equal(audited.ok, true);
-    assert.equal(audited.checked.sft_rows, 45);
-    assert.equal(audited.checked.benchmark_rows, 15);
+    assert.equal(audited.checked.sft_rows, 75);
+    assert.equal(audited.checked.benchmark_rows, 25);
 
     const heldoutTask = [...curriculum.tasks.filter((x) => x.split === "heldout")][0];
     const heldoutAll = curriculum.tasks.filter((x) => x.split === "heldout");
@@ -282,7 +282,7 @@ test("curriculum CLI validates, seeds, benchmarks and refuses heldout harvest", 
     assert.equal(JSON.parse(scoreStrict.stdout).summary.all_ok, true);
     const scoreFlawed = spawnSync(process.execPath, [path.join(ROOT, "scripts", "curriculum.mjs"), "score", "--answers", answersFlawed, "--split", "heldout", "--strict"], { encoding: "utf8" });
     assert.equal(scoreFlawed.status, 1);
-    assert.match(scoreFlawed.stdout, /14\/15 correct/);
+    assert.match(scoreFlawed.stdout, /24\/25 correct/);
     const trajPath = path.join(dir, "bad.jsonl");
     fs.writeFileSync(trajPath, JSON.stringify({ task_id: heldoutTask.id, answer: heldoutTask.reference }) + "\n");
     const refused = spawnSync(process.execPath, [path.join(ROOT, "scripts", "curriculum.mjs"), "harvest", "--trajectories", trajPath, "--out-dir", path.join(dir, "h")], { encoding: "utf8" });
