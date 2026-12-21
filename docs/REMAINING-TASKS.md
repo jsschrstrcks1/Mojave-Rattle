@@ -12,12 +12,12 @@ Snapshot: 2026-12-21. Baseline already merged/pushed:
 
 Target: graded AnTT/Rattle proof exercises verified by the **real native oracle** (`antt-bridge`), with SFT/DPO harvesting, receipt digests, held-out benchmark separation, and license/provenance documentation.
 
-- [x] Graded `curriculum.json`: 5 levels, 17 tasks (12 train + 5 held-out), references, rejected negatives, expected verdicts, libraries, provenance.
-- [x] `scripts/curriculum.mjs`: `validate`, `list`, `grade`, `seed`, `harvest`, `benchmark`, with native bridge discovery and fail-closed receipts.
-- [x] `mojave-rattle-curriculum-receipt-v1` + `mojave-rattle-curriculum-row-v1` schemas; axiom-disallow and hole policies; bridge receipt cross-check.
-- [x] Held-out separation enforced in code (seed skips, harvest refuses, benchmark exports no solutions); proof receipt in `receipts/curriculum-validation.json`.
+- [x] Graded `curriculum.json`: 6 levels, 40 tasks (30 train + 10 held-out) across easy/medium/hard/phd difficulty bands, references, rejected negatives, expected verdicts, libraries, provenance.
+- [x] `scripts/curriculum.mjs`: `validate`, `list`, `grade`, `seed`, `harvest`, `benchmark`, `score`, `audit`, with native bridge discovery and fail-closed receipts.
+- [x] `mojave-rattle-curriculum-receipt-v1`, row and score/audit schemas; axiom-disallow and hole policies; bridge receipt cross-check; held-out scorer by level/difficulty and leak auditor.
+- [x] Held-out separation enforced in code (seed skips, harvest refuses, benchmark exports no solutions, audit catches leaks); proof receipt in `receipts/curriculum-validation.json`.
 - [x] `curriculum/PROVENANCE.md` license audit and docs; tests in `curriculum/tests/curriculum.test.mjs`.
-- [x] Induction/elimination tasks verified with self-contained path equality library (`≡`, `refl`, `ap`) and `unfolding`.
+- [x] Induction/elimination and PhD path-algebra tasks verified with self-contained path equality library (`≡`, `refl`, `ap`, `sym`, `◌∙◌`, `fun_ext`) and `unfolding`.
 
 ### 2. Repository and process tasks
 

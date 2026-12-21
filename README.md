@@ -89,14 +89,15 @@ from `vendor/antt`.
 
 ## Teaching curriculum
 
-`curriculum/` contains a graded AnTT/Rattle proof-surface curriculum graded by the native
-`antt-bridge` oracle:
+`curriculum/` contains a graded AnTT/Rattle proof-surface curriculum (6 levels, 40 tasks: 30 train + 10 held-out; easy/medium/hard/phd bands) graded by the native `antt-bridge` oracle:
 
 ```sh
 node scripts/curriculum.mjs validate
 node scripts/curriculum.mjs list
 node scripts/curriculum.mjs seed --out-dir curriculum/generated
 node scripts/curriculum.mjs benchmark --out curriculum/generated/heldout-benchmark.jsonl
+node scripts/curriculum.mjs score --answers answers.jsonl --split heldout
+node scripts/curriculum.mjs audit --sft curriculum/generated/sft.jsonl --dpo curriculum/generated/dpo.jsonl --benchmark curriculum/generated/heldout-benchmark.jsonl
 node --test curriculum/tests/curriculum.test.mjs
 ```
 

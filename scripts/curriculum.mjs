@@ -13,7 +13,10 @@ export const CURRICULUM_SCHEMA = "mojave-rattle-curriculum/1";
 export const RECEIPT_SCHEMA = "mojave-rattle-curriculum-receipt-v1";
 export const ROW_SCHEMA = "mojave-rattle-curriculum-row-v1";
 export const BENCHMARK_SCHEMA = "mojave-rattle-curriculum-benchmark-row-v1";
+export const SCORE_SCHEMA = "mojave-rattle-curriculum-score/1";
+export const AUDIT_SCHEMA = "mojave-rattle-curriculum-audit/1";
 export const BRIDGE_RECEIPT_SCHEMA = "mojave-rattle-verification-receipt-v1";
+export const DIFFICULTIES = Object.freeze(["easy", "medium", "hard", "phd"]);
 
 export function canonicalJson(value) {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
@@ -72,6 +75,7 @@ function taskSpec(task) {
   return {
     task_id: task.id,
     level: task.level,
+    difficulty: task.difficulty,
     split: task.split,
     title: task.title,
     skills: task.skills ?? [],
@@ -112,6 +116,7 @@ export function validateCurriculumShape(curriculum) {
     else if (ids.has(t.id)) errors.push(`task ${at}: duplicate id`);
     else ids.add(t.id);
     if (!Number.isInteger(t?.level) || !levelIds.has(t.level)) errors.push(`task ${at}: level must be a declared integer level`);
+    if (!DIFFICULTIES.includes(t?.difficulty)) errors.push(`task ${at}: difficulty must be one of ${DIFFICULTIES.join(", ")}`);
     if (!["train", "heldout"].includes(t?.split)) errors.push(`task ${at}: split must be train or heldout`);
     if (typeof t?.title !== "string" || !t.title) errors.push(`task ${at}: title is required`);
     if (typeof t?.prompt !== "string" || !t.prompt) errors.push(`task ${at}: prompt is required`);
@@ -128,6 +133,9 @@ export function validateCurriculumShape(curriculum) {
   }
   if (!curriculum.tasks.some((t) => t.split === "heldout")) errors.push("curriculum must include at least one heldout task");
   if (!curriculum.tasks.some((t) => t.split === "train")) errors.push("curriculum must include at least one train task");
+  for (const band of DIFFICULTIES) {
+    if (!curriculum.tasks.some((t) => t.difficulty === band)) errors.push(`curriculum must include at least one ${band} task`);
+  }
   return errors;
 }
 
@@ -354,6 +362,7 @@ function sftRow(task, curriculum, receipt, { rowSource, answer }) {
     source: rowSource,
     task_id: task.id,
     level: task.level,
+    difficulty: task.difficulty,
     split: task.split,
     prompt: task.prompt,
     answer,
@@ -374,6 +383,7 @@ function dpoRow(task, curriculum, chosenReceipt, rejectedReceipt, { rowSource, c
     source: rowSource,
     task_id: task.id,
     level: task.level,
+    difficulty: task.difficulty,
     split: task.split,
     prompt: task.prompt,
     chosen,
@@ -426,6 +436,7 @@ export function benchmarkRows(curriculum = loadCurriculum()) {
     schema_version: BENCHMARK_SCHEMA,
     task_id: task.id,
     level: task.level,
+    difficulty: task.difficulty,
     title: task.title,
     skills: task.skills ?? [],
     prompt: task.prompt,
@@ -435,6 +446,183 @@ export function benchmarkRows(curriculum = loadCurriculum()) {
     task_spec_sha256: taskSpecSha(task),
     provenance: provenanceOf(curriculum),
   }));
+}
+
+export function scoreAnswers({ curriculum = loadCurriculum(), answers, split = "heldout", bridge = null, env = process.env } = {}) {
+  const shapeErrors = validateCurriculumShape(curriculum);
+  if (shapeErrors.length) throw new Error(`invalid curriculum: ${shapeErrors.join("; ")}`);
+  if (!["train", "heldout", "all"].includes(split)) throw new Error(`split must be train, heldout or all (got ${split})`);
+  if (!Array.isArray(answers)) throw new Error("answers must be an array of {task_id, answer}");
+  const found = bridge?.ok ? bridge : findBridge({ env });
+  if (!found.ok) throw Object.assign(new Error(found.detail), { code: found.code, remedy: found.remedy });
+  const byId = new Map(curriculum.tasks.map((t) => [t.id, t]));
+  const answerMap = new Map();
+  answers.forEach((row, i) => {
+    if (!row || typeof row !== "object" || typeof row.task_id !== "string" || typeof row.answer !== "string") {
+      throw new Error(`answers[${i}] must have string task_id and answer`);
+    }
+    const task = byId.get(row.task_id);
+    if (!task) throw new Error(`answers[${i}] names unknown task ${row.task_id}`);
+    if (split !== "all" && task.split !== split) throw new Error(`task ${row.task_id} is ${task.split}, not ${split}`);
+    if (answerMap.has(row.task_id)) throw new Error(`duplicate answer for task ${row.task_id}`);
+    answerMap.set(row.task_id, row.answer);
+  });
+  const selected = curriculum.tasks.filter((t) => split === "all" || t.split === split);
+  const byLevel = {};
+  const byDifficulty = {};
+  const bump = (bucket, key, field) => {
+    if (!bucket[key]) bucket[key] = { total: 0, answered: 0, correct: 0, missing: 0 };
+    bucket[key][field] += 1;
+  };
+  const tasks = [];
+  const missingTasks = [];
+  for (const task of selected) {
+    bump(byLevel, String(task.level), "total");
+    bump(byDifficulty, task.difficulty, "total");
+    const answer = answerMap.get(task.id);
+    if (answer === undefined) {
+      missingTasks.push(task.id);
+      bump(byLevel, String(task.level), "missing");
+      bump(byDifficulty, task.difficulty, "missing");
+      tasks.push({
+        task_id: task.id, level: task.level, difficulty: task.difficulty, split: task.split,
+        expected: expectedReferenceVerdict(task), present: false, verdict: null, correct: false,
+        receipt_sha256: null, answer_sha256: null, failure_codes: [],
+      });
+      continue;
+    }
+    const graded = gradeAnswer(task, answer, { bridge: found, env });
+    if (!graded.available) throw new Error(`oracle unavailable while grading ${task.id}: ${graded.error?.detail ?? "unknown"}`);
+    const expected = expectedReferenceVerdict(task);
+    const correct = graded.receipt.effective_verdict === expected;
+    bump(byLevel, String(task.level), "answered");
+    bump(byDifficulty, task.difficulty, "answered");
+    if (correct) {
+      bump(byLevel, String(task.level), "correct");
+      bump(byDifficulty, task.difficulty, "correct");
+    }
+    tasks.push({
+      task_id: task.id,
+      level: task.level,
+      difficulty: task.difficulty,
+      split: task.split,
+      expected,
+      present: true,
+      verdict: graded.receipt.effective_verdict,
+      correct,
+      receipt_sha256: graded.receipt.receipt_sha256,
+      answer_sha256: graded.receipt.answer_sha256,
+      failure_codes: [...new Set((graded.receipt.diagnostics ?? []).map((d) => d.code))].sort(),
+    });
+  }
+  const answered = selected.length - missingTasks.length;
+  const correct = tasks.filter((t) => t.correct).length;
+  const complete = missingTasks.length === 0;
+  const allOk = complete && correct === selected.length;
+  const body = {
+    schema_version: SCORE_SCHEMA,
+    at: new Date().toISOString(),
+    split,
+    bridge_sha256: found.sha256,
+    summary: {
+      total_tasks: selected.length,
+      answered,
+      correct,
+      wrong: answered - correct,
+      missing: missingTasks.length,
+      complete,
+      all_ok: allOk,
+      score: selected.length ? correct / selected.length : 0,
+    },
+    by_level: byLevel,
+    by_difficulty: byDifficulty,
+    tasks,
+    missing_tasks: missingTasks,
+  };
+  return { ...body, score_sha256: sha256Hex(canonicalJson(body)) };
+}
+
+function containsStringDeep(value, needle) {
+  if (typeof value === "string") return value.includes(needle);
+  if (Array.isArray(value)) return value.some((v) => containsStringDeep(v, needle));
+  if (value && typeof value === "object") return Object.values(value).some((v) => containsStringDeep(v, needle));
+  return false;
+}
+
+export function auditCurriculum({ curriculum = loadCurriculum(), sftRows = null, dpoRows = null, benchmarkRows: benchRows = null } = {}) {
+  const findings = [];
+  const add = (code, detail) => findings.push({ code, detail });
+  for (const e of validateCurriculumShape(curriculum)) add("curriculum_shape_invalid", e);
+  const tasks = curriculum.tasks ?? [];
+  const byId = new Map(tasks.map((t) => [t.id, t]));
+  const prompts = new Map();
+  for (const t of tasks) {
+    const key = String(t.prompt ?? "").trim();
+    if (prompts.has(key)) add("duplicate_prompt", `${t.id} duplicates ${prompts.get(key)}`);
+    else prompts.set(key, t.id);
+  }
+  const heldout = tasks.filter((t) => t.split === "heldout");
+  const train = tasks.filter((t) => t.split === "train");
+  for (const h of heldout) {
+    for (const target of [h.reference, h.rejected].filter((x) => typeof x === "string" && x)) {
+      for (const tr of train) {
+        if (`${tr.prompt}\n${tr.reference}\n${tr.rejected ?? ""}`.includes(target)) add("heldout_solution_in_train", `${h.id} answer appears in train task ${tr.id}`);
+      }
+    }
+  }
+  const counts = { levels: {}, difficulties: {} };
+  for (const t of tasks) {
+    counts.levels[t.level] = (counts.levels[t.level] ?? 0) + 1;
+    counts.difficulties[t.difficulty] = (counts.difficulties[t.difficulty] ?? 0) + 1;
+  }
+  for (const band of DIFFICULTIES) if (!counts.difficulties[band]) add("difficulty_band_missing", band);
+
+  const checkRows = (rows, label, expectedKind) => {
+    if (rows == null) return;
+    if (!Array.isArray(rows)) { add("rows_not_array", `${label} rows must be an array`); return; }
+    rows.forEach((row, i) => {
+      if (!row || typeof row !== "object") { add("row_invalid", `${label}[${i}] is not an object`); return; }
+      if (expectedKind && row.row_kind !== expectedKind) add("row_kind_invalid", `${label}[${i}] expected row_kind ${expectedKind}, got ${row.row_kind}`);
+      if (typeof row.task_id !== "string" || !byId.has(row.task_id)) { add("row_unknown_task", `${label}[${i}] names unknown task ${row.task_id}`); return; }
+      const task = byId.get(row.task_id);
+      if (expectedKind && task.split !== "train") add("heldout_in_training", `${label}[${i}] includes ${task.split} task ${task.id}`);
+      if (label === "benchmark" && task.split !== "heldout") add("train_in_benchmark", `${label}[${i}] includes ${task.split} task ${task.id}`);
+      if (row.difficulty !== undefined && row.difficulty !== task.difficulty) add("row_difficulty_mismatch", `${label}[${i}] difficulty ${row.difficulty} != ${task.difficulty}`);
+      if (label !== "benchmark") {
+        if (row.split !== undefined && row.split !== "train") add("row_split_invalid", `${label}[${i}] split ${row.split} != train`);
+        if (!row.verification) add("row_verification_missing", `${label}[${i}] has no verification block`);
+      } else {
+        if (Object.prototype.hasOwnProperty.call(row, "reference") || Object.prototype.hasOwnProperty.call(row, "rejected")) add("benchmark_has_solution", `${label}[${i}] carries a solution field`);
+        if (containsStringDeep(row, task.reference)) add("benchmark_reference_leak", `${label}[${i}] contains reference answer for ${task.id}`);
+        if (task.rejected && containsStringDeep(row, task.rejected)) add("benchmark_rejected_leak", `${label}[${i}] contains rejected answer for ${task.id}`);
+      }
+      if (label === "dpo") {
+        if (typeof row.chosen !== "string" || typeof row.rejected !== "string") add("dpo_answers_missing", `${label}[${i}] needs chosen and rejected strings`);
+        if (row.chosen === row.rejected) add("dpo_identical", `${label}[${i}] chosen and rejected are identical`);
+        if (!Array.isArray(row.failure_codes) || row.failure_codes.length === 0) add("dpo_failure_codes_missing", `${label}[${i}] has no failure_codes`);
+      }
+      if (label === "sft" && typeof row.answer !== "string") add("sft_answer_missing", `${label}[${i}] has no answer`);
+    });
+  };
+  checkRows(sftRows, "sft", "sft");
+  checkRows(dpoRows, "dpo", "dpo");
+  checkRows(benchRows, "benchmark", null);
+
+  return {
+    schema_version: AUDIT_SCHEMA,
+    ok: findings.length === 0,
+    findings,
+    checked: {
+      tasks: tasks.length,
+      train: train.length,
+      heldout: heldout.length,
+      levels: counts.levels,
+      difficulties: counts.difficulties,
+      sft_rows: Array.isArray(sftRows) ? sftRows.length : null,
+      dpo_rows: Array.isArray(dpoRows) ? dpoRows.length : null,
+      benchmark_rows: Array.isArray(benchRows) ? benchRows.length : null,
+    },
+  };
 }
 
 export function harvestTrajectories({ trajectories, curriculum = loadCurriculum(), bridge = null, env = process.env } = {}) {
@@ -507,7 +695,7 @@ function parseArgs(argv) {
     const a = args.shift();
     if (a.startsWith("--")) {
       const key = a.slice(2);
-      if (["json"].includes(key)) opts[key] = true;
+      if (["json", "strict"].includes(key)) opts[key] = true;
       else opts[key] = args.shift();
     } else opts._.push(a);
   }
@@ -526,7 +714,7 @@ function printReceipt(receipt) {
 async function main(argv = process.argv.slice(2)) {
   const { cmd, opts } = parseArgs(argv);
   if (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") {
-    process.stdout.write(`usage: node scripts/curriculum.mjs <list|validate|grade|seed|harvest|benchmark> [options]\n`);
+    process.stdout.write(`usage: node scripts/curriculum.mjs <list|validate|grade|seed|harvest|benchmark|score|audit> [options]\n`);
     return 0;
   }
   const curriculum = loadCurriculum(opts.curriculum ? path.resolve(opts.curriculum) : CURRICULUM_PATH);
@@ -534,9 +722,9 @@ async function main(argv = process.argv.slice(2)) {
   if (cmd === "list") {
     const level = opts.level ? Number(opts.level) : null;
     const tasks = curriculum.tasks.filter((t) => level === null || t.level === level);
-    const out = tasks.map((t) => ({ task_id: t.id, level: t.level, split: t.split, title: t.title, skills: t.skills ?? [] }));
+    const out = tasks.map((t) => ({ task_id: t.id, level: t.level, difficulty: t.difficulty, split: t.split, title: t.title, skills: t.skills ?? [] }));
     if (opts.json) process.stdout.write(JSON.stringify(out, null, 2) + "\n");
-    else for (const t of out) process.stdout.write(`${String(t.level).padStart(2)}  ${t.split.padEnd(7)} ${t.task_id.padEnd(28)} ${t.title}\n`);
+    else for (const t of out) process.stdout.write(`${String(t.level).padStart(2)}  ${t.difficulty.padEnd(6)} ${t.split.padEnd(7)} ${t.task_id.padEnd(28)} ${t.title}\n`);
     return 0;
   }
 
@@ -601,6 +789,42 @@ async function main(argv = process.argv.slice(2)) {
     writeJsonl(out, rows);
     process.stdout.write((opts.json ? JSON.stringify({ ok: true, out, rows: rows.length, task_ids: rows.map((r) => r.task_id) }, null, 2) : `benchmark: ${rows.length} heldout prompts -> ${out}`) + "\n");
     return 0;
+  }
+
+  if (cmd === "score") {
+    if (!opts.answers) { process.stderr.write("score requires --answers <file.jsonl> [--split heldout|train|all] [--out <file>] [--strict]\n"); return 2; }
+    const answers = readJsonl(path.resolve(opts.answers));
+    const res = scoreAnswers({ curriculum, answers, split: opts.split ?? "heldout", env: process.env });
+    if (opts.out) {
+      fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
+      fs.writeFileSync(path.resolve(opts.out), JSON.stringify(res, null, 2) + "\n");
+    }
+    if (opts.json) process.stdout.write(JSON.stringify(res, null, 2) + "\n");
+    else {
+      process.stdout.write(`score (${res.split}): ${res.summary.correct}/${res.summary.total_tasks} correct, answered=${res.summary.answered}, missing=${res.summary.missing}, complete=${res.summary.complete}\n`);
+      for (const row of res.tasks) if (!row.correct) process.stdout.write(`  ${row.present ? row.verdict : "MISSING"}  ${row.task_id} (${row.difficulty}, level ${row.level})\n`);
+    }
+    return opts.strict && !res.summary.all_ok ? 1 : 0;
+  }
+
+  if (cmd === "audit") {
+    const readMaybe = (file) => file ? readJsonl(path.resolve(file)) : null;
+    const res = auditCurriculum({
+      curriculum,
+      sftRows: readMaybe(opts.sft),
+      dpoRows: readMaybe(opts.dpo),
+      benchmarkRows: readMaybe(opts.benchmark),
+    });
+    if (opts.out) {
+      fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
+      fs.writeFileSync(path.resolve(opts.out), JSON.stringify(res, null, 2) + "\n");
+    }
+    if (opts.json) process.stdout.write(JSON.stringify(res, null, 2) + "\n");
+    else {
+      for (const f of res.findings) process.stdout.write(`AUDIT ${f.code}: ${f.detail}\n`);
+      process.stdout.write(`audit: ${res.ok ? "OK" : "FAILED"} (${res.checked.tasks} tasks: ${res.checked.train} train, ${res.checked.heldout} heldout)\n`);
+    }
+    return res.ok ? 0 : 1;
   }
 
   process.stderr.write(`unknown curriculum command: ${cmd}\n`);

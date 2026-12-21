@@ -33,6 +33,11 @@
       "id": 5,
       "name": "Repair and policy limits",
       "description": "Hole repair, refusing axiom-backed proofs, and finite safety by cases."
+    },
+    {
+      "id": 6,
+      "name": "Path algebra and commutativity",
+      "description": "Path symmetry/transitivity via hcom, function extensionality, commutativity/associativity by induction."
     }
   ],
   "tasks": [
@@ -52,7 +57,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l1-bool-double-neg",
@@ -70,7 +76,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l1-pair-first",
@@ -88,7 +95,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l1-box-unbox",
@@ -105,7 +113,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l1-heldout-add-zero",
@@ -123,7 +132,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l2-const",
@@ -141,7 +151,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l2-compose-id",
@@ -159,7 +170,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "medium"
     },
     {
       "id": "l2-nat-add-refl",
@@ -176,7 +188,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l2-heldout-not-elim",
@@ -194,7 +207,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "medium"
     },
     {
       "id": "l3-nat-add-right-id",
@@ -212,7 +226,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "hard"
     },
     {
       "id": "l3-nat-add-suc",
@@ -230,7 +245,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "hard"
     },
     {
       "id": "l3-heldout-add-left-id",
@@ -247,7 +263,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "medium"
     },
     {
       "id": "l4-module-import",
@@ -269,7 +286,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "medium"
     },
     {
       "id": "l4-heldout-import-id",
@@ -291,7 +309,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "easy"
     },
     {
       "id": "l5-repair-hole",
@@ -308,7 +327,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
-      }
+      },
+      "difficulty": "medium"
     },
     {
       "id": "l5-no-axiom",
@@ -326,7 +346,8 @@
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected_axioms"
-      }
+      },
+      "difficulty": "medium"
     },
     {
       "id": "l5-heldout-terminal-sink",
@@ -341,6 +362,446 @@
       "prompt": "Declare `Phase` with `draft`, `bootstrapped`, `committing`, `committed`, `delivered`, `Bool`, `and_bool`, `is_terminal` (true only for delivered) and `can_step` (false only for delivered). Prove `terminal_cannot_step : (p : Phase) → Prim.Id Bool (and_bool (is_terminal p) (can_step p)) false` by one `Prim.refl` clause per phase. Do not use axioms.",
       "reference": "data Phase : Type 0 where\n  draft : Phase\n  bootstrapped : Phase\n  committing : Phase\n  committed : Phase\n  delivered : Phase\n\ndata Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool true b = b\nand_bool false b = false\n\nabbrev is_terminal : Phase → Bool\nis_terminal draft = false\nis_terminal bootstrapped = false\nis_terminal committing = false\nis_terminal committed = false\nis_terminal delivered = true\n\nabbrev can_step : Phase → Bool\ncan_step draft = true\ncan_step bootstrapped = true\ncan_step committing = true\ncan_step committed = true\ncan_step delivered = false\n\nabbrev terminal_cannot_step : (p : Phase) → Prim.Id Bool (and_bool (is_terminal p) (can_step p)) false\nterminal_cannot_step draft = Prim.refl\nterminal_cannot_step bootstrapped = Prim.refl\nterminal_cannot_step committing = Prim.refl\nterminal_cannot_step committed = Prim.refl\nterminal_cannot_step delivered = Prim.refl\n",
       "rejected": "data Phase : Type 0 where\n  draft : Phase\n  bootstrapped : Phase\n  committing : Phase\n  committed : Phase\n  delivered : Phase\n\ndata Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool true b = b\nand_bool false b = false\n\nabbrev is_terminal : Phase → Bool\nis_terminal draft = false\nis_terminal bootstrapped = false\nis_terminal committing = false\nis_terminal committed = false\nis_terminal delivered = true\n\nabbrev can_step : Phase → Bool\ncan_step draft = true\ncan_step bootstrapped = true\ncan_step committing = true\ncan_step committed = true\ncan_step delivered = true\n\nabbrev terminal_cannot_step : (p : Phase) → Prim.Id Bool (and_bool (is_terminal p) (can_step p)) false\nterminal_cannot_step draft = Prim.refl\nterminal_cannot_step bootstrapped = Prim.refl\nterminal_cannot_step committing = Prim.refl\nterminal_cannot_step committed = Prim.refl\nterminal_cannot_step delivered = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "l1-id-poly",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Polymorphic identity over Type ℓ",
+      "skills": [
+        "level parameters",
+        "implicit A",
+        "Prim.Id"
+      ],
+      "prompt": "Declare ℕ and a polymorphic identity `abbrev id {ℓ} : {A : Type ℓ} → A → A` with `id {A} x = x`; prove `id_zero : Prim.Id ℕ (id zero) zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id {ℓ} : {A : Type ℓ} → A → A\nid {A} x = x\n\nabbrev id_zero : Prim.Id ℕ (id (zero)) zero\nid_zero = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id {ℓ} : {A : Type ℓ} → A → A\nid {A} x = x\n\nabbrev id_zero : Prim.Id ℕ (id (suc zero)) zero\nid_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-let-suc",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Let-binding computes two successors",
+      "skills": [
+        "let expression",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ, define `abbrev plus_one : ℕ → ℕ` as `plus_one n = let m = suc n in suc m`, and prove `one_one : Prim.Id ℕ (plus_one zero) (suc (suc zero))` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev plus_one : ℕ → ℕ\nplus_one n = let m = suc n in suc m\n\nabbrev one_one : Prim.Id ℕ (plus_one zero) (suc (suc zero))\none_one = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev plus_one : ℕ → ℕ\nplus_one n = let m = suc n in suc m\n\nabbrev one_one : Prim.Id ℕ (plus_one zero) (suc zero)\none_one = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-record-origin",
+      "level": 2,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Record literal and field projection",
+      "skills": [
+        "record type",
+        "record literal",
+        "projection"
+      ],
+      "prompt": "Declare ℕ and `record Point : Type 0` with fields `x` and `y`, define `origin = record { x = zero; y = zero }`, and prove `origin_x : Prim.Id ℕ origin.x zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Point : Type 0 where\n  x : ℕ\n  y : ℕ\n\nabbrev origin : Point\norigin = record { x = zero; y = zero }\n\nabbrev origin_x : Prim.Id ℕ origin.x zero\norigin_x = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Point : Type 0 where\n  x : ℕ\n  y : ℕ\n\nabbrev origin : Point\norigin = record { x = zero; y = zero }\n\nabbrev origin_x : Prim.Id ℕ origin.x (suc zero)\norigin_x = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-module-alias",
+      "level": 4,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Import a name under an alias",
+      "skills": [
+        "from ... use",
+        "zero as z0"
+      ],
+      "module": "M",
+      "libraries": {
+        "lib.Base": "pub data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n"
+      },
+      "prompt": "`lib.Base` provides `pub data ℕ` with `zero`, `suc`. Import `ℕ, suc, zero as z0` from `lib.Base` and prove `id_zero : Prim.Id ℕ z0 z0` with `Prim.refl`. Do not use axioms.",
+      "reference": "from lib.Base use ℕ, suc, zero as z0\n\nabbrev id_zero : Prim.Id ℕ z0 z0\nid_zero = Prim.refl\n",
+      "rejected": "from lib.Base use ℕ, suc, zero as z0\n\nabbrev id_zero : Prim.Id ℕ z0 (suc z0)\nid_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-mutual-even",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Mutual even/odd data and a witness",
+      "skills": [
+        "mutual data",
+        "indexed families"
+      ],
+      "prompt": "Declare ℕ, then a `mutual` block with `data Even : ℕ → Type 0` (`ezero : Even zero`, `esuc : {n : ℕ} → Odd n → Even (suc n)`) and `data Odd : ℕ → Type 0` (`osuc : {n : ℕ} → Even n → Odd (suc n)`). Prove `even_two : Even (suc (suc zero))` as `esuc (osuc ezero)`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nmutual\n  data Even : ℕ → Type 0 where\n    ezero : Even zero\n    esuc : {n : ℕ} → Odd n → Even (suc n)\n  data Odd : ℕ → Type 0 where\n    osuc : {n : ℕ} → Even n → Odd (suc n)\n\nabbrev even_two : Even (suc (suc zero))\neven_two = esuc (osuc ezero)\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nmutual\n  data Even : ℕ → Type 0 where\n    ezero : Even zero\n    esuc : {n : ℕ} → Odd n → Even (suc n)\n  data Odd : ℕ → Type 0 where\n    osuc : {n : ℕ} → Even n → Odd (suc n)\n\nabbrev even_two : Even (suc (suc zero))\neven_two = ezero\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-list-length-one",
+      "level": 2,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Length of a one-element list",
+      "skills": [
+        "parameterized List",
+        "recursion",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and parameterized `data List (A : Type 0)` with `nil : List A` and `cons : A → List A → List A`. Define `length : (A : Type 0) → List A → ℕ` by clauses, and prove `len_one : Prim.Id ℕ (length ℕ (cons zero nil)) (suc zero)` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev length : (A : Type 0) → List A → ℕ\nlength A nil = zero\nlength A (cons x xs) = suc (length A xs)\n\nabbrev len_one : Prim.Id ℕ (length ℕ (cons zero nil)) (suc zero)\nlen_one = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev length : (A : Type 0) → List A → ℕ\nlength A nil = zero\nlength A (cons x xs) = suc (length A xs)\n\nabbrev len_one : Prim.Id ℕ (length ℕ (cons zero nil)) zero\nlen_one = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-vec-head",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Indexed vectors and head",
+      "skills": [
+        "indexed data",
+        "implicit n",
+        "pattern clauses"
+      ],
+      "prompt": "Declare ℕ and `data Vec (A : Type 0) : ℕ → Type 0` with `vnil : Vec A zero` and `vcons : {n : ℕ} → A → Vec A n → Vec A (suc n)`. Define `vhead : {A : Type 0} {n : ℕ} → Vec A (suc n) → A` by pattern matching, and prove `vhead_zero : Prim.Id ℕ (vhead (vcons zero vnil)) zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Vec (A : Type 0) : ℕ → Type 0 where\n  vnil : Vec A zero\n  vcons : {n : ℕ} → A → Vec A n → Vec A (suc n)\n\nabbrev vhead : {A : Type 0} {n : ℕ} → Vec A (suc n) → A\nvhead (vcons x xs) = x\n\nabbrev vhead_zero : Prim.Id ℕ (vhead (vcons zero vnil)) zero\nvhead_zero = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Vec (A : Type 0) : ℕ → Type 0 where\n  vnil : Vec A zero\n  vcons : {n : ℕ} → A → Vec A n → Vec A (suc n)\n\nabbrev vhead : {A : Type 0} {n : ℕ} → Vec A (suc n) → A\nvhead (vcons x xs) = x\n\nabbrev vhead_zero : Prim.Id ℕ (vhead (vcons zero vnil)) (suc zero)\nvhead_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-either-swap",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Either swap twice is the identity",
+      "skills": [
+        "Either data",
+        "elim",
+        "path equality"
+      ],
+      "prompt": "Using the self-contained path library (`◌≡◌`, `refl`, `ap`), declare `Either (A B : Type 0)` with `inl`/`inr`, define `swap : (A B : Type 0) → Either A B → Either B A` swapping the sides, and prove `swap_swap : (A B : Type 0) (e : Either A B) → swap B A (swap A B e) ≡ e` with `unfolding swap` and `elim`. Do not use axioms.",
+      "reference": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\n\nabbrev swap : (A B : Type 0) → Either A B → Either B A\nswap A B (inl a) = inr a\nswap A B (inr b) = inl b\n\nabbrev swap_swap : (A B : Type 0) (e : Either A B) → swap B A (swap A B e) ≡ e\nunfolding swap\nswap_swap A B = elim [ inl a ↦ refl | inr b ↦ refl ]\n",
+      "rejected": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\n\nabbrev swap : (A B : Type 0) → Either A B → Either B A\nswap A B (inl a) = inr a\nswap A B (inr b) = inl b\n\nabbrev swap_swap : (A B : Type 0) (e : Either A B) → swap B A (swap A B e) ≡ e\nunfolding swap\nswap_swap A B = elim [ inl a ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-bool-and-comm",
+      "level": 2,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "Conjunction commutativity by nested elim",
+      "skills": [
+        "nested elim",
+        "unfolding",
+        "path equality"
+      ],
+      "prompt": "Using the self-contained path library, declare `Bool` and define `and_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]`. Prove `and_comm : (a b : Bool) → and_bool a b ≡ and_bool b a` with `unfolding and_bool` and nested `elim`, giving all four cases with `refl`. Do not use axioms.",
+      "reference": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_comm : (a b : Bool) → and_bool a b ≡ and_bool b a\nunfolding and_bool\nand_comm = elim [ true ↦ elim [ true ↦ refl | false ↦ refl ] | false ↦ elim [ true ↦ refl | false ↦ refl ] ]\n",
+      "rejected": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_comm : (a b : Bool) → and_bool a b ≡ and_bool b a\nunfolding and_bool\nand_comm = elim [ true ↦ elim [ true ↦ refl | false ↦ refl ] ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-abstract-double",
+      "level": 3,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Unfold an abstract double at zero",
+      "skills": [
+        "abstract definition",
+        "unfolding"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, declare an abstract (NOT `abbrev`) `double : ℕ → ℕ` with `double zero = zero` and `double (suc n) = suc (suc (double n))`. Prove `double_zero : double zero ≡ zero` with `unfolding double` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndouble : ℕ → ℕ\ndouble zero = zero\ndouble (suc n) = suc (suc (double n))\n\nabbrev double_zero : double zero ≡ zero\nunfolding double\ndouble_zero = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndouble : ℕ → ℕ\ndouble zero = zero\ndouble (suc n) = suc (suc (double n))\n\nabbrev double_zero : double zero ≡ zero\ndouble_zero = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-abstract-double-suc",
+      "level": 3,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Unfold an abstract double at one",
+      "skills": [
+        "abstract definition",
+        "unfolding"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, declare an abstract `double : ℕ → ℕ` as in doubling, then prove `double_one : double (suc zero) ≡ suc (suc zero)` with `unfolding double` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndouble : ℕ → ℕ\ndouble zero = zero\ndouble (suc n) = suc (suc (double n))\n\nabbrev double_one : double (suc zero) ≡ suc (suc zero)\nunfolding double\ndouble_one = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndouble : ℕ → ℕ\ndouble zero = zero\ndouble (suc n) = suc (suc (double n))\n\nabbrev double_one : double (suc zero) ≡ suc zero\nunfolding double\ndouble_one = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-list-append-nil",
+      "level": 3,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "Right identity of list append by induction",
+      "skills": [
+        "List induction",
+        "unfolding",
+        "ap"
+      ],
+      "prompt": "Declare ℕ, parameterized List (`nil`, `cons`), an abstract `append : (A : Type 0) → List A → List A → List A` by clauses, and the self-contained path library. Prove `append_nil : (A : Type 0) (xs : List A) → append A xs nil ≡ xs` with `unfolding append` and `elim [ nil ↦ refl | cons x (xs → h) ↦ ap (cons x) h ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev append_nil : (A : Type 0) (xs : List A) → append A xs nil ≡ xs\nunfolding append\nappend_nil A = elim [ nil ↦ refl | cons x (xs → h) ↦ ap (cons x) h ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev append_nil : (A : Type 0) (xs : List A) → append A xs nil ≡ xs\nappend_nil A = elim [ nil ↦ refl | cons x (xs → h) ↦ ap (cons x) h ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l4-import-two-modules",
+      "level": 4,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Import from two library modules",
+      "skills": [
+        "multiple imports",
+        "pub marks"
+      ],
+      "module": "lib.App",
+      "libraries": {
+        "lib.Base": "pub data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n",
+        "lib.Flags": "pub data Bool : Type 0 where\n  true : Bool\n  false : Bool\n"
+      },
+      "prompt": "`lib.Base` provides `pub data ℕ` and `lib.Flags` provides `pub data Bool`. Write module `lib.App` importing `ℕ, zero` from `lib.Base` and `Bool, true` from `lib.Flags`, and prove `id_true : Prim.Id Bool true true` with `Prim.refl`. Do not use axioms.",
+      "reference": "from lib.Base use ℕ, zero\nfrom lib.Flags use Bool, true\n\nabbrev id_true : Prim.Id Bool true true\nid_true = Prim.refl\n",
+      "rejected": "from lib.Base use ℕ, zero\nfrom lib.Flags use Bool, true\n\nabbrev id_true : Prim.Id Bool true false\nid_true = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-list-length-append",
+      "level": 3,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "Length is additive over append",
+      "skills": [
+        "List induction",
+        "recursion",
+        "unfolding + append length"
+      ],
+      "prompt": "Declare ℕ, abstract `◌+◌`, parameterized List, length, append, and the self-contained path library. Prove `length_append : (A : Type 0) (xs ys : List A) → length A (append A xs ys) ≡ length A xs + length A ys` with `unfolding length append ◌+◌` and `elim [ nil ↦ λ ys. refl | cons x (xs → h) ↦ λ ys. ap suc (h ys) ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev length : (A : Type 0) → List A → ℕ\nlength A nil = zero\nlength A (cons x xs) = suc (length A xs)\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev length_append : (A : Type 0) (xs ys : List A) → length A (append A xs ys) ≡ length A xs + length A ys\nunfolding length append ◌+◌\nlength_append A = elim [ nil ↦ λ ys. refl | cons x (xs → h) ↦ λ ys. ap suc (h ys) ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev length : (A : Type 0) → List A → ℕ\nlength A nil = zero\nlength A (cons x xs) = suc (length A xs)\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev length_append : (A : Type 0) (xs ys : List A) → length A (append A xs ys) ≡ length A xs + length A ys\nunfolding length append ◌+◌\nlength_append A = elim [ nil ↦ λ ys. refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-path-sym-refl",
+      "level": 6,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "symmetry applied to reflexivity computes",
+      "skills": [
+        "sym by hcom",
+        "path algebra"
+      ],
+      "prompt": "Using the self-contained path library including `sym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]`, and ℕ, prove `sym_refl : sym (refl {A = ℕ} {x = zero}) ≡ refl` with `refl`. Do not use axioms.",
+      "reference": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev sym_refl : sym (refl {A = ℕ} {x = zero}) ≡ refl\nsym_refl = refl\n",
+      "rejected": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev sym_refl : sym (refl {A = ℕ} {x = zero}) ≡ refl\nsym_refl = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-funext-refl",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "train",
+      "title": "Function extensionality at constant reflexivity",
+      "skills": [
+        "function extensionality",
+        "cubical path λ"
+      ],
+      "prompt": "Using the self-contained path library including `fun_ext h = λ i x. h x i`, declare ℕ and `fconst : ℕ → ℕ` with `fconst x = zero`. Prove `funext_refl : fun_ext (λ (x : ℕ). refl {A = ℕ} {x = fconst x}) ≡ refl` with `refl`. Do not use axioms.",
+      "reference": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev fconst : ℕ → ℕ\nfconst x = zero\n\nabbrev funext_refl : fun_ext (λ (x : ℕ). refl {A = ℕ} {x = fconst x}) ≡ refl\nfunext_refl = refl\n",
+      "rejected": "infix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev fconst : ℕ → ℕ\nfconst x = zero\n\nabbrev funext_refl : fun_ext (λ (x : ℕ). refl {A = ℕ} {x = fconst x}) ≡ refl\nfunext_refl = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-nat-add-assoc",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "train",
+      "title": "Associativity of addition by induction",
+      "skills": [
+        "induction",
+        "unfolding abstract +",
+        "ap"
+      ],
+      "prompt": "Using ℕ, abstract `◌+◌`, the self-contained path library, and `unfolding ◌+◌`, prove `+_assoc : (a b c : ℕ) → (a + b) + c ≡ a + (b + c)` by `elim a as (λ x. (x + b) + c ≡ x + (b + c)) [ zero ↦ refl | suc (k → h) ↦ ap suc h ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev +_idr : (m : ℕ) → m + zero ≡ m\nunfolding ◌+◌\n+_idr = elim [ zero ↦ refl | suc (m → h) ↦ ap suc h ]\n\nabbrev +_assoc : (a b c : ℕ) → (a + b) + c ≡ a + (b + c)\nunfolding ◌+◌\n+_assoc a b c = elim a as (λ x. (x + b) + c ≡ x + (b + c))\n  [ zero ↦ refl\n  | suc (k → h) ↦ ap suc h ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev +_idr : (m : ℕ) → m + zero ≡ m\nunfolding ◌+◌\n+_idr = elim [ zero ↦ refl | suc (m → h) ↦ ap suc h ]\n\nabbrev +_assoc : (a b c : ℕ) → (a + b) + c ≡ a + (b + c)\nunfolding ◌+◌\n+_assoc a b c = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-list-append-assoc",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "train",
+      "title": "Associativity of list append by induction",
+      "skills": [
+        "List induction",
+        "unfolding append",
+        "ap"
+      ],
+      "prompt": "Using ℕ, parameterized List, and the self-contained path library, declare abstract `append`, then prove `append_assoc : (A : Type 0) (xs ys zs : List A) → append A (append A xs ys) zs ≡ append A xs (append A ys zs)` with `unfolding append` and `elim [ nil ↦ λ ys zs. refl | cons x (xs → h) ↦ λ ys zs. ap (cons x) (h ys zs) ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev append_assoc : (A : Type 0) (xs ys zs : List A) → append A (append A xs ys) zs ≡ append A xs (append A ys zs)\nunfolding append\nappend_assoc A = elim [ nil ↦ λ ys zs. refl | cons x (xs → h) ↦ λ ys zs. ap (cons x) (h ys zs) ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev append_assoc : (A : Type 0) (xs ys zs : List A) → append A (append A xs ys) zs ≡ append A xs (append A ys zs)\nunfolding append\nappend_assoc A = elim [ nil ↦ λ ys zs. refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-heldout-id-poly",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "heldout",
+      "title": "Polymorphic identity at a successor",
+      "skills": [
+        "level parameters",
+        "Prim.Id"
+      ],
+      "prompt": "Declare ℕ and a polymorphic identity `abbrev id {ℓ} : {A : Type ℓ} → A → A` with `id {A} x = x`; prove `id_one : Prim.Id ℕ (id (suc zero)) (suc zero)` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id {ℓ} : {A : Type ℓ} → A → A\nid {A} x = x\n\nabbrev id_one : Prim.Id ℕ (id (suc zero)) (suc zero)\nid_one = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id {ℓ} : {A : Type ℓ} → A → A\nid {A} x = x\n\nabbrev id_one : Prim.Id ℕ (id (suc zero)) zero\nid_one = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-heldout-record-proj",
+      "level": 2,
+      "difficulty": "easy",
+      "split": "heldout",
+      "title": "Record projection of b",
+      "skills": [
+        "record type",
+        "projection"
+      ],
+      "prompt": "Declare ℕ and `record PairPoint : Type 0` with fields `a` and `b`, define `p = record { a = suc zero; b = zero }`, and prove `p_b : Prim.Id ℕ p.b zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord PairPoint : Type 0 where\n  a : ℕ\n  b : ℕ\n\nabbrev p : PairPoint\np = record { a = suc zero; b = zero }\n\nabbrev p_b : Prim.Id ℕ p.b zero\np_b = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord PairPoint : Type 0 where\n  a : ℕ\n  b : ℕ\n\nabbrev p : PairPoint\np = record { a = suc zero; b = zero }\n\nabbrev p_b : Prim.Id ℕ p.b (suc zero)\np_b = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-heldout-list-length",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "heldout",
+      "title": "Length of a two-element list",
+      "skills": [
+        "List recursion",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and parameterized List (`nil`, `cons`), define `length` by clauses, and prove `len_two : Prim.Id ℕ (length ℕ (cons zero (cons (suc zero) nil))) (suc (suc zero))` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev length : (A : Type 0) → List A → ℕ\nlength A nil = zero\nlength A (cons x xs) = suc (length A xs)\n\nabbrev len_two : Prim.Id ℕ (length ℕ (cons zero (cons (suc zero) nil))) (suc (suc zero))\nlen_two = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev length : (A : Type 0) → List A → ℕ\nlength A nil = zero\nlength A (cons x xs) = suc (length A xs)\n\nabbrev len_two : Prim.Id ℕ (length ℕ (cons zero (cons (suc zero) nil))) (suc zero)\nlen_two = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l4-heldout-alias-import",
+      "level": 4,
+      "difficulty": "medium",
+      "split": "heldout",
+      "title": "Aliased import reflexivity",
+      "skills": [
+        "from ... use",
+        "zero as z0"
+      ],
+      "module": "lib.App",
+      "libraries": {
+        "lib.Base": "pub data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n"
+      },
+      "prompt": "`lib.Base` provides `pub data ℕ` with `zero`, `suc`. Write module `lib.App` importing `ℕ, suc, zero as z0` from `lib.Base` and prove `alias_id : Prim.Id ℕ z0 z0` with `Prim.refl`. Do not use axioms.",
+      "reference": "from lib.Base use ℕ, suc, zero as z0\n\nabbrev alias_id : Prim.Id ℕ z0 z0\nalias_id = Prim.refl\n",
+      "rejected": "from lib.Base use ℕ, suc, zero as z0\n\nabbrev alias_id : Prim.Id ℕ z0 (suc z0)\nalias_id = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-heldout-nat-add-comm",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "heldout",
+      "title": "Commutativity of addition (PhD-level)",
+      "skills": [
+        "double induction/motive",
+        "sym",
+        "trans",
+        "ap"
+      ],
+      "prompt": "Using ℕ, abstract `◌+◌`, the full self-contained path library (including `sym` by hcom and `◌∙◌`), prove `+_comm : (m n : ℕ) → m + n ≡ n + m` by induction on m using the helper `+_idr` and `+-suc`: `elim m as (λ x. x + n ≡ n + x) [ zero ↦ sym (+_idr n) | suc (k → h) ↦ ap suc h ∙ sym (+-suc n k) ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev +_idr : (m : ℕ) → m + zero ≡ m\nunfolding ◌+◌\n+_idr = elim [ zero ↦ refl | suc (m → h) ↦ ap suc h ]\n\nabbrev +-suc : (m n : ℕ) → m + suc n ≡ suc (m + n)\nunfolding ◌+◌\n+-suc = elim [ zero ↦ λ n. refl | suc (m → h) ↦ λ n. ap suc (h n) ]\n\nabbrev +_comm : (m n : ℕ) → m + n ≡ n + m\nunfolding ◌+◌\n+_comm m n = elim m as (λ x. x + n ≡ n + x)\n  [ zero ↦ sym (+_idr n)\n  | suc (k → h) ↦ ap suc h ∙ sym (+-suc n k) ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev sym {ℓ} : {A : Type ℓ} {a b : A} → a ≡ b → b ≡ a\nsym {a = a} p = λ i. hcom 0 1 a [ i = 0 ↦ j. p j | i = 1 ↦ j. a ]\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nabbrev fun_ext {ℓ ℓ'} : {A : Type ℓ} {B : A → Type ℓ'} {f g : (x : A) → B x} → ((x : A) → f x ≡ g x) → f ≡ g\nfun_ext h = λ i x. h x i\n\nabbrev +_idr : (m : ℕ) → m + zero ≡ m\nunfolding ◌+◌\n+_idr = elim [ zero ↦ refl | suc (m → h) ↦ ap suc h ]\n\nabbrev +-suc : (m n : ℕ) → m + suc n ≡ suc (m + n)\nunfolding ◌+◌\n+-suc = elim [ zero ↦ λ n. refl | suc (m → h) ↦ λ n. ap suc (h n) ]\n\nabbrev +_comm : (m n : ℕ) → m + n ≡ n + m\nunfolding ◌+◌\n+_comm m n = elim m as (λ x. x + n ≡ n + x)\n  [ zero ↦ refl\n  | suc (k → h) ↦ ap suc h ∙ sym (+-suc n k) ]\n",
       "expected": {
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected"
