@@ -8,32 +8,16 @@ Snapshot: 2026-12-21. Baseline already merged/pushed:
 
 ## Working checklist
 
-### 1. Rattle teaching curriculum (in progress)
+### 1. Rattle teaching curriculum (coded; see `curriculum/README.md`)
 
 Target: graded AnTT/Rattle proof exercises verified by the **real native oracle** (`antt-bridge`), with SFT/DPO harvesting, receipt digests, held-out benchmark separation, and license/provenance documentation.
 
-Probed against the native bridge on 2026-12-21:
-
-- Accepted with no axioms: boolean double-negation (`not (not b) = b` by cases), `add` computation, `const` over `Type 0`, `Box` data/unbox, `state-machine-invariants.antt`, `theorem.antt`, `.core.antt` identity.
-- Rejected as expected: false `Prim.refl` proof, unknown name, open `?` hole.
-- Accepted **with axiom** (`accepted-with-axioms`): an `axiom`-backed proof — the grader must reject axiom-dependent proofs for “prove without axioms” tasks.
-- Induction probe from the docs (`+_idr` with `elim`, `Prim.ap`, `unfolding ◌+◌`, and a `λ.` variant) **failed**; the exact surface syntax for elimination/induction needs fixing from upstream AnTT examples before adding level-3 induction tasks.
-
-Remaining work:
-
-- [ ] Read upstream AnTT surface examples for induction/elimination syntax; fix and verify at least two recursion/induction exercises.
-- [ ] Author `curriculum/curriculum.json`: graded levels 1–5, `split: train | heldout`, prompt text, reference solution, rejected negative solution, expected verdict/diagnostic, skills, provenance.
-- [ ] Implement `scripts/curriculum.mjs` (zero-dep Node CLI over native bridge):
-  - `validate` — run every reference and negative through the oracle; fail if any does not match expectations; reject axioms.
-  - `grade --task --answer` — single-answer receipt.
-  - `seed` / `harvest` — emit SFT rows for accepted trajectories and DPO pairs for rejected→accepted repairs, bound to answer/spec digests.
-  - `benchmark` — emit held-out prompts/expectations without answers, sealed from train exports.
-  - `list` — browse tasks by level.
-- [ ] Define and document row schemas (`sft`, `dpo`, `benchmark`) and a digest-bound `mojave-rattle-curriculum-receipt-v1`.
-- [ ] Enforce held-out separation in code (no held-out task may appear in SFT/DPO exports) and add tests.
-- [ ] Add `curriculum/PROVENANCE.md` recording household-original exercise provenance, upstream AnTT Apache-2.0 source, and license audit.
-- [ ] Add tests, receipts, and README/docs.
-- [ ] State the limit plainly: this curriculum verifies AnTT proof-surface work through the native bridge; Rattle's Rust-backed compiler is x86-64 Linux and is not claimed to run natively.
+- [x] Graded `curriculum.json`: 5 levels, 17 tasks (12 train + 5 held-out), references, rejected negatives, expected verdicts, libraries, provenance.
+- [x] `scripts/curriculum.mjs`: `validate`, `list`, `grade`, `seed`, `harvest`, `benchmark`, with native bridge discovery and fail-closed receipts.
+- [x] `mojave-rattle-curriculum-receipt-v1` + `mojave-rattle-curriculum-row-v1` schemas; axiom-disallow and hole policies; bridge receipt cross-check.
+- [x] Held-out separation enforced in code (seed skips, harvest refuses, benchmark exports no solutions); proof receipt in `receipts/curriculum-validation.json`.
+- [x] `curriculum/PROVENANCE.md` license audit and docs; tests in `curriculum/tests/curriculum.test.mjs`.
+- [x] Induction/elimination tasks verified with self-contained path equality library (`≡`, `refl`, `ap`) and `unfolding`.
 
 ### 2. Repository and process tasks
 

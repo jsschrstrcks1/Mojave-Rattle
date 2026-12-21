@@ -1,4 +1,5 @@
 .DS_Store
 vendor/antt/target/
+curriculum/generated/
 
 /target/

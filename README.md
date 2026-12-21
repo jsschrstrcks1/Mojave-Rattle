@@ -87,6 +87,23 @@ cargo build --release -p antt -p antt-core
 
 from `vendor/antt`.
 
+## Teaching curriculum
+
+`curriculum/` contains a graded AnTT/Rattle proof-surface curriculum graded by the native
+`antt-bridge` oracle:
+
+```sh
+node scripts/curriculum.mjs validate
+node scripts/curriculum.mjs list
+node scripts/curriculum.mjs seed --out-dir curriculum/generated
+node scripts/curriculum.mjs benchmark --out curriculum/generated/heldout-benchmark.jsonl
+node --test curriculum/tests/curriculum.test.mjs
+```
+
+See `curriculum/README.md` for levels, row schemas (SFT/DPO), the sealed held-out split, and the
+receipt format. This curriculum covers AnTT proofs; Rattle's Rust compiler backend remains
+x86-64 Linux only.
+
 ## License
 
 Apache License 2.0. This repository vendors unmodified Anthropic Rattle/AnTT source under

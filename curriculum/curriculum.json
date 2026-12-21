@@ -1,0 +1,350 @@
+{
+  "schema_version": "mojave-rattle-curriculum/1",
+  "title": "Mojave-Rattle AnTT teaching curriculum",
+  "description": "Graded exercises for the AnTT proof surface, verified by the native antt-bridge oracle. Wording, exercises and solutions are household-original; AnTT syntax is learned from Apache-2.0 upstream documentation/tests.",
+  "provenance": {
+    "source": "household-original",
+    "license": "Apache-2.0",
+    "upstream": "anthropics/rattle AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56 (syntax reference only; exercises are original)",
+    "limits": "Checks AnTT surface/core proofs through the native bridge. Rattle's Rust-backed compiler backend is x86-64 Linux and is not claimed to run natively."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "name": "Terms, identity and computation",
+      "description": "Data declarations, function clauses, Prim.Id and Prim.refl; proofs that hold by computation."
+    },
+    {
+      "id": 2,
+      "name": "Parameters, functions and equality",
+      "description": "Type-0 parameters, function composition, case analysis with elim, and a self-contained path-equality library."
+    },
+    {
+      "id": 3,
+      "name": "Induction and unfolding",
+      "description": "Elimination with induction hypotheses, abstract definitions, unfolding, and ap."
+    },
+    {
+      "id": 4,
+      "name": "Modules and imports",
+      "description": "pub declarations, from ... use, and in-memory multi-module checking through --lib."
+    },
+    {
+      "id": 5,
+      "name": "Repair and policy limits",
+      "description": "Hole repair, refusing axiom-backed proofs, and finite safety by cases."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "l1-id-nat",
+      "level": 1,
+      "split": "train",
+      "title": "Reflexivity of zero on the natural numbers",
+      "skills": [
+        "data declarations",
+        "Prim.Id",
+        "Prim.refl"
+      ],
+      "prompt": "Write an AnTT surface module that declares `data ℕ : Type 0` with constructors `zero` and `suc`, then proves `id_zero : Prim.Id ℕ zero zero` using `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id_zero : Prim.Id ℕ zero zero\nid_zero = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id_zero : Prim.Id ℕ zero (suc zero)\nid_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-bool-double-neg",
+      "level": 1,
+      "split": "train",
+      "title": "Boolean double negation by cases",
+      "skills": [
+        "data Bool",
+        "pattern clauses",
+        "Prim.Id"
+      ],
+      "prompt": "Write an AnTT surface module declaring `data Bool` (`true`, `false`) and `not : Bool → Bool`, then prove `not_involutive : (b : Bool) → Prim.Id Bool (not (not b)) b` by giving both clauses with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev not : Bool → Bool\nnot true = false\nnot false = true\n\nabbrev not_involutive : (b : Bool) → Prim.Id Bool (not (not b)) b\nnot_involutive true = Prim.refl\nnot_involutive false = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev not : Bool → Bool\nnot true = false\nnot false = false\n\nabbrev not_involutive : (b : Bool) → Prim.Id Bool (not (not b)) b\nnot_involutive true = Prim.refl\nnot_involutive false = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-pair-first",
+      "level": 1,
+      "split": "train",
+      "title": "First projection of a pair",
+      "skills": [
+        "parameterized data",
+        "pattern matching",
+        "Prim.refl"
+      ],
+      "prompt": "Declare a parameterized `Pair (A B : Type 0)` with constructor `pair`, define `first : (A B : Type 0) → Pair A B → A`, and prove `first_zero : Prim.Id ℕ (first ℕ ℕ (pair zero (suc zero))) zero` with `Prim.refl` (declare ℕ too). Do not use axioms.",
+      "reference": "data Pair (A B : Type 0) : Type 0 where\n  pair : A → B → Pair A B\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev first : (A B : Type 0) → Pair A B → A\nfirst A B (pair a b) = a\n\nabbrev first_zero : Prim.Id ℕ (first ℕ ℕ (pair zero (suc zero))) zero\nfirst_zero = Prim.refl\n",
+      "rejected": "data Pair (A B : Type 0) : Type 0 where\n  pair : A → B → Pair A B\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev first : (A B : Type 0) → Pair A B → A\nfirst A B (pair a b) = a\n\nabbrev first_zero : Prim.Id ℕ (first ℕ ℕ (pair zero (suc zero))) (suc zero)\nfirst_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-box-unbox",
+      "level": 1,
+      "split": "train",
+      "title": "Box/unbox round trip",
+      "skills": [
+        "parameterized data",
+        "definitional computation"
+      ],
+      "prompt": "Declare `data Box (A : Type 0)` with constructor `box : A → Box A`, define `unbox : (A : Type 0) → Box A → A` by pattern matching, and prove `unbox_zero : Prim.Id ℕ (unbox ℕ (box zero)) zero` with `Prim.refl` (declare ℕ too). Do not use axioms.",
+      "reference": "data Box (A : Type 0) : Type 0 where\n  box : A → Box A\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev unbox : (A : Type 0) → Box A → A\nunbox A (box x) = x\n\nabbrev unbox_zero : Prim.Id ℕ (unbox ℕ (box zero)) zero\nunbox_zero = Prim.refl\n",
+      "rejected": "data Box (A : Type 0) : Type 0 where\n  box : A → Box A\ndata ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev unbox : (A : Type 0) → Box A → A\nunbox A (box x) = x\n\nabbrev unbox_zero : Prim.Id ℕ (unbox ℕ (box zero)) (suc zero)\nunbox_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-heldout-add-zero",
+      "level": 1,
+      "split": "heldout",
+      "title": "Zero added on the left computes away",
+      "skills": [
+        "natural numbers",
+        "addition",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and an `abbrev` addition `◌+◌` with `zero + n = n` and `suc m + n = suc (m + n)` (declare fixity), then prove `add_zero_right : Prim.Id ℕ (zero + suc (suc zero)) (suc (suc zero))` by computation. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\nabbrev ◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\nabbrev add_zero_right : Prim.Id ℕ (zero + suc (suc zero)) (suc (suc zero))\nadd_zero_right = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\nabbrev ◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\nabbrev add_zero_right : Prim.Id ℕ (zero + suc (suc zero)) zero\nadd_zero_right = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-const",
+      "level": 2,
+      "split": "train",
+      "title": "Constant function over Type 0",
+      "skills": [
+        "function types",
+        "Type 0",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and `const : (A : Type 0) → (B : Type 0) → A → B → A` returning its first argument, then prove `const_zero : Prim.Id ℕ (const ℕ ℕ zero (suc zero)) zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev const : (A : Type 0) → (B : Type 0) → A → B → A\nconst A B x y = x\n\nabbrev const_zero : Prim.Id ℕ (const ℕ ℕ zero (suc zero)) zero\nconst_zero = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev const : (A : Type 0) → (B : Type 0) → A → B → A\nconst A B x y = y\n\nabbrev const_zero : Prim.Id ℕ (const ℕ ℕ zero (suc zero)) zero\nconst_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-compose-id",
+      "level": 2,
+      "split": "train",
+      "title": "Identity composes away pointwise",
+      "skills": [
+        "higher-order functions",
+        "polymorphism",
+        "Prim.Id"
+      ],
+      "prompt": "Declare ℕ, `id_nat : ℕ → ℕ`, and `compose : (A B C : Type 0) → (B → C) → (A → B) → A → C` with `compose A B C f g x = f (g x)`. Prove `compose_id : (n : ℕ) → Prim.Id ℕ (compose ℕ ℕ ℕ id_nat id_nat n) n` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id_nat : ℕ → ℕ\nid_nat n = n\n\nabbrev compose : (A B C : Type 0) → (B → C) → (A → B) → A → C\ncompose A B C f g x = f (g x)\n\nabbrev compose_id : (n : ℕ) → Prim.Id ℕ (compose ℕ ℕ ℕ id_nat id_nat n) n\ncompose_id n = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id_nat : ℕ → ℕ\nid_nat n = n\n\nabbrev compose : (A B C : Type 0) → (B → C) → (A → B) → A → C\ncompose A B C f g x = f (g x)\n\nabbrev compose_id : (n : ℕ) → Prim.Id ℕ (compose ℕ ℕ ℕ id_nat id_nat n) (suc n)\ncompose_id n = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-nat-add-refl",
+      "level": 2,
+      "split": "train",
+      "title": "Compute two plus two",
+      "skills": [
+        "recursive functions",
+        "computation by refl"
+      ],
+      "prompt": "Declare ℕ and an `abbrev` addition `◌+◌` by recursion, then prove `two_plus_two : Prim.Id ℕ (suc (suc zero) + suc (suc zero)) (suc (suc (suc (suc zero))))` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\nabbrev ◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\nabbrev two_plus_two : Prim.Id ℕ (suc (suc zero) + suc (suc zero)) (suc (suc (suc (suc zero))))\ntwo_plus_two = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\nabbrev ◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\nabbrev two_plus_two : Prim.Id ℕ (suc (suc zero) + suc (suc zero)) zero\ntwo_plus_two = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-heldout-not-elim",
+      "level": 2,
+      "split": "heldout",
+      "title": "Not by elim and double negation using path equality",
+      "skills": [
+        "elim expression",
+        "path library",
+        "unfolding"
+      ],
+      "prompt": "Define Bool and define `not` using `elim [ true ↦ false | false ↦ true ]`. Include a self-contained `≡` path type (`abbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ`) and `refl` proof (`refl {x = x} = λ _. x`), both declared with `abbrev`. Then prove `not_not : (b : Bool) → not (not b) ≡ b` by `elim` after `unfolding not`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev not : Bool → Bool\nnot = elim [ true ↦ false | false ↦ true ]\n\nabbrev not_not : (b : Bool) → not (not b) ≡ b\nunfolding not\nnot_not = elim [ true ↦ refl | false ↦ refl ]\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev not : Bool → Bool\nnot = elim [ true ↦ false | false ↦ true ]\n\nabbrev not_not : (b : Bool) → not (not b) ≡ b\nunfolding not\nnot_not = elim [ true ↦ refl | false ↦ refl | _ ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-nat-add-right-id",
+      "level": 3,
+      "split": "train",
+      "title": "Right identity of addition by induction",
+      "skills": [
+        "elim with induction hypothesis",
+        "unfolding abstract +",
+        "ap"
+      ],
+      "prompt": "Declare ℕ, an abstract (NOT `abbrev`) `◌+◌` with `zero + n = n` and `suc m + n = suc (m + n)`, and the self-contained path library (`◌≡◌`, `refl`, `ap` as `abbrev`s). Prove `+_idr : (m : ℕ) → m + zero ≡ m` with `unfolding ◌+◌` and `elim [ zero ↦ refl | suc (m → h) ↦ ap suc h ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev +_idr : (m : ℕ) → m + zero ≡ m\nunfolding ◌+◌\n+_idr = elim [ zero ↦ refl | suc (m → h) ↦ ap suc h ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev +_idr : (m : ℕ) → m + zero ≡ m\n+_idr = elim [ zero ↦ refl | suc (m → h) ↦ ap suc h ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-nat-add-suc",
+      "level": 3,
+      "split": "train",
+      "title": "Addition with successor by induction",
+      "skills": [
+        "induction over two arguments",
+        "unfolding",
+        "ap"
+      ],
+      "prompt": "Using ℕ, abstract `◌+◌`, path library, and `unfolding ◌+◌`, prove `+-suc : (m n : ℕ) → m + suc n ≡ suc (m + n)` by `elim [ zero ↦ λ n. refl | suc (m → h) ↦ λ n. ap suc (h n) ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev +-suc : (m n : ℕ) → m + suc n ≡ suc (m + n)\nunfolding ◌+◌\n+-suc = elim [ zero ↦ λ n. refl | suc (m → h) ↦ λ n. ap suc (h n) ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev +-suc : (m n : ℕ) → m + suc n ≡ suc (m + n)\nunfolding ◌+◌\n+-suc = elim [ zero ↦ λ n. refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-heldout-add-left-id",
+      "level": 3,
+      "split": "heldout",
+      "title": "Left identity of addition by computation",
+      "skills": [
+        "unfolding abstract +",
+        "path equality"
+      ],
+      "prompt": "Using ℕ, an abstract `◌+◌` with `zero + n = n` and `suc m + n = suc (m + n)`, and the self-contained path library, prove `+_idl : (n : ℕ) → zero + n ≡ n` with `unfolding ◌+◌` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev +_idl : (n : ℕ) → zero + n ≡ n\nunfolding ◌+◌\n+_idl n = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\nabbrev +_idl : (n : ℕ) → zero + n ≡ suc n\nunfolding ◌+◌\n+_idl n = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l4-module-import",
+      "level": 4,
+      "split": "train",
+      "title": "Import plus_two from a library",
+      "skills": [
+        "from ... use",
+        "pub marks",
+        "module checking"
+      ],
+      "module": "lib.App",
+      "libraries": {
+        "lib.Base": "pub data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev pub plus_two : ℕ → ℕ\nplus_two n = suc (suc n)\n"
+      },
+      "prompt": "A library module `lib.Base` provides `pub data ℕ` (`zero`, `suc`) and `abbrev pub plus_two : ℕ → ℕ`. Write module `lib.App` that imports them with `from lib.Base use ...` and proves `four : Prim.Id ℕ (plus_two (suc (suc zero))) (suc (suc (suc (suc zero))))` with `Prim.refl`. Do not use axioms.",
+      "reference": "from lib.Base use ℕ, zero, suc, plus_two\n\nabbrev four : Prim.Id ℕ (plus_two (suc (suc zero))) (suc (suc (suc (suc zero))))\nfour = Prim.refl\n",
+      "rejected": "from lib.Base use ℕ, zero, suc, plus_two\n\nabbrev four : Prim.Id ℕ (plus_two (suc (suc zero))) zero\nfour = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l4-heldout-import-id",
+      "level": 4,
+      "split": "heldout",
+      "title": "Import ℕ and prove reflexivity",
+      "skills": [
+        "from ... use",
+        "module checking",
+        "Prim.Id"
+      ],
+      "module": "lib.App",
+      "libraries": {
+        "lib.Nat": "pub data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n"
+      },
+      "prompt": "A library module `lib.Nat` provides `pub data ℕ` with `zero` and `suc`. Write module `lib.App` importing `ℕ, zero, suc` from `lib.Nat` and prove `id_zero : Prim.Id ℕ zero zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "from lib.Nat use ℕ, zero, suc\n\nabbrev id_zero : Prim.Id ℕ zero zero\nid_zero = Prim.refl\n",
+      "rejected": "from lib.Nat use ℕ, zero, suc\n\nabbrev id_zero : Prim.Id ℕ zero (suc zero)\nid_zero = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l5-repair-hole",
+      "level": 5,
+      "split": "train",
+      "title": "Repair an open proof hole",
+      "skills": [
+        "hole diagnosis",
+        "Prim.refl"
+      ],
+      "prompt": "The starting proof has an open hole: `id_zero : Prim.Id ℕ zero zero` is defined as `id_zero = ?`. Repair it with a complete proof (declare ℕ with `zero` and `suc`). Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id_zero : Prim.Id ℕ zero zero\nid_zero = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id_zero : Prim.Id ℕ zero zero\nid_zero = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l5-no-axiom",
+      "level": 5,
+      "split": "train",
+      "title": "Prove without an axiom",
+      "skills": [
+        "axiom policy",
+        "honest limits",
+        "Prim.refl"
+      ],
+      "prompt": "Prove `id_zero : Prim.Id ℕ zero zero` (declare ℕ with `zero`, `suc`) WITHOUT declaring or relying on any `axiom`. An axiom-backed proof must be rejected by the policy even if the kernel accepts it with axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev id_zero : Prim.Id ℕ zero zero\nid_zero = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\naxiom magic : Prim.Id ℕ zero zero\n\nabbrev id_zero : Prim.Id ℕ zero zero\nid_zero = magic\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected_axioms"
+      }
+    },
+    {
+      "id": "l5-heldout-terminal-sink",
+      "level": 5,
+      "split": "heldout",
+      "title": "Terminal state cannot step (finite safety theorem)",
+      "skills": [
+        "case exhaustion",
+        "Prim.Id",
+        "finite safety"
+      ],
+      "prompt": "Declare `Phase` with `draft`, `bootstrapped`, `committing`, `committed`, `delivered`, `Bool`, `and_bool`, `is_terminal` (true only for delivered) and `can_step` (false only for delivered). Prove `terminal_cannot_step : (p : Phase) → Prim.Id Bool (and_bool (is_terminal p) (can_step p)) false` by one `Prim.refl` clause per phase. Do not use axioms.",
+      "reference": "data Phase : Type 0 where\n  draft : Phase\n  bootstrapped : Phase\n  committing : Phase\n  committed : Phase\n  delivered : Phase\n\ndata Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool true b = b\nand_bool false b = false\n\nabbrev is_terminal : Phase → Bool\nis_terminal draft = false\nis_terminal bootstrapped = false\nis_terminal committing = false\nis_terminal committed = false\nis_terminal delivered = true\n\nabbrev can_step : Phase → Bool\ncan_step draft = true\ncan_step bootstrapped = true\ncan_step committing = true\ncan_step committed = true\ncan_step delivered = false\n\nabbrev terminal_cannot_step : (p : Phase) → Prim.Id Bool (and_bool (is_terminal p) (can_step p)) false\nterminal_cannot_step draft = Prim.refl\nterminal_cannot_step bootstrapped = Prim.refl\nterminal_cannot_step committing = Prim.refl\nterminal_cannot_step committed = Prim.refl\nterminal_cannot_step delivered = Prim.refl\n",
+      "rejected": "data Phase : Type 0 where\n  draft : Phase\n  bootstrapped : Phase\n  committing : Phase\n  committed : Phase\n  delivered : Phase\n\ndata Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool true b = b\nand_bool false b = false\n\nabbrev is_terminal : Phase → Bool\nis_terminal draft = false\nis_terminal bootstrapped = false\nis_terminal committing = false\nis_terminal committed = false\nis_terminal delivered = true\n\nabbrev can_step : Phase → Bool\ncan_step draft = true\ncan_step bootstrapped = true\ncan_step committing = true\ncan_step committed = true\ncan_step delivered = true\n\nabbrev terminal_cannot_step : (p : Phase) → Prim.Id Bool (and_bool (is_terminal p) (can_step p)) false\nterminal_cannot_step draft = Prim.refl\nterminal_cannot_step bootstrapped = Prim.refl\nterminal_cannot_step committing = Prim.refl\nterminal_cannot_step committed = Prim.refl\nterminal_cannot_step delivered = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    }
+  ]
+}
