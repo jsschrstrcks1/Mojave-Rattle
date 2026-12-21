@@ -1,11 +1,12 @@
 //! CLI wrapper around `antt-bridge` (in-process AnTT surface checker).
 
-use antt_bridge::{check_surface_with_config, CheckConfig, VerificationReceipt};
+use antt_bridge::{check_core_source, check_surface_with_config, CheckConfig, VerificationReceipt};
 use std::fs;
 use std::process::ExitCode;
 
 fn usage() -> ExitCode {
     eprintln!("usage: antt-bridge check FILE [--module NAME] [--lib MODULE=FILE]... [--allow-holes] [--receipt FILE]");
+    eprintln!("       (.core.antt files are checked as core text; --module/--lib/--allow-holes apply to surface .antt files)");
     ExitCode::from(2)
 }
 
@@ -68,17 +69,26 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    let report = check_surface_with_config(
-        &source,
-        &module,
-        &libs,
-        CheckConfig { allow_holes },
-    );
+    let is_core = path.ends_with(".core.antt");
+    if is_core && (!libs.is_empty() || allow_holes) {
+        eprintln!("antt-bridge: --lib and --allow-holes apply to surface .antt files, not core .core.antt files");
+        return ExitCode::from(2);
+    }
+    let report = if is_core {
+        check_core_source(&source)
+    } else {
+        check_surface_with_config(
+            &source,
+            &module,
+            &libs,
+            CheckConfig { allow_holes },
+        )
+    };
     let json = serde_json::to_string_pretty(&report.to_json())
         .expect("report JSON serializes");
     println!("{json}");
     if let Some(path) = receipt_path {
-        let receipt = VerificationReceipt::from_check(&source, &module, &report);
+        let receipt = VerificationReceipt::from_check(&source, &report.module, &report);
         let receipt_json = serde_json::to_string_pretty(&receipt.to_json())
             .expect("receipt JSON serializes");
         if let Err(err) = fs::write(&path, format!("{receipt_json}\n")) {

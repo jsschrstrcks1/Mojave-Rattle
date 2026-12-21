@@ -313,6 +313,82 @@ pub fn check_surface_with_config(
     })
 }
 
+/// Check a core-format AnTT text (`.core.antt`) in memory via `antt_text::Session`.
+///
+/// Core text has no module name and no holes; declarations are admitted in order and the
+/// session stops at the first error. The report uses the same shape as surface checks so the
+/// same digest-bound receipt covers both formats.
+pub fn check_core_source(source: &str) -> CheckReport {
+    let source = source.to_owned();
+    with_large_stack(move |stack| {
+        let mut session = antt_elab::session::kernel::core_session(stack);
+        let stopped = match session.load(&source) {
+            Ok(_) => None,
+            Err(err) => {
+                let kinds = err.kind.name();
+                let span = err.span.unwrap_or((0, 0));
+                let (line, column) = err
+                    .pos
+                    .map(|(l, c)| (l as u32, c as u32))
+                    .unwrap_or((0, 0));
+                Some(Diagnostic {
+                    kind: kinds,
+                    message: err.message,
+                    start: span.0.min(source.len()) as u32,
+                    end: span.1.min(source.len()) as u32,
+                    line,
+                    column,
+                })
+            }
+        };
+
+        let g = session.globals();
+        let mut declarations = Vec::new();
+        let mut axioms = Vec::new();
+        for item in session.items() {
+            let item_ref = match *item {
+                antt_text::Item::Def(d) => antt_terms::globals::ItemRef::Def(d),
+                antt_text::Item::Data(d) => antt_terms::globals::ItemRef::Data(d),
+                antt_text::Item::Record(r) => antt_terms::globals::ItemRef::Record(r),
+            };
+            let name = antt_text::session::item_name(g, item_ref)
+                .map(|n| n.to_string())
+                .unwrap_or_default();
+            if let antt_text::Item::Def(d) = *item {
+                if let Some(def) = g.def(d) {
+                    if def.body.is_assumed() {
+                        axioms.push(name.clone());
+                    }
+                }
+            }
+            declarations.push(Declaration {
+                name,
+                status: "admitted".into(),
+                errors: Vec::new(),
+                goals: 0,
+                obligations: 0,
+            });
+        }
+
+        let accepted = stopped.is_none();
+        let verdict = if !accepted {
+            "rejected"
+        } else if axioms.is_empty() {
+            "accepted"
+        } else {
+            "accepted-with-axioms"
+        };
+        CheckReport {
+            module: "Core".into(),
+            accepted,
+            verdict: verdict.into(),
+            stopped,
+            declarations,
+            axioms,
+        }
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -447,5 +523,42 @@ two_plus_two = Prim.refl
             verify_receipt_json(&tampered.to_string(), VALID, "M", &report),
             Err("receipt field `verdict` mismatch".to_string())
         );
+    }
+
+    const CORE_VALID: &str = "id : (A : Type 0) → A → A\nid = λ A x. x\n";
+
+    #[test]
+    fn accepts_valid_core_file() {
+        let r = check_core_source(CORE_VALID);
+        assert!(r.accepted, "report: {}", r.to_json());
+        assert_eq!(r.verdict, "accepted");
+        assert_eq!(r.module, "Core");
+        assert_eq!(r.declarations.len(), 1);
+        assert_eq!(r.declarations[0].name, "id");
+        assert_eq!(r.declarations[0].status, "admitted");
+        assert!(r.axioms.is_empty());
+    }
+
+    #[test]
+    fn rejects_bad_core_file_with_position() {
+        let bad = "id : (A : Type 0) → A → A\nid = λ A x. no_such_name\n";
+        let r = check_core_source(bad);
+        assert!(!r.accepted);
+        assert_eq!(r.verdict, "rejected");
+        let stopped = r.stopped.as_ref().expect("stopped diagnostic");
+        assert_eq!(stopped.line, 2);
+        assert!(stopped.column > 0);
+        assert!(!r.diagnostics().is_empty());
+    }
+
+    #[test]
+    fn core_receipt_verifies_and_detects_tampering() {
+        let r = check_core_source(CORE_VALID);
+        let receipt = VerificationReceipt::from_check(CORE_VALID, "Core", &r);
+        let json = receipt.to_json().to_string();
+        assert_eq!(verify_receipt_json(&json, CORE_VALID, "Core", &r), Ok(()));
+        let mut tampered = receipt.to_json();
+        tampered["verdict"] = json!("accepted-with-holes");
+        assert!(verify_receipt_json(&tampered.to_string(), CORE_VALID, "Core", &r).is_err());
     }
 }

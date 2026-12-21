@@ -15,6 +15,7 @@ version = "0.1.0"
 dependencies = [
  "antt-elab",
  "antt-terms",
+ "antt-text",
  "serde_json",
  "sha2",
 ]

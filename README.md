@@ -29,14 +29,17 @@ per folder).
   Receipt: `receipts/antt-fixture-gate-dev-arm64.log`.
 - Source is vendored under `vendor/antt` at upstream commit
   `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `vendor/ANTT_UPSTREAM.md`).
-- **Rust bridge (`crates/antt-bridge`): PASS natively.** Links `antt-elab` and `antt-terms` directly
-  (no shell-out to the `antt` executable) and checks surface-language source in memory via
-  `check_with` on AnTT's large-stack worker, including in-memory multi-module imports
-  (`from lib.Base use ...`) and open-goal reporting. `cargo test -p antt-bridge` → 7 passed;
-  CLI smoke: `valid.antt` and `theorem.antt` exit 0 (`accepted`), `app.antt` (with
-  `--lib lib.Base=...`) exits 0, `invalid.antt` exits 1 (Scope error with line/column),
-  `hole.antt` exits 1 with `has-holes`/`goals: 1`, and `hole.antt --allow-holes` exits 0 with
-  `accepted-with-holes`. Receipt: `receipts/antt-bridge-smoke.json`.
+- **Rust bridge (`crates/antt-bridge`): PASS natively.** Links `antt-elab`, `antt-terms` and
+  `antt-text` directly (no shell-out to the `antt` executable) and checks surface-language source
+  in memory via `check_with` on AnTT's large-stack worker, including in-memory multi-module imports
+  (`from lib.Base use ...`) and open-goal reporting. Core-format `.core.antt` files are detected by
+  extension and checked in memory with `antt_text::Session` through
+  `antt_bridge::check_core_source`, returning the same report/receipt shape. `cargo test -p antt-bridge`
+  → 10 passed; CLI smoke: `valid.antt` and `theorem.antt` exit 0 (`accepted`), `app.antt` (with
+  `--lib lib.Base=...`) exits 0, `examples/core-id.core.antt` exits 0 with module `Core`,
+  `invalid.antt` exits 1 (Scope error with line/column), `hole.antt` exits 1 with
+  `has-holes`/`goals: 1`, and `hole.antt --allow-holes` exits 0 with `accepted-with-holes`.
+  Receipt: `receipts/antt-bridge-smoke.json`.
 - Not yet run: full `devloop.sh` gate, Rattle compiler bootstrap (upstream targets x86-64 Linux),
   and `antt/mathlib` fixtures (excluded from the sparse checkout). AnTT's README warns it is only
   extensively tested on x86-64 Linux and hosts must build with `overflow-checks = true` for soundness
@@ -47,17 +50,20 @@ per folder).
 `crates/antt-bridge` is the isolated Rust adapter:
 
 - Library: `antt_bridge::check_surface(source, module)`,
-  `check_surface_with_modules(source, module, &[(name, source)])`, and
-  `check_surface_with_config(..., CheckConfig { allow_holes }) -> CheckReport`, with `Diagnostic`
+  `check_surface_with_modules(source, module, &[(name, source)])`,
+  `check_surface_with_config(..., CheckConfig { allow_holes }) -> CheckReport`, and
+  `check_core_source(source) -> CheckReport` for `.core.antt` texts, with `Diagnostic`
   (byte span plus 1-based line/column), `Declaration`, `CheckReport::to_json()`, and `diagnostics()`.
   Declaration statuses include `has-holes` with `goals` count for unfinished proofs.
 - Receipts: `VerificationReceipt::from_check` and `verify_receipt_json` recompute and require an
-  exact field match, refusing edited source, report, or receipt.
+  exact field match, refusing edited source, report, or receipt, for both surface and core checks.
 - CLI: `antt-bridge check FILE [--module NAME] [--lib MODULE=FILE]... [--allow-holes] [--receipt FILE]`
   prints a JSON report and exits 0 (accepted / accepted-with-holes / accepted-with-axioms),
-  1 (rejected), 2 (usage/read error); `--receipt` also writes a digest-bound
-  `mojave-rattle-verification-receipt-v1` JSON (SHA-256 of the source and of the canonical JSON
-  report, verdict, declaration count, axioms) — see `receipts/antt-bridge-receipt-sample.json`.
+  1 (rejected), 2 (usage/read error); a `.core.antt` FILE is checked as core text (`--module`,
+  `--lib` and `--allow-holes` are surface-only and refused on core files); `--receipt` also writes
+  a digest-bound `mojave-rattle-verification-receipt-v1` JSON (SHA-256 of the source and of the
+  canonical JSON report, verdict, declaration count, axioms) — see
+  `receipts/antt-bridge-receipt-sample.json`.
 - Workspace root `Cargo.toml` excludes `vendor/antt` (its own Cargo workspace) and enables
   `overflow-checks = true` in release.
 
