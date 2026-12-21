@@ -14,11 +14,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "d4cafb14b882eea6f7556f46da295778b11216e074deeaa6ff2590c013762913",
+      "reference_receipt_sha256": "237d074fab0583bee4b8a6c368005416f316aa396a45fbc4d292ba800be18210",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "8ddb1d8b00f041f06b315ba8955d2746b5146238c967805ba76f2c86f53a257a"
+      "rejected_receipt_sha256": "7e035908333e996d43f04a338e7071d95cbc9432d0e2219e606d85b3d87ea765"
     },
     {
       "task_id": "l1-bool-double-neg",
@@ -27,11 +27,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "9bf9372c57bcd36e9745d7a4c5898fce44204b28dd403d3a061cb16ebee60bdb",
+      "reference_receipt_sha256": "1a9dd9c8715b526f86ddca08b972c27f38aff88be2bb2aaf841a4cdf5e608251",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "09d8e680ed09f34bcf48d5cd7ab2354933b4f26b94a5d5ca66de0b6b9867bda6"
+      "rejected_receipt_sha256": "f9cec39ca8b51ef6ebe477141e6a49e2c5244a62608b048ad4d10fd157e7ae27"
     },
     {
       "task_id": "l1-pair-first",
@@ -40,11 +40,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "e66372dc7d0b82794cfdd190d78553a9697c81400817cd96d86c282b33338424",
+      "reference_receipt_sha256": "1c4cbb05a527cdf9181a1ae9c179499d6d1625402dd7db192e91b1b72c4c53c4",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "662ff0a43d9725cb48d698f13e7eab1aa981f4bdfa3e30fa2bef612e730167ba"
+      "rejected_receipt_sha256": "dd0f8f05789a642449f81bfb56c084710d504712f96201e6d97ecc38c6457734"
     },
     {
       "task_id": "l1-box-unbox",
@@ -53,11 +53,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "e65ae10fa519bc687beb0bd50491b214e89de7f1a50eb9a928701f12de5ea779",
+      "reference_receipt_sha256": "770f7c951c0a0797222ed6ec0b504a14f74f20d85fafe3ed1de6f41b016787ab",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "21e2f9693eb4809383ca7404aad713289656c3f382bc3beaaf2a85891ce6c224"
+      "rejected_receipt_sha256": "6f7c089ad29c10c859eab1262bbe984c7d0150a57e6b4fbf1e9e17da99fe94b3"
     },
     {
       "task_id": "l1-heldout-add-zero",
@@ -66,11 +66,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "d3e9752ea9b00a4722de7966a90959ab73ac3b949208f271b9aee431416cd4d5",
+      "reference_receipt_sha256": "35691e16c4aad197118abd526cf32ccebd440753c4130db8ab35c157e6e19740",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "01dd2bc5422d8a81ca4318463ad50dc09a78df888d7eb404c6c413a8728773f9"
+      "rejected_receipt_sha256": "4ef987293a7ec61f267bc37f28adc96f9c1f93d4dcc82fc8492b064b3d76d73b"
     },
     {
       "task_id": "l2-const",
@@ -79,11 +79,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "9fbae7a7c1479851dbcbfdbef00a5ea4f29fccf22a590100ad0059489139eaad",
+      "reference_receipt_sha256": "0ef9d539ca9a3373d922743b4d65fa5a149110c59abf89287ef0b90cc9245e58",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "057923de9f5ea068f150619fe31c9eb2b4a44d12e10a611a8c1f809703bdeadc"
+      "rejected_receipt_sha256": "fa001f943145c62f42a53cfdb64c4ba80f94c00911145f87d1d74ecb9a98daad"
     },
     {
       "task_id": "l2-compose-id",
@@ -92,11 +92,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "844bd4e815e570436d9d9cbbdaa4cb6e289a7af7c9c808ed7c32d0f5a50d2ebe",
+      "reference_receipt_sha256": "ac7a8375b6df0766c338e5b03828a2536383f885b75de07e607b525ebc9bc84a",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "8f955655c91ff03bcef5a9b694e3b6ef8b33ace7e986104a54e1213b13dd78e0"
+      "rejected_receipt_sha256": "cf3f5bd40913f3bcc68f1047268cd3f609d919b5c2feb5ea384d2d696ddf341c"
     },
     {
       "task_id": "l2-nat-add-refl",
@@ -105,11 +105,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "2cb5daab8a3fb1d62f699863683ce5809976de3a02b23df7fc9aa32bf8cf197a",
+      "reference_receipt_sha256": "860560dced4fadddae4b369ac4bff3bf689f3b82c11abf84f29827e967aa5152",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "b1d55d7c10cad3e6223b24625a43ca7782ebdc0f24cdde253ada52d73592c46a"
+      "rejected_receipt_sha256": "92473f12bf672a976486f59d5858b7d2f5048e8f87333f848a58e02d25d74ee8"
     },
     {
       "task_id": "l2-heldout-not-elim",
@@ -118,11 +118,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "5d0fcc04af5783b4c65daa53dc869c9eddf39004cd34c468eb9bb6e3d23b6832",
+      "reference_receipt_sha256": "739b747d2ed43a6208535d2f1f5b8f988bd26192901b74f9753fec0817c97b68",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "f3be42a55f104f4fba5632d9f395a3a0330c0acd56a848a450e9abcc1b2c0438"
+      "rejected_receipt_sha256": "518532bd4f79ab85ba596b5f2f179779495a9b0730b6aebc30e0f4bf7a68e1e3"
     },
     {
       "task_id": "l3-nat-add-right-id",
@@ -131,11 +131,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "e3e28de9c58f2ab8c6d490ffca83157f71b7f710077e7d6db0a9e723454f9de6",
+      "reference_receipt_sha256": "02e724f12e19c06968ede58a1f2a4ab2a3d39ff54e3d7836c4b8362c2cbbb3f0",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "d2cf0f94b8f4d5541dab6fc58cfdf2afb85aa4e61a8a76a6cb607321b3d27893"
+      "rejected_receipt_sha256": "36141991181e1b67e7f31262deb1af9660eca4e75939edaa9d0ef42ea99ae740"
     },
     {
       "task_id": "l3-nat-add-suc",
@@ -144,11 +144,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "636e3829ff35051210840ecdf83f2f66036956ce7552f05bd217b7256235628e",
+      "reference_receipt_sha256": "096cb38549c4ef8fc5be02bb00de1f60dc0d889cd2c4bd4a95bb9b35aa126072",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "49de17dd1f2e78073dd8a0c45aa60de17af58ca1b5feb529e3ff245141c0e445"
+      "rejected_receipt_sha256": "e610df4466f7731f5fb9187b39abc7fb995a6bf36c17ea8832b35ac5afafb115"
     },
     {
       "task_id": "l3-heldout-add-left-id",
@@ -157,11 +157,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "889efc63c280a8e1ea0038df90bc55ff5aa259457214c6d05208b073857b6ed7",
+      "reference_receipt_sha256": "88c2f12ae59dec029e4e932521c22307c6dfa53be6a46248032428de7e00977a",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "553e3869c5d7ad7b05ff31bcbb15e9505b9c3d451eb34a9cb4a1a2751daffb3e"
+      "rejected_receipt_sha256": "ac5d6bcffe43d0fd9d740c4fc581409184fac7537489ad15fe26a1c5f04d6b24"
     },
     {
       "task_id": "l4-module-import",
@@ -170,11 +170,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "fac5b110078917be293973d7fa58b818b4edaf41409e71cfbd63c1c8b876f75b",
+      "reference_receipt_sha256": "98b0781d2e063e7b1f2647247aff155490148ea03347fec654c634afb8099926",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "1a9b65a4b7ea091fa49e10d57462f38493d1b3db11f3293766b98112f1939ff1"
+      "rejected_receipt_sha256": "a2184ff3423b9ffc99f266828019989a06c9f4ebe1c08c902ce9fed1ff543811"
     },
     {
       "task_id": "l4-heldout-import-id",
@@ -183,11 +183,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "ed0f074373bfd1d811434b38e123de916eca85258aab3e160d8161ff5c0007b4",
+      "reference_receipt_sha256": "eb950724bc16673761e8146b38e91e51e2afa7f8d3d934cd0fd4c8d1ff9d244c",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "8164cc3fee8cbed419f63467934c50a047d8609b354e23851cf623909b0bb2fc"
+      "rejected_receipt_sha256": "c7df10d148bd15902a06906a147d1536af84e27f59747b8905b98adbc0bd0d96"
     },
     {
       "task_id": "l5-repair-hole",
@@ -196,11 +196,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "4231aa7143b76291f639d583860927d3facb29325ff5263bd74bd4a82cf088dd",
+      "reference_receipt_sha256": "966aa5e509d7e6f2eb3630b96935d51307596bb158860ffcf95675a148f2dc5e",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "ee6c37282c88295debf407f133c8ee797bfb10713f0087582da17e77b2e9ea8a"
+      "rejected_receipt_sha256": "1ed3c9040116ecf4012193d4a8f7212bd10210423b570c8165897375a238b27e"
     },
     {
       "task_id": "l5-no-axiom",
@@ -209,11 +209,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "be9d48f0d84f222e091d535e29e0158da71b17639fa621d57d4c3dfcebfec2eb",
+      "reference_receipt_sha256": "5e48c6031e5ccd89e642cd7d97f9a5b1a75878bfaf7190f10168d26ca62a41ce",
       "rejected_expected": "rejected_axioms",
       "rejected_verdict": "rejected_axioms",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "9eaee2d3f10742373ef751d8fbf7b83a3a0b0d890a2bae0305468834a1e69723"
+      "rejected_receipt_sha256": "d71db288aeda40cb0b177411616c1833e04dfd2cf32e94d89861ed4046257cb8"
     },
     {
       "task_id": "l5-heldout-terminal-sink",
@@ -222,11 +222,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "ba6d363a2ece6264e334ab395e1dfcb0b6c0175d84af8025c6840f13e0e9b0d6",
+      "reference_receipt_sha256": "1c0e65005ba2ec34fb98c7820e15ffdb8c64f42c124e1705f7ae9a49110744ea",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "a6261595b85e7f48370711be40466b9379691632b704d44444cf0f0b3185e0fd"
+      "rejected_receipt_sha256": "6e53843298a5f834d50b50592cad0a50759b8ccff077e4f4e8b9ffa014e83d55"
     },
     {
       "task_id": "l1-id-poly",
@@ -235,11 +235,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "af2554a23d09d3bb0dc5c52265bf92437a63c7696ea00833a19be1ce2d3193bd",
+      "reference_receipt_sha256": "5f92fc636e82d4aa66190943dc523fe25d4780ed9e1d51f40741f55cf7f9345c",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "9e600da8e892e4e33d249bb5b56bcebb6553ed036eba48a2126544f833512cd3"
+      "rejected_receipt_sha256": "715475fb985d76625591810f92d606d123aa14e668eb267f693401838f7abbb7"
     },
     {
       "task_id": "l1-let-suc",
@@ -248,11 +248,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "06312bb419f2ff675240f66dc161757c07dc199aa0a61ae6fb354b5e26bd46f6",
+      "reference_receipt_sha256": "ff76afba854b0d4f5f11a9134c90a344ca1700bcb061c78d9b50d6c93d3e94bb",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "0d92a5710a94046eb574eefb2773a75dbe344a2c7fdd94d9e66b190561628e24"
+      "rejected_receipt_sha256": "b6654c65544a9c77aaa8c7f9a471b240081ab5486f7f2915f594d37380e26bc9"
     },
     {
       "task_id": "l2-record-origin",
@@ -261,11 +261,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "9932320c1b0634c27d4ace40b6e39265b9f04f78089a39d6cc984d3fbc3e1938",
+      "reference_receipt_sha256": "2e75bd2edc01c012a394b5a164bab413ebe7b4f8ca9df46675d0aced9e888bad",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "84b39eb154c2c2246ee55b0abc6a9a759a21a2882f29929e478297d60cf48a88"
+      "rejected_receipt_sha256": "33fc67020b3d7292ed7b52f02750927690c39175193bd082ea3864e7359ec5d0"
     },
     {
       "task_id": "l2-module-alias",
@@ -274,11 +274,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "9ab629dd5ba03b7654ba290d94e026bda13d20837d8dd22f5447753f28481725",
+      "reference_receipt_sha256": "30f2033cfb0948a1ea90bf1530a8e173d8f7fd7a2d4f1a98dc0aca4b808d5010",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "a9c16ffe1f841449d7318f426ab85764ac0a04f0170795460b8c50f24d58be4d"
+      "rejected_receipt_sha256": "9b3256f833b8f1dd4afae30716758be77f5813a5729daf332efec8e8805bc2dd"
     },
     {
       "task_id": "l2-mutual-even",
@@ -287,11 +287,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "f9377a7507cb49a707ab06308d9f61fe2237f17f6b22256f43f3c6507f3097f7",
+      "reference_receipt_sha256": "7fb051f34690d557f62a84d81082eee1feefde8210759145c0222690b2bfd1e8",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "788fe28fbdda3a8103f634832a7d126f7850cae58a80f06df7e79d6d554daabb"
+      "rejected_receipt_sha256": "24f923766ef92f1926dd6d5e6c71d103e69dcd28946ce36cb5a0ef899e4f7e3a"
     },
     {
       "task_id": "l2-list-length-one",
@@ -300,11 +300,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "09839c32c7311dea59d129110672f7b78e3c8fdef1a6931a0e5b83fa24bf2dd5",
+      "reference_receipt_sha256": "f35019fb46bf991e2ad7d8447b97c57e296848489e7a4c4bac826d2382ee1062",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "959903d5c0df3210f9a4cd7472b2cf93170bed56d7911b04c325422614632ea5"
+      "rejected_receipt_sha256": "fa3a2324ef5e031a7b774d0fd4f5e50bb7cbd8e32e910848583ee247a0a1c9bd"
     },
     {
       "task_id": "l2-vec-head",
@@ -313,11 +313,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "13259355dc69e961e96e20a515f0aecac96264bf20c85643ada73fed0cc9ce6b",
+      "reference_receipt_sha256": "c3fb7bb4ddd19b991f6108cbf55ee5d7538636cb98657ebfcaba851a4dfa999d",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "0db2c69c5706d99b9a535ed5c9489ca55926b3a590b3bf4565fcc54934cfd8e6"
+      "rejected_receipt_sha256": "ca5aafd89e72d5edf4ff559fb05139cd62ab2431c980a6c232b8774d0f18319b"
     },
     {
       "task_id": "l2-either-swap",
@@ -326,11 +326,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "715fe466e53cfeacb99b7ad9cc7bf7cf45cd540309747e9025edb0a9c03879d8",
+      "reference_receipt_sha256": "7a1164f46c7a7327d7364c69f25860eb40bc25c8f1e2035d33933f3b905c8a5f",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "ba25e82fcf701ff8d140419035d259bc360191fad14c8e8c90ea1c33cbe67b2d"
+      "rejected_receipt_sha256": "21e7c961d5561accb02c019cdbb2e3d29a452d9338a81e772b3d3f6903dd8b92"
     },
     {
       "task_id": "l2-bool-and-comm",
@@ -339,11 +339,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "cf7d898f9c96c21d85dc7dafbabb4b0ee2df5caa2a3a9c2b758a5ef39cbed6f5",
+      "reference_receipt_sha256": "a406b251cd1d4c8fa9c69b614575865bb7efcc6093d1cb1d5025badc5b528feb",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "43d96ffec48d63587184c00c8bb64de8f4267596e9fc664263de6076aa7db71c"
+      "rejected_receipt_sha256": "77c017ee244d0560a410b7590535801e5abae213131004c45101e85350974621"
     },
     {
       "task_id": "l3-abstract-double",
@@ -352,11 +352,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "5b42df2c082f059e7d4eac27c856a69acb7d56007e9c7c1a64c299a1a77de981",
+      "reference_receipt_sha256": "5b5ed351bc74af5e383c1670301acbab97e324e9b54c9d49e89f5071f344efd4",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "b671030e79134c4e4bc8440a4a74515011ba23c212bd24f3b9bc2732422438fd"
+      "rejected_receipt_sha256": "a682dfcdbbff887389e7e460fa833aa86ec42c0c960de7a936eca7de5d6a63fe"
     },
     {
       "task_id": "l3-abstract-double-suc",
@@ -365,11 +365,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "ae8b4d9bd6ed0a1e672ad80d99d5267fa3e56bad663bd3ad30d244292900f331",
+      "reference_receipt_sha256": "ec1be86798b7f77a1c6a819cbfbdce58481b79a3423c0aadd270e61ab31de187",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "bc2952d00f2305a59b7740b1e9959fd278da67970e1002e2f90ee6f69bade301"
+      "rejected_receipt_sha256": "ce493e259f30f0881856d3ddfb0b4d0d7aeb73dd07a601704a1e6e03309f29ef"
     },
     {
       "task_id": "l3-list-append-nil",
@@ -378,11 +378,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "c396e5a227a70092d53606b5ba5467a44c02937aef05fa8d459dfd24c5a2c9ad",
+      "reference_receipt_sha256": "c6bb6f8514690463f1815fb27cd2ec64a12ea6c854ee27a4b84afa181fdfadc5",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "8727be78a84d081843b0ed048e9f1561ec2f3ad29e2cb1c45b0f6625f5f0445c"
+      "rejected_receipt_sha256": "59326e57501eb7fb205af17457db8bc3dbc74e024e51b7a12b9690ada6de0468"
     },
     {
       "task_id": "l4-import-two-modules",
@@ -391,11 +391,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "0afeced352b3b37e9b00c9361e4895c609b36523d8118528cfeb1449e0201ce6",
+      "reference_receipt_sha256": "476022ef6fb2170deae9792a4fea9f81bd7cbe9905bf0f3235d7e8c173a355d9",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "3ffdb3e5b4ac98d998431b338592ef061a682a6729090db7caf3a2e2bc78e7e8"
+      "rejected_receipt_sha256": "64eb9072584368e3b5c97368a8a61f8d54f7658e57ffe25b94aa99603656b4bd"
     },
     {
       "task_id": "l3-list-length-append",
@@ -404,11 +404,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "b4092fc61e830f846bba14e255b9c59662ee7db648a7a516d8439851b9f64265",
+      "reference_receipt_sha256": "9697ff195d064daae8c6848f579cf6e1afa1b47150e289065b773f421f9694b4",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "273c4333c76d5c7b184475d420501d928448897b0b3dcfeacc0a0b5d7a7774bc"
+      "rejected_receipt_sha256": "d3d757e97193eb3658b86c7fab6ab9869ff14db2940b0fe5df34ac404e634b1a"
     },
     {
       "task_id": "l6-path-sym-refl",
@@ -417,11 +417,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "a55860a9c4d29a2dfd5c29be28cb26c1d4806279cc510849121e8b254a2424ae",
+      "reference_receipt_sha256": "70593e4e1f8984ae2fa0be64d2d43dc7ca466e35b826abf297e334ba282328fd",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "ee6b1da34833ff68b5158e4087bc88728e5ea62aecc4a283fbdd1bf5323d868f"
+      "rejected_receipt_sha256": "aa18d3a016b5f4aa06b66a7cf0f1b8f4a2cdfd55da9ff3dffebb4b61d6b054ee"
     },
     {
       "task_id": "l6-funext-refl",
@@ -430,11 +430,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "a6205f4b1e42878396ffb6dec62ff93ff68bf3e20cabe41d166c1a39fd8ac477",
+      "reference_receipt_sha256": "b26f18ca8c422f310cde193714c04660dbc73a4e258fc8bb33a49a8132f7fddf",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "d21f7685e4ef9fc120d416007e7f6951ba2cee0d7fd37ee62a47fd5a5b7e5262"
+      "rejected_receipt_sha256": "e418b603923025f11ca21e3d25fb9d3301a6b94baa4c404cfd6a8a0e71462a6b"
     },
     {
       "task_id": "l6-nat-add-assoc",
@@ -443,11 +443,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "23a9ee4a0cf24fedf0c7e5d7a49c03a8694267a711380173737d5bd775335504",
+      "reference_receipt_sha256": "7a92190320ba85c7bddb56d29ac879e3a5e17fa65036354e145866e97c034e27",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "4b3a6c78ed245364896aa1afe0aaa192ff4f215f2442247bfccdb09daaf018e0"
+      "rejected_receipt_sha256": "6e07804dfec4900beb86692e084e24fbe22525a5e173229db69f1e8f0573d649"
     },
     {
       "task_id": "l6-list-append-assoc",
@@ -456,11 +456,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "4d084a768503e94e11b1b0c3f1899f2b6bfe637b22c783b0006ab13b53b7fce5",
+      "reference_receipt_sha256": "45c872c8fbda18e172cd9323045a48994af8a7921ce14e3794f16bf85b005e2d",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "589fb3eab41296bd5e038a091b603eb8d49c71a0441866df6fb622df1a69c760"
+      "rejected_receipt_sha256": "380b19cc5aa86a965ab2f719f2bb493ff7a82e46d55d38f95f2856459d85d47f"
     },
     {
       "task_id": "l1-heldout-id-poly",
@@ -469,11 +469,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "d304184d21d73a20a7234245e1ffa082e75a6ac294c70aa659f87735f8984660",
+      "reference_receipt_sha256": "9483c9cbb122cf10003e35b02368640fd6b094624ce4ee4a718100b2479ce6a3",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "bcd940e870dd68ba5845f4274d97619af559426c7c4a316f141a921f6241e94b"
+      "rejected_receipt_sha256": "17a81041b55b3c3e21f39707a8586935b814e5507b1e56934c66d8a4b0df01d4"
     },
     {
       "task_id": "l2-heldout-record-proj",
@@ -482,11 +482,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "a828dd4feabc773d5f77e893ac69bdedc9dad84b4a95ea3b4ec6671423d4a075",
+      "reference_receipt_sha256": "a4794e1ccfd580eccb24e4f239d7fad8b1d0782cc331dd6f2f67a7226585896c",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "fd2d4d94dd8918e54582af2dfd2c5f4c8d21bba9bfdc0d764cf846e3777bf9a8"
+      "rejected_receipt_sha256": "1b22c8035c0400b0239f541632d8a3d05015a5eb9594a26dabac3a0bb2a0c59e"
     },
     {
       "task_id": "l2-heldout-list-length",
@@ -495,11 +495,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "cffb7a9a2ed772afafc06f4698c5e1b2eff0bf8ef6e7be902f5bd54d11587c27",
+      "reference_receipt_sha256": "01fa4385358882f3125fe546a9627cf3f92c5759322b073fee23aa9f7b2b137e",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "6e67ab1b4dc088858c09e2455baa66514062c279c66595ec9c5888789ea86a3e"
+      "rejected_receipt_sha256": "3a1a976dd55e16a68063626122afbc08b834cb714a587c7798cfa6ecb4ef7545"
     },
     {
       "task_id": "l4-heldout-alias-import",
@@ -508,11 +508,11 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "14ad7a99a5422bd9e661693e533bc8dc9b747ff5a1e67c902b5471ae86013b0b",
+      "reference_receipt_sha256": "c89c5400e878acb55c90a44659da0d0dcdccd68c9c945692cd1790e8ceb93dab",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "d7644e658851249879e5a2b278053bc94e4ff22c93d40145d59e53e9a9427fc2"
+      "rejected_receipt_sha256": "9e39cf92a547535380247156f70059a366a6f75d1ead0e09463405b0cb399d0a"
     },
     {
       "task_id": "l6-heldout-nat-add-comm",
@@ -521,11 +521,271 @@
       "reference_expected": "accepted",
       "reference_verdict": "accepted",
       "reference_ok": true,
-      "reference_receipt_sha256": "701968ac63ccf42a208f4930ce9444e21281f0d77faefe37c5ead95606fa7a96",
+      "reference_receipt_sha256": "63902e63e4ce371e12e1cb188a419b37c1ecdf836ebef56e36dba4966c58ce5f",
       "rejected_expected": "rejected",
       "rejected_verdict": "rejected",
       "rejected_ok": true,
-      "rejected_receipt_sha256": "dd79ff80b6aa7c84cd41f4c9acd632552d38aedc8d441112b77a7242d39fa8d0"
+      "rejected_receipt_sha256": "6e3194a2a1714d7d7612371a61564a1e84ef4897355cec5d7e2e088b7dfccd78"
+    },
+    {
+      "task_id": "l2-record-y",
+      "level": 2,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "9187eabf4682f9e7e9ccf55d487ae61f2fbfa544a8a38541425c57a86930e54f",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "e192622e4c08050c8cd1be43070e3ded6060b84f1de8eff4111daf0717d83031"
+    },
+    {
+      "task_id": "l1-bool-or",
+      "level": 1,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "757260d1ff57b99f40f35b4dbbbf53189d9e410d252d7a3d3aed1860d3d4d15c",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "b448e9573f04598e782904e9919ae01e7ca4c73ff4650543f4e66bb6f2c92314"
+    },
+    {
+      "task_id": "l2-pair-swap",
+      "level": 2,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "c4973ba27d23275867da87a2773990bc9e4f4781678966da83578b083d1b2da0",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "43de724ac28e61ed141c403f6b37094eb7661c6092e6f7e8b427f3e3b3c85487"
+    },
+    {
+      "task_id": "l3-list-map-id",
+      "level": 3,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "8253b4f3c945e41612a280b6286f22fafb84ccb412958fa92d7769ce5fd46c25",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "1306817f9c589a79a8accee93b6855c2a59eea73c80c596f86462ab383b316b2"
+    },
+    {
+      "task_id": "l2-maybe-map-id",
+      "level": 2,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "8de6039b00fcdfcf0b3683d8018518dff7cda2e5da2fc592576e299a48bb993e",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "ff4a365164def63471a5ec7e05581f52a1cee9216e7c0221cfaf6fdc5b6bd2c7"
+    },
+    {
+      "task_id": "l3-abstract-shut",
+      "level": 3,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "4edf450f0f07d07a5b59544e77efed2dd85d39e57ff44e9406deb2c9c583a035",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "99e8c27e9dc0fcf0e2c73ef5f0e790acb931845d959feab7bb7cd844849d095b"
+    },
+    {
+      "task_id": "l3-abstract-fconst",
+      "level": 3,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "0c45650b8afff86020f5c16970b9f95ecc36d8a0e5a14c636d00a46328142a0b",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "7123da4485f8fc0f92b2db2e08f824e18183c7ea914039095a1488b51c39feb4"
+    },
+    {
+      "task_id": "l3-list-length-map",
+      "level": 3,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "8313a26f16d9a16cac4caac7b53203ce5d542a897cf20b8d493525006ff42abe",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "976aae94522ba2c772c7bc3197412cda78e24e0f3962c00d7faa9c85b18568c6"
+    },
+    {
+      "task_id": "l4-import-three-modules",
+      "level": 4,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "a4b70786053c4a08e1be9b7debe0107ca428705845e87e15c003789d8a226ab5",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "5cdc9a2b2def80caa24cbea3629015ff50ffe255a7b607fb457a5f1735229b4b"
+    },
+    {
+      "task_id": "l5-no-axiom-bool",
+      "level": 5,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "41438da9de408a902f9c0a2c8104ebaff5464e0b1776496345559017ca9554f4",
+      "rejected_expected": "rejected_axioms",
+      "rejected_verdict": "rejected_axioms",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "fac00e346380b4186defbe4d48cfcb7f0a2c081f03ef81f85225da1335d94a74"
+    },
+    {
+      "task_id": "l6-trans-refl",
+      "level": 6,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "8c913adb057364a84b748136dec20a1e940a4bdca69bae5f45b3c27738fa5d90",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "d1a6ae529df49dd66fd6ff9915065f35bc9ebc68b4b59b34b61be2afff23ebea"
+    },
+    {
+      "task_id": "l1-either-inl",
+      "level": 1,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "8b5667c57216714c2053113440954f3a6740ab765082e2aae47f3c2084726b1c",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "6424e9575f5a42c8eca61f22c000dfc9874ce0fe4a35e65e05acb58951bd5845"
+    },
+    {
+      "task_id": "l1-pair-refl",
+      "level": 1,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "62ad7da17ea4e2cea80ba9f4d6d1cd6858c5703c938bf3af71191cf5247017a4",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "c3139e6ab6046060a5806515e4603a7f05816269f274bfc8f965b2ba9d1f3a15"
+    },
+    {
+      "task_id": "l2-list-nil-length",
+      "level": 2,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "979183fe9ec99b9898dde9e9412926de6de89f32a878c7194e95d0a6ffaaa531",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "0710b411993397118898c68f69e27d63b0057fc4aa71ea98c2ba42b242b328ff"
+    },
+    {
+      "task_id": "l3-list-cons-length",
+      "level": 3,
+      "split": "train",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "03924da69a9e349a3e3f10291378db48ec64a3332a35003af6119665b63a2eb7",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "dafa12f1fddcf17a286d4f2a0100143e347761e7b0d0aa5e9ac5fcbcee90e009"
+    },
+    {
+      "task_id": "l1-heldout-bool-or",
+      "level": 1,
+      "split": "heldout",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "a8ba7ededad03129ceaa261232d3686e7e4aa72e6ba271abc21988cce2651897",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "fb2ec3f57178e3ba434e2fb0a956b1fcf1b5c1810d9f9ffc70c9bf310c240ecd"
+    },
+    {
+      "task_id": "l2-heldout-pair-one",
+      "level": 2,
+      "split": "heldout",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "102af985fc8a70da4b076a82581da6b1dc8548b09be8d298c65967766342c69d",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "324081953067edfcff10edc89d9437665559484a00e75e6bc9d6ed211ee1457c"
+    },
+    {
+      "task_id": "l2-heldout-maybe-just",
+      "level": 2,
+      "split": "heldout",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "f61057a8cba19cc7f02eed0e06601e1ea79ea0b18e63cef71f4d88fc701f2ba3",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "a898410d96bc24353653f3e076396961e074d3d2cd4fbd57ed5d151e0ddd46bc"
+    },
+    {
+      "task_id": "l4-heldout-import-three",
+      "level": 4,
+      "split": "heldout",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "67c3640ca47549f6fa5e1191992d8c1c417624c8c8998a516c0282a7aabb84b4",
+      "rejected_expected": "rejected",
+      "rejected_verdict": "rejected",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "beefbf5658c82a8481489d1220abf6f0028d6c76b511ed16206256e1bd088665"
+    },
+    {
+      "task_id": "l5-heldout-no-axiom-bool",
+      "level": 5,
+      "split": "heldout",
+      "reference_expected": "accepted",
+      "reference_verdict": "accepted",
+      "reference_ok": true,
+      "reference_receipt_sha256": "e963ace96e0c4826fe17c933cdbfd85153f772e31ece30f2d04885b02b575b67",
+      "rejected_expected": "rejected_axioms",
+      "rejected_verdict": "rejected_axioms",
+      "rejected_ok": true,
+      "rejected_receipt_sha256": "6277019876ec8a7db9310f95698eaf752fa35fce30a0fd0d63af1541ab1248cf"
     }
   ]
 }

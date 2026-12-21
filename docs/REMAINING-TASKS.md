@@ -12,7 +12,7 @@ Snapshot: 2026-12-21. Baseline already merged/pushed:
 
 Target: graded AnTT/Rattle proof exercises verified by the **real native oracle** (`antt-bridge`), with SFT/DPO harvesting, receipt digests, held-out benchmark separation, and license/provenance documentation.
 
-- [x] Graded `curriculum.json`: 6 levels, 40 tasks (30 train + 10 held-out) across easy/medium/hard/phd difficulty bands, references, rejected negatives, expected verdicts, libraries, provenance.
+- [x] Graded `curriculum.json`: 6 levels, 60 tasks (45 train + 15 held-out) across easy/medium/hard/phd difficulty bands, references, rejected negatives, expected verdicts, libraries, provenance.
 - [x] `scripts/curriculum.mjs`: `validate`, `list`, `grade`, `seed`, `harvest`, `benchmark`, `score`, `audit`, with native bridge discovery and fail-closed receipts.
 - [x] `mojave-rattle-curriculum-receipt-v1`, row and score/audit schemas; axiom-disallow and hole policies; bridge receipt cross-check; held-out scorer by level/difficulty and leak auditor.
 - [x] Held-out separation enforced in code (seed skips, harvest refuses, benchmark exports no solutions, audit catches leaks); proof receipt in `receipts/curriculum-validation.json`.
