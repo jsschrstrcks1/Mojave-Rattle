@@ -1,0 +1,24 @@
+[package]
+name = "argus-index-rs"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Zero-dependency pure std Rust semantic verification graph indexer, Merkle dependency hasher, and standalone sophos-proof-receipt/1 freshness & invalidation enforcer"
+
+[lib]
+name = "argus_index_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "argus-index-rs"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+overflow-checks = true
+
+[workspace]

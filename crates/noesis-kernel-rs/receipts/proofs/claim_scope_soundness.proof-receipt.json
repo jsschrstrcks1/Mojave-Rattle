@@ -1,0 +1,28 @@
+{
+  "schema": "sophos-proof-receipt/1",
+  "proof_id": "noesis-kernel-rs/claim_scope_soundness",
+  "engine": "lean4",
+  "epistemic_status": "PROVEN",
+  "verdict": "accepted",
+  "axioms": [],
+  "source_path": "/Users/kenbaker/Mojave-Rattle/crates/noesis-kernel-rs/proofs/claim_scope_soundness.lean",
+  "source_sha256": "5cfd70c890f2c6333baf271a838eb3ad91196724122f07f3619d8267027fd692",
+  "source_code": "/-\n  noesis-kernel-rs — Formal Proof 3: Claim-Scope Bounded Evidence Soundness (IUAT 2026-11-25 Rule 4)\n  Zero-axiom Lean 4.9.0-rc1 proof. Soli Deo Gloria.\n-/\n\nnamespace NoesisKernel.ClaimScope\n\ninductive Verdict where\n  | allow\n  | refuse\n\nstructure SentenceClaim where\n  hasUniversal : Bool\n  hasBound : Bool\n\ndef InList {α : Type} (x : α) : List α → Prop\n  | [] => False\n  | y :: ys => x = y ∨ InList x ys\n\ndef sentenceIsBounded (c : SentenceClaim) : Bool :=\n  if c.hasUniversal then c.hasBound else true\n\ndef allBounded : List SentenceClaim → Bool\n  | [] => true\n  | c :: cs => if sentenceIsBounded c then allBounded cs else false\n\ndef checkClaimScope (claims : List SentenceClaim) : Verdict :=\n  if allBounded claims then Verdict.allow else Verdict.refuse\n\ntheorem allBounded_true_iff :\n    ∀ claims : List SentenceClaim,\n      allBounded claims = true ↔\n        (∀ c, InList c claims → c.hasUniversal = true → c.hasBound = true)\n  | [] => ⟨fun _ _ hc _ => False.elim hc, fun _ => rfl⟩\n  | c :: cs => by\n    constructor\n    · intro h x hx hu\n      dsimp [allBounded] at h\n      cases hsb : sentenceIsBounded c with\n      | false =>\n        rw [hsb] at h\n        exact Bool.noConfusion h\n      | true =>\n        rw [hsb] at h\n        cases hx with\n        | inl hxc =>\n          rw [hxc] at hu ⊢\n          dsimp [sentenceIsBounded] at hsb\n          rw [hu] at hsb\n          exact hsb\n        | inr htail =>\n          exact (allBounded_true_iff cs).mp h x htail hu\n    · intro hall\n      dsimp [allBounded]\n      have hhead : sentenceIsBounded c = true := by\n        dsimp [sentenceIsBounded]\n        cases hu : c.hasUniversal with\n        | false => rfl\n        | true => exact hall c (Or.inl rfl) hu\n      rw [hhead]\n      exact (allBounded_true_iff cs).mpr (fun x hx hu => hall x (Or.inr hx) hu)\n\n/-- Theorem 3a: `ALLOW` holds if and only if every universal/absence/exclusive claim carries an explicit bound. -/\ntheorem claim_scope_allow_iff_all_bounded (claims : List SentenceClaim) :\n    checkClaimScope claims = Verdict.allow ↔\n      (∀ c, InList c claims → c.hasUniversal = true → c.hasBound = true) := by\n  constructor\n  · intro h\n    dsimp [checkClaimScope] at h\n    cases hab : allBounded claims with\n    | false =>\n      rw [hab] at h\n      cases h\n    | true =>\n      exact (allBounded_true_iff claims).mp hab\n  · intro hall\n    dsimp [checkClaimScope]\n    rw [(allBounded_true_iff claims).mpr hall]\n    rfl\n\n/-- Theorem 3b: Any unbounded universal/absence claim guarantees mechanical `REFUSE`. -/\ntheorem claim_scope_unbounded_refused (claims : List SentenceClaim)\n    (c : SentenceClaim) (hin : InList c claims)\n    (hu : c.hasUniversal = true) (hb : c.hasBound = false) :\n    checkClaimScope claims = Verdict.refuse := by\n  dsimp [checkClaimScope]\n  cases hab : allBounded claims with\n  | false => rfl\n  | true =>\n    have hcontra : c.hasBound = true := (allBounded_true_iff claims).mp hab c hin hu\n    rw [hb] at hcontra\n    exact Bool.noConfusion hcontra\n\nend NoesisKernel.ClaimScope\n\n#print axioms NoesisKernel.ClaimScope.claim_scope_allow_iff_all_bounded\n#print axioms NoesisKernel.ClaimScope.claim_scope_unbounded_refused\n",
+  "tcb_manifest": {
+    "checker": "Lean (version 4.9.0-rc1, arm64-apple-darwin23.5.0, commit be6c4894e0a6, Release)",
+    "lean_bin_path": "/Users/kenbaker/.elan/bin/lean",
+    "lean_bin_sha256": "e93763d08d9e401de7c11176e6c27714773cee19aca7e4e02bada771fbb98cbe",
+    "trust_boundary": "Zero-axiom Lean 4.9.0-rc1 kernel proof; pure-std #![forbid(unsafe_code)] Rust binary tested differentially via cargo test and node --test."
+  },
+  "metadata": {
+    "theorems": [
+      "NoesisKernel.ClaimScope.claim_scope_allow_iff_all_bounded",
+      "NoesisKernel.ClaimScope.claim_scope_unbounded_refused"
+    ],
+    "lean_stdout": "'NoesisKernel.ClaimScope.claim_scope_allow_iff_all_bounded' does not depend on any axioms\n'NoesisKernel.ClaimScope.claim_scope_unbounded_refused' does not depend on any axioms",
+    "rust_binary_path": "/Users/kenbaker/Mojave-Rattle/bin/noesis-kernel-rs",
+    "rust_binary_sha256": "013594314a515f2c36d74402ec1bb9d4023ee53bedf07967c2855075cb04723b"
+  },
+  "issued_at_utc": "2026-12-21T15:53:42Z",
+  "receipt_sha256": "a6727282bd9ebd7155f3d688cf972a1c3ee5e9d3f1b0fd956023d8629f9a6c46"
+}

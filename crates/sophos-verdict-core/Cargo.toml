@@ -1,0 +1,21 @@
+[package]
+name = "sophos-verdict-core"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Mojave-Rattle P1+P5 formally proven Sophos governance core: Verdict Algebra, Tack-Room Circuit Breaker, Mailbox Generation Fence, and Tekton Custody Quorum"
+
+[dependencies]
+antt-bridge = { path = "../antt-bridge" }
+mojave-ir = { path = "../mojave-ir" }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.dev]
+opt-level = 1
+debug = 0
+
+[profile.release]
+overflow-checks = true
+
+[workspace]

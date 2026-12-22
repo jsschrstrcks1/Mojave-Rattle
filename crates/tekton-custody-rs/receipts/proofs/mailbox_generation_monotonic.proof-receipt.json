@@ -1,0 +1,30 @@
+{
+  "schema": "sophos-proof-receipt/1",
+  "proof_id": "tekton-custody-rs/mailbox_generation_monotonic",
+  "engine": "lean4",
+  "epistemic_status": "PROVEN",
+  "verdict": "accepted",
+  "axioms": [],
+  "source_path": "/Users/kenbaker/Mojave-Rattle/crates/tekton-custody-rs/proofs/mailbox_generation_monotonic.lean",
+  "source_sha256": "a05c7251cfb089d6f33a6aac00030daee043cc852ed50057ba940c43d3e9a5cd",
+  "source_code": "/-\n  tekton-custody-rs — Formal Proof 2: Mailbox Monotonic Generation Fencing\n  Zero-axiom Lean 4.9.0-rc1 proof. Soli Deo Gloria.\n-/\n\nnamespace TektonCustody.MailboxFence\n\ninductive Verdict where\n  | allow\n  | fenced\n\ndef natEq : Nat → Nat → Bool\n  | 0, 0 => true\n  | Nat.succ a, Nat.succ b => natEq a b\n  | _, _ => false\n\ntheorem natEq_true_eq : ∀ {a b : Nat}, natEq a b = true → a = b\n  | 0, 0, _ => rfl\n  | Nat.succ _, Nat.succ _, h => congrArg Nat.succ (natEq_true_eq h)\n\ndef natLt : Nat → Nat → Bool\n  | 0, Nat.succ _ => true\n  | Nat.succ a, Nat.succ b => natLt a b\n  | _, 0 => false\n\ntheorem natLt_succ_self : ∀ n : Nat, natLt n (Nat.succ n) = true\n  | 0 => rfl\n  | Nat.succ k => natLt_succ_self k\n\ndef checkMailboxFence (currentGen reqGen consumerId expectedConsumer : Nat) : Verdict :=\n  if natLt reqGen currentGen then\n    Verdict.fenced\n  else if natEq reqGen currentGen then\n    if natEq consumerId expectedConsumer then Verdict.allow else Verdict.fenced\n  else\n    Verdict.fenced\n\n/-- Theorem 2a: Monotonic Generation Fencing Soundness.\n    `ALLOW` implies `reqGen = currentGen`, `consumerId = expectedConsumer`,\n    and `reqGen` is strictly not stale (`natLt reqGen currentGen = false`). -/\ntheorem mailbox_generation_monotonic (currentGen reqGen cid expected : Nat)\n    (h : checkMailboxFence currentGen reqGen cid expected = Verdict.allow) :\n    reqGen = currentGen ∧ cid = expected ∧ natLt reqGen currentGen = false := by\n  dsimp [checkMailboxFence] at h\n  cases hLt : natLt reqGen currentGen with\n  | true =>\n    rw [hLt] at h\n    cases h\n  | false =>\n    rw [hLt] at h\n    cases hEq : natEq reqGen currentGen with\n    | false =>\n      rw [hEq] at h\n      cases h\n    | true =>\n      rw [hEq] at h\n      cases hCid : natEq cid expected with\n      | false =>\n        rw [hCid] at h\n        cases h\n      | true =>\n        exact ⟨natEq_true_eq hEq, natEq_true_eq hCid, rfl⟩\n\n/-- Theorem 2b: Any stale generation (`reqGen < currentGen`) is ALWAYS fenced. -/\ntheorem stale_generation_always_fenced (currentGen reqGen cid expected : Nat)\n    (hStale : natLt reqGen currentGen = true) :\n    checkMailboxFence currentGen reqGen cid expected = Verdict.fenced := by\n  dsimp [checkMailboxFence]\n  rw [hStale]\n  rfl\n\n/-- Theorem 2c: Any mismatched consumer (`cid ≠ expected`) is ALWAYS fenced. -/\ntheorem mismatched_consumer_always_fenced (currentGen reqGen cid expected : Nat)\n    (hMismatch : natEq cid expected = false) :\n    checkMailboxFence currentGen reqGen cid expected = Verdict.fenced := by\n  dsimp [checkMailboxFence]\n  cases natLt reqGen currentGen with\n  | true => rfl\n  | false =>\n    cases natEq reqGen currentGen with\n    | false => rfl\n    | true =>\n      rw [hMismatch]\n      rfl\n\n/-- Theorem 2d: Advancing the mailbox generation monotonically fences the previous generation. -/\ntheorem generation_advance_fences_prior (currentGen cid expected : Nat) :\n    checkMailboxFence (Nat.succ currentGen) currentGen cid expected = Verdict.fenced := by\n  exact stale_generation_always_fenced (Nat.succ currentGen) currentGen cid expected (natLt_succ_self currentGen)\n\nend TektonCustody.MailboxFence\n\n#print axioms TektonCustody.MailboxFence.mailbox_generation_monotonic\n#print axioms TektonCustody.MailboxFence.stale_generation_always_fenced\n#print axioms TektonCustody.MailboxFence.mismatched_consumer_always_fenced\n#print axioms TektonCustody.MailboxFence.generation_advance_fences_prior\n",
+  "tcb_manifest": {
+    "checker": "Lean (version 4.9.0-rc1, arm64-apple-darwin23.5.0, commit be6c4894e0a6, Release)",
+    "lean_bin_path": "/Users/kenbaker/.elan/bin/lean",
+    "lean_bin_sha256": "e93763d08d9e401de7c11176e6c27714773cee19aca7e4e02bada771fbb98cbe",
+    "trust_boundary": "Zero-axiom Lean 4.9.0-rc1 kernel proof; pure-std #![forbid(unsafe_code)] Rust binary tested differentially via cargo test and node --test."
+  },
+  "metadata": {
+    "theorems": [
+      "TektonCustody.MailboxFence.mailbox_generation_monotonic",
+      "TektonCustody.MailboxFence.stale_generation_always_fenced",
+      "TektonCustody.MailboxFence.mismatched_consumer_always_fenced",
+      "TektonCustody.MailboxFence.generation_advance_fences_prior"
+    ],
+    "lean_stdout": "'TektonCustody.MailboxFence.mailbox_generation_monotonic' does not depend on any axioms\n'TektonCustody.MailboxFence.stale_generation_always_fenced' does not depend on any axioms\n'TektonCustody.MailboxFence.mismatched_consumer_always_fenced' does not depend on any axioms\n'TektonCustody.MailboxFence.generation_advance_fences_prior' does not depend on any axioms",
+    "rust_binary_path": "/Users/kenbaker/Mojave-Rattle/bin/tekton-custody-rs",
+    "rust_binary_sha256": "020fe382fea605e8b801f79351d891c076580079476d08150b4c71a3b34498b0"
+  },
+  "issued_at_utc": "2026-12-21T16:20:33Z",
+  "receipt_sha256": "48c721c348e83b68fa8648e33424e20e8b3a8b29371826a11efe460940f75f83"
+}

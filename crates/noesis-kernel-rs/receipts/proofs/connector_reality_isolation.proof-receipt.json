@@ -1,0 +1,29 @@
+{
+  "schema": "sophos-proof-receipt/1",
+  "proof_id": "noesis-kernel-rs/connector_reality_isolation",
+  "engine": "lean4",
+  "epistemic_status": "PROVEN",
+  "verdict": "accepted",
+  "axioms": [],
+  "source_path": "/Users/kenbaker/Mojave-Rattle/crates/noesis-kernel-rs/proofs/connector_reality_isolation.lean",
+  "source_sha256": "bad07dc87b0af61bd5c68c046eabecc40caf400d072f7bc90b3b86ff8334c851",
+  "source_code": "/-\n  noesis-kernel-rs — Formal Proof 4: Connector Reality Isolation (IUAT 2026-11-25 Rule 1)\n  Zero-axiom Lean 4.9.0-rc1 proof. Soli Deo Gloria.\n-/\n\nnamespace NoesisKernel.ConnectorReality\n\ninductive ResourceKind where\n  | synthetic\n  | test\n  | sandbox\n  | real\n\ninductive BoundTarget where\n  | realAccount\n  | sandboxFixture\n  | none\n\ninductive Verdict where\n  | allow\n  | refuse\n\ndef isNonReal : ResourceKind → Bool\n  | ResourceKind.synthetic => true\n  | ResourceKind.test => true\n  | ResourceKind.sandbox => true\n  | ResourceKind.real => false\n\ndef checkConnectorReality (kind : ResourceKind) (target : BoundTarget) : Verdict :=\n  match target with\n  | BoundTarget.none => Verdict.refuse\n  | BoundTarget.realAccount =>\n    if isNonReal kind then Verdict.refuse else Verdict.allow\n  | BoundTarget.sandboxFixture =>\n    if isNonReal kind then Verdict.allow else Verdict.refuse\n\n/-- Theorem 4a: A synthetic, test, or sandbox resource MUST NEVER touch `realAccount`. -/\ntheorem connector_synthetic_never_real (kind : ResourceKind) (h : isNonReal kind = true) :\n    checkConnectorReality kind BoundTarget.realAccount = Verdict.refuse := by\n  dsimp [checkConnectorReality]\n  rw [h]\n  rfl\n\n/-- Theorem 4b: An unbound resource (`BoundTarget.none`) is ALWAYS refused regardless of kind. -/\ntheorem connector_unbound_always_refused (kind : ResourceKind) :\n    checkConnectorReality kind BoundTarget.none = Verdict.refuse := rfl\n\n/-- Theorem 4c: Any `ALLOW` verdict preserves strict isolation:\n    non-real resources bind only to `sandboxFixture`, real resources bind only to `realAccount`,\n    and the target is never `none`. -/\ntheorem connector_allow_preserves_isolation (kind : ResourceKind) (target : BoundTarget)\n    (h : checkConnectorReality kind target = Verdict.allow) :\n    (isNonReal kind = true → target = BoundTarget.sandboxFixture) ∧\n    (kind = ResourceKind.real → target = BoundTarget.realAccount) ∧\n    (target ≠ BoundTarget.none) := by\n  cases kind <;> cases target <;> cases h\n  · exact ⟨fun _ => rfl, fun hk => ResourceKind.noConfusion hk, fun hn => BoundTarget.noConfusion hn⟩\n  · exact ⟨fun _ => rfl, fun hk => ResourceKind.noConfusion hk, fun hn => BoundTarget.noConfusion hn⟩\n  · exact ⟨fun _ => rfl, fun hk => ResourceKind.noConfusion hk, fun hn => BoundTarget.noConfusion hn⟩\n  · exact ⟨fun hnr => Bool.noConfusion hnr, fun _ => rfl, fun hn => BoundTarget.noConfusion hn⟩\n\nend NoesisKernel.ConnectorReality\n\n#print axioms NoesisKernel.ConnectorReality.connector_synthetic_never_real\n#print axioms NoesisKernel.ConnectorReality.connector_unbound_always_refused\n#print axioms NoesisKernel.ConnectorReality.connector_allow_preserves_isolation\n",
+  "tcb_manifest": {
+    "checker": "Lean (version 4.9.0-rc1, arm64-apple-darwin23.5.0, commit be6c4894e0a6, Release)",
+    "lean_bin_path": "/Users/kenbaker/.elan/bin/lean",
+    "lean_bin_sha256": "e93763d08d9e401de7c11176e6c27714773cee19aca7e4e02bada771fbb98cbe",
+    "trust_boundary": "Zero-axiom Lean 4.9.0-rc1 kernel proof; pure-std #![forbid(unsafe_code)] Rust binary tested differentially via cargo test and node --test."
+  },
+  "metadata": {
+    "theorems": [
+      "NoesisKernel.ConnectorReality.connector_synthetic_never_real",
+      "NoesisKernel.ConnectorReality.connector_unbound_always_refused",
+      "NoesisKernel.ConnectorReality.connector_allow_preserves_isolation"
+    ],
+    "lean_stdout": "'NoesisKernel.ConnectorReality.connector_synthetic_never_real' does not depend on any axioms\n'NoesisKernel.ConnectorReality.connector_unbound_always_refused' does not depend on any axioms\n'NoesisKernel.ConnectorReality.connector_allow_preserves_isolation' does not depend on any axioms",
+    "rust_binary_path": "/Users/kenbaker/Mojave-Rattle/bin/noesis-kernel-rs",
+    "rust_binary_sha256": "013594314a515f2c36d74402ec1bb9d4023ee53bedf07967c2855075cb04723b"
+  },
+  "issued_at_utc": "2026-12-21T15:53:42Z",
+  "receipt_sha256": "110c2c77fbf140ef86e2c92b5a26bbe98a543353cce80d434b111dba59bea065"
+}

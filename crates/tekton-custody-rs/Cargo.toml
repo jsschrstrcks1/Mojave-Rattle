@@ -1,0 +1,24 @@
+[package]
+name = "tekton-custody-rs"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Zero-dependency pure-std Rust CLI enforcing Tekton single-custody leases, mailbox generation fencing, and atomic hash-chained receipt ledgers"
+
+[lib]
+name = "tekton_custody_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tekton-custody-rs"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+overflow-checks = true
+
+[workspace]

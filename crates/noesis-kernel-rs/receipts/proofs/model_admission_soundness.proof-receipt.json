@@ -1,0 +1,29 @@
+{
+  "schema": "sophos-proof-receipt/1",
+  "proof_id": "noesis-kernel-rs/model_admission_soundness",
+  "engine": "lean4",
+  "epistemic_status": "PROVEN",
+  "verdict": "accepted",
+  "axioms": [],
+  "source_path": "/Users/kenbaker/Mojave-Rattle/crates/noesis-kernel-rs/proofs/model_admission_soundness.lean",
+  "source_sha256": "faa6e1566cdee28caf460a8753b3d334aa5e143263bb7a5b11131fff119b4b50",
+  "source_code": "/-\n  noesis-kernel-rs — Formal Proof 1: Model Admission Soundness (IUAT 2026-11-25 Rule 3)\n  Zero-axiom Lean 4.9.0-rc1 proof. Soli Deo Gloria.\n-/\n\nnamespace NoesisKernel.ModelAdmission\n\ninductive ActorKind where\n  | topLevel\n  | subagent\n\ninductive Verdict where\n  | allow\n  | mustReadmit\n  | stopAndAsk\n\ndef natEq : Nat → Nat → Bool\n  | 0, 0 => true\n  | Nat.succ a, Nat.succ b => natEq a b\n  | _, _ => false\n\ntheorem natEq_refl : ∀ n : Nat, natEq n n = true\n  | 0 => rfl\n  | Nat.succ k => natEq_refl k\n\ntheorem natEq_true_eq : ∀ {a b : Nat}, natEq a b = true → a = b\n  | 0, 0, _ => rfl\n  | Nat.succ _, Nat.succ _, h => congrArg Nat.succ (natEq_true_eq h)\n\ntheorem natEq_false_ne : ∀ (a b : Nat), a ≠ b → natEq a b = false\n  | 0, 0, h => False.elim (h rfl)\n  | 0, Nat.succ _, _ => rfl\n  | Nat.succ _, 0, _ => rfl\n  | Nat.succ a, Nat.succ b, h =>\n    natEq_false_ne a b (fun hab => h (congrArg Nat.succ hab))\n\n/-- Kernel decision for model admission (empty/missing modeled as `none`). -/\ndef checkModelAdmission (admitted harness : Option Nat) (actor : ActorKind) : Verdict :=\n  match admitted, harness with\n  | some a, some h =>\n    if natEq a h then\n      Verdict.allow\n    else\n      match actor with\n      | ActorKind.topLevel => Verdict.mustReadmit\n      | ActorKind.subagent => Verdict.stopAndAsk\n  | _, _ =>\n    match actor with\n    | ActorKind.topLevel => Verdict.mustReadmit\n    | ActorKind.subagent => Verdict.stopAndAsk\n\n/-- Theorem 1a: `ALLOW` holds if and only if both models are present and equal. -/\ntheorem model_admission_allow_iff (admitted harness : Option Nat) (actor : ActorKind) :\n    checkModelAdmission admitted harness actor = Verdict.allow ↔\n      ∃ m : Nat, admitted = some m ∧ harness = some m := by\n  constructor\n  · intro h\n    cases admitted with\n    | none =>\n      cases actor <;> cases h\n    | some a =>\n      cases harness with\n      | none =>\n        cases actor <;> cases h\n      | some b =>\n        dsimp [checkModelAdmission] at h\n        cases hEq : natEq a b with\n        | true =>\n          exact ⟨a, rfl, congrArg some (natEq_true_eq hEq).symm⟩\n        | false =>\n          rw [hEq] at h\n          cases actor <;> cases h\n  · intro h\n    match h with\n    | ⟨m, ha, hb⟩ =>\n      rw [ha, hb]\n      dsimp [checkModelAdmission]\n      rw [natEq_refl m]\n      rfl\n\n/-- Theorem 1b: Mismatch on a top-level actor forces `MUST_READMIT`. -/\ntheorem model_admission_top_level_mismatch (a h : Nat) (hne : a ≠ h) :\n    checkModelAdmission (some a) (some h) ActorKind.topLevel = Verdict.mustReadmit := by\n  dsimp [checkModelAdmission]\n  rw [natEq_false_ne a h hne]\n  rfl\n\n/-- Theorem 1c: Mismatch on a subagent actor forces `STOP_AND_ASK`. -/\ntheorem model_admission_subagent_mismatch (a h : Nat) (hne : a ≠ h) :\n    checkModelAdmission (some a) (some h) ActorKind.subagent = Verdict.stopAndAsk := by\n  dsimp [checkModelAdmission]\n  rw [natEq_false_ne a h hne]\n  rfl\n\nend NoesisKernel.ModelAdmission\n\n#print axioms NoesisKernel.ModelAdmission.model_admission_allow_iff\n#print axioms NoesisKernel.ModelAdmission.model_admission_top_level_mismatch\n#print axioms NoesisKernel.ModelAdmission.model_admission_subagent_mismatch\n",
+  "tcb_manifest": {
+    "checker": "Lean (version 4.9.0-rc1, arm64-apple-darwin23.5.0, commit be6c4894e0a6, Release)",
+    "lean_bin_path": "/Users/kenbaker/.elan/bin/lean",
+    "lean_bin_sha256": "e93763d08d9e401de7c11176e6c27714773cee19aca7e4e02bada771fbb98cbe",
+    "trust_boundary": "Zero-axiom Lean 4.9.0-rc1 kernel proof; pure-std #![forbid(unsafe_code)] Rust binary tested differentially via cargo test and node --test."
+  },
+  "metadata": {
+    "theorems": [
+      "NoesisKernel.ModelAdmission.model_admission_allow_iff",
+      "NoesisKernel.ModelAdmission.model_admission_top_level_mismatch",
+      "NoesisKernel.ModelAdmission.model_admission_subagent_mismatch"
+    ],
+    "lean_stdout": "'NoesisKernel.ModelAdmission.model_admission_allow_iff' does not depend on any axioms\n'NoesisKernel.ModelAdmission.model_admission_top_level_mismatch' does not depend on any axioms\n'NoesisKernel.ModelAdmission.model_admission_subagent_mismatch' does not depend on any axioms",
+    "rust_binary_path": "/Users/kenbaker/Mojave-Rattle/bin/noesis-kernel-rs",
+    "rust_binary_sha256": "013594314a515f2c36d74402ec1bb9d4023ee53bedf07967c2855075cb04723b"
+  },
+  "issued_at_utc": "2026-12-21T15:53:41Z",
+  "receipt_sha256": "e3081a44ff51f86e9fcdd3bf6cbcd4d11ec0fa05848114d0bd5dabccf9f2f8b6"
+}

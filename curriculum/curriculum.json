@@ -1189,6 +1189,745 @@
         "reference_verdict": "accepted",
         "rejected_verdict": "rejected_axioms"
       }
+    },
+    {
+      "id": "l1-nat-one-refl",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "One equals itself",
+      "skills": [
+        "ℕ",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ (`zero`, `suc`) and prove `one_refl : Prim.Id ℕ (suc zero) (suc zero)` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev one_refl : Prim.Id ℕ (suc zero) (suc zero)\none_refl = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev one_refl : Prim.Id ℕ (suc zero) zero\none_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-nat-three-refl",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Three equals itself",
+      "skills": [
+        "ℕ",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ (`zero`, `suc`) and prove `three_refl : Prim.Id ℕ (suc (suc (suc zero))) (suc (suc (suc zero)))` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev three_refl : Prim.Id ℕ (suc (suc (suc zero))) (suc (suc (suc zero)))\nthree_refl = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev three_refl : Prim.Id ℕ (suc (suc (suc zero))) zero\nthree_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-bool-true-refl",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "True equals itself",
+      "skills": [
+        "Bool",
+        "Prim.refl"
+      ],
+      "prompt": "Declare `data Bool` (`true`, `false`) and prove `true_refl : Prim.Id Bool true true` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev true_refl : Prim.Id Bool true true\ntrue_refl = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev true_refl : Prim.Id Bool true false\ntrue_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-mark-refl",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Constructor reflexivity on Mark",
+      "skills": [
+        "data type",
+        "Prim.refl"
+      ],
+      "prompt": "Declare `data Mark : Type 0` with constructors `mark` and `star`, then prove `mark_refl : Prim.Id Mark mark mark` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Mark : Type 0 where\n  mark : Mark\n  star : Mark\n\nabbrev mark_refl : Prim.Id Mark mark mark\nmark_refl = Prim.refl\n",
+      "rejected": "data Mark : Type 0 where\n  mark : Mark\n  star : Mark\n\nabbrev mark_refl : Prim.Id Mark mark star\nmark_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-box-bool",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Box/unbox on Bool",
+      "skills": [
+        "Box",
+        "parameterized data",
+        "Prim.refl"
+      ],
+      "prompt": "Declare `Box (A : Type 0)` with `box : A → Box A`, `unbox : (A : Type 0) → Box A → A`, and `Bool` (`true`, `false`); prove `unbox_true : Prim.Id Bool (unbox Bool (box true)) true` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\ndata Box (A : Type 0) : Type 0 where\n  box : A → Box A\n\nabbrev unbox : (A : Type 0) → Box A → A\nunbox A (box x) = x\n\nabbrev unbox_true : Prim.Id Bool (unbox Bool (box true)) true\nunbox_true = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\ndata Box (A : Type 0) : Type 0 where\n  box : A → Box A\n\nabbrev unbox : (A : Type 0) → Box A → A\nunbox A (box x) = x\n\nabbrev unbox_true : Prim.Id Bool (unbox Bool (box true)) false\nunbox_true = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-pair-bool",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "First projection of a Bool pair",
+      "skills": [
+        "Pair",
+        "pattern matching"
+      ],
+      "prompt": "Declare `Pair (A B : Type 0)` with `pair`, `Bool` (`true`, `false`), and `first : (A B : Type 0) → Pair A B → A`; prove `first_true : Prim.Id Bool (first Bool Bool (pair true false)) true` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\ndata Pair (A B : Type 0) : Type 0 where\n  pair : A → B → Pair A B\n\nabbrev first : (A B : Type 0) → Pair A B → A\nfirst A B (pair a b) = a\n\nabbrev first_true : Prim.Id Bool (first Bool Bool (pair true false)) true\nfirst_true = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\ndata Pair (A B : Type 0) : Type 0 where\n  pair : A → B → Pair A B\n\nabbrev first : (A B : Type 0) → Pair A B → A\nfirst A B (pair a b) = a\n\nabbrev first_true : Prim.Id Bool (first Bool Bool (pair true false)) false\nfirst_true = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-list-pair-refl",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Constructor equality on a List",
+      "skills": [
+        "List",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and parameterized List (`nil`, `cons`); prove `list_refl : Prim.Id (List ℕ) (cons zero nil) (cons zero nil)` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev list_refl : Prim.Id (List ℕ) (cons zero nil) (cons zero nil)\nlist_refl = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev list_refl : Prim.Id (List ℕ) (cons zero nil) (cons (suc zero) nil)\nlist_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-either-inr",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Constructor equality on Either inr",
+      "skills": [
+        "Either",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and `Either (A B : Type 0)` (`inl`, `inr`); prove `inr_refl : Prim.Id (Either ℕ ℕ) (inr (suc zero)) (inr (suc zero))` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\n\nabbrev inr_refl : Prim.Id (Either ℕ ℕ) (inr (suc zero)) (inr (suc zero))\ninr_refl = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\n\nabbrev inr_refl : Prim.Id (Either ℕ ℕ) (inr (suc zero)) (inl (suc zero))\ninr_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-maybe-nothing",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Nothing equals itself",
+      "skills": [
+        "Maybe",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and `Maybe (A : Type 0)` (`nothing`, `just`); prove `nothing_refl : Prim.Id (Maybe ℕ) nothing nothing` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Maybe (A : Type 0) : Type 0 where\n  nothing : Maybe A\n  just : A → Maybe A\n\nabbrev nothing_refl : Prim.Id (Maybe ℕ) nothing nothing\nnothing_refl = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Maybe (A : Type 0) : Type 0 where\n  nothing : Maybe A\n  just : A → Maybe A\n\nabbrev nothing_refl : Prim.Id (Maybe ℕ) nothing (just zero)\nnothing_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-record-rect",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Rectangle height projection",
+      "skills": [
+        "record type",
+        "projection"
+      ],
+      "prompt": "Declare ℕ and `record Rect : Type 0` with fields `w` and `h`; define `r = record { w = suc zero; h = zero }`; prove `r_h : Prim.Id ℕ r.h zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Rect : Type 0 where\n  w : ℕ\n  h : ℕ\n\nabbrev r : Rect\nr = record { w = suc zero; h = zero }\n\nabbrev r_h : Prim.Id ℕ r.h zero\nr_h = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Rect : Type 0 where\n  w : ℕ\n  h : ℕ\n\nabbrev r : Rect\nr = record { w = suc zero; h = zero }\n\nabbrev r_h : Prim.Id ℕ r.h (suc zero)\nr_h = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-bool-and-true",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "train",
+      "title": "Conjunction on true, true",
+      "skills": [
+        "Bool",
+        "elim",
+        "Prim.refl"
+      ],
+      "prompt": "Declare Bool and define `and_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]`; prove `and_true : Prim.Id Bool (and_bool true true) true` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_true : Prim.Id Bool (and_bool true true) true\nand_true = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_true : Prim.Id Bool (and_bool true true) false\nand_true = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-tree-size",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Tree size at a leaf",
+      "skills": [
+        "Tree data",
+        "pattern clauses"
+      ],
+      "prompt": "Declare ℕ and `Tree (A : Type 0)` with `leaf : A → Tree A` and `node : Tree A → Tree A → Tree A`; define `size : (A : Type 0) → Tree A → ℕ` with `size A (leaf x) = suc zero` and `size A (node l r) = suc zero`; prove `size_leaf : Prim.Id ℕ (size ℕ (leaf zero)) (suc zero)` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Tree (A : Type 0) : Type 0 where\n  leaf : A → Tree A\n  node : Tree A → Tree A → Tree A\n\nabbrev size : (A : Type 0) → Tree A → ℕ\nsize A (leaf x) = suc zero\nsize A (node l r) = suc zero\n\nabbrev size_leaf : Prim.Id ℕ (size ℕ (leaf zero)) (suc zero)\nsize_leaf = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Tree (A : Type 0) : Type 0 where\n  leaf : A → Tree A\n  node : Tree A → Tree A → Tree A\n\nabbrev size : (A : Type 0) → Tree A → ℕ\nsize A (leaf x) = suc zero\nsize A (node l r) = suc zero\n\nabbrev size_leaf : Prim.Id ℕ (size ℕ (leaf zero)) zero\nsize_leaf = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-list-append-nil-left",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Left identity of list append",
+      "skills": [
+        "List",
+        "abstract append",
+        "unfolding"
+      ],
+      "prompt": "Declare ℕ, parameterized List, the self-contained path library, and abstract `append : (A : Type 0) → List A → List A → List A` by clauses; prove `append_nil_left : (A : Type 0) (ys : List A) → append A nil ys ≡ ys` with `unfolding append` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev append_nil_left : (A : Type 0) (ys : List A) → append A nil ys ≡ ys\nunfolding append\nappend_nil_left A ys = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev append_nil_left : (A : Type 0) (ys : List A) → append A nil ys ≡ ys\nunfolding append\nappend_nil_left A ys = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-either-map-id",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Either map with identities",
+      "skills": [
+        "Either",
+        "unfolding",
+        "elim"
+      ],
+      "prompt": "Declare Either (`inl`, `inr`), the self-contained path library, and abstract `map_either : (A B C D : Type 0) → (A → C) → (B → D) → Either A B → Either C D`; prove `map_either_id : (A B : Type 0) (e : Either A B) → map_either A B A B (λ x. x) (λ y. y) e ≡ e` with `unfolding map_either` and `elim [ inl x ↦ refl | inr y ↦ refl ]`. Do not use axioms.",
+      "reference": "data Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_either : (A B C D : Type 0) → (A → C) → (B → D) → Either A B → Either C D\nmap_either A B C D f g (inl x) = inl (f x)\nmap_either A B C D f g (inr y) = inr (g y)\n\nabbrev map_either_id : (A B : Type 0) (e : Either A B) → map_either A B A B (λ x. x) (λ y. y) e ≡ e\nunfolding map_either\nmap_either_id A B = elim [ inl x ↦ refl | inr y ↦ refl ]\n",
+      "rejected": "data Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_either : (A B C D : Type 0) → (A → C) → (B → D) → Either A B → Either C D\nmap_either A B C D f g (inl x) = inl (f x)\nmap_either A B C D f g (inr y) = inr (g y)\n\nabbrev map_either_id : (A B : Type 0) (e : Either A B) → map_either A B A B (λ x. x) (λ y. y) e ≡ e\nunfolding map_either\nmap_either_id A B = elim [ inl x ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-bool-and-id",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "and_bool true b reduces to b",
+      "skills": [
+        "Bool",
+        "unfolding",
+        "path equality"
+      ],
+      "prompt": "Declare Bool, `and_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]`, and the self-contained path library. Prove `and_id : (b : Bool) → and_bool true b ≡ b` with `unfolding and_bool` and `refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_id : (b : Bool) → and_bool true b ≡ b\nunfolding and_bool\nand_id b = refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_id : (b : Bool) → and_bool true b ≡ b\nunfolding and_bool\nand_id b = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-bool-or-id",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "or_bool false b reduces to b",
+      "skills": [
+        "Bool",
+        "unfolding",
+        "path equality"
+      ],
+      "prompt": "Declare Bool, `or_bool = elim [ true ↦ λ _. true | false ↦ λ b. b ]`, and the self-contained path library. Prove `or_id : (b : Bool) → or_bool false b ≡ b` with `unfolding or_bool` and `refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev or_bool : Bool → Bool → Bool\nor_bool = elim [ true ↦ λ _. true | false ↦ λ b. b ]\n\nabbrev or_id : (b : Bool) → or_bool false b ≡ b\nunfolding or_bool\nor_id b = refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev or_bool : Bool → Bool → Bool\nor_bool = elim [ true ↦ λ _. true | false ↦ λ b. b ]\n\nabbrev or_id : (b : Bool) → or_bool false b ≡ b\nunfolding or_bool\nor_id b = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-maybe-map-nothing",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Maybe map sends nothing to nothing",
+      "skills": [
+        "Maybe",
+        "unfolding",
+        "path equality"
+      ],
+      "prompt": "Declare Maybe (`nothing`, `just`), the self-contained path library, and abstract `map_maybe : (A B : Type 0) → (A → B) → Maybe A → Maybe B`; prove `map_maybe_nothing : (A B : Type 0) (f : A → B) → map_maybe A B f nothing ≡ nothing` with `unfolding map_maybe` and `refl`. Do not use axioms.",
+      "reference": "data Maybe (A : Type 0) : Type 0 where\n  nothing : Maybe A\n  just : A → Maybe A\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_maybe : (A B : Type 0) → (A → B) → Maybe A → Maybe B\nmap_maybe A B f nothing = nothing\nmap_maybe A B f (just x) = just (f x)\n\nabbrev map_maybe_nothing : (A B : Type 0) (f : A → B) → map_maybe A B f nothing ≡ nothing\nunfolding map_maybe\nmap_maybe_nothing A B f = refl\n",
+      "rejected": "data Maybe (A : Type 0) : Type 0 where\n  nothing : Maybe A\n  just : A → Maybe A\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_maybe : (A B : Type 0) → (A → B) → Maybe A → Maybe B\nmap_maybe A B f nothing = nothing\nmap_maybe A B f (just x) = just (f x)\n\nabbrev map_maybe_nothing : (A B : Type 0) (f : A → B) → map_maybe A B f nothing ≡ nothing\nunfolding map_maybe\nmap_maybe_nothing A B f = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-abstract-shut-suc",
+      "level": 3,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Unfold abstract shut at one",
+      "skills": [
+        "abstract definition",
+        "unfolding"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, declare an abstract `shut : ℕ → ℕ` with `shut n = n`, and prove `shut_one : shut (suc zero) ≡ suc zero` with `unfolding shut` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nshut : ℕ → ℕ\nshut n = n\n\nabbrev shut_one : shut (suc zero) ≡ suc zero\nunfolding shut\nshut_one = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nshut : ℕ → ℕ\nshut n = n\n\nabbrev shut_one : shut (suc zero) ≡ zero\nunfolding shut\nshut_one = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-list-append-cons",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Append unfolds on cons",
+      "skills": [
+        "List",
+        "abstract append",
+        "unfolding"
+      ],
+      "prompt": "Using ℕ, List, and the self-contained path library, declare abstract `append` by clauses; prove `append_cons : (A : Type 0) (x : A) (xs ys : List A) → append A (cons x xs) ys ≡ cons x (append A xs ys)` with `unfolding append` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev append_cons : (A : Type 0) (x : A) (xs ys : List A) → append A (cons x xs) ys ≡ cons x (append A xs ys)\nunfolding append\nappend_cons A x xs ys = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev append_cons : (A : Type 0) (x : A) (xs ys : List A) → append A (cons x xs) ys ≡ cons x (append A xs ys)\nunfolding append\nappend_cons A x xs ys = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-record-range",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Range max projection",
+      "skills": [
+        "record type",
+        "projection"
+      ],
+      "prompt": "Declare ℕ and `record Range : Type 0` with fields `lo` and `hi`; define `r = record { lo = zero; hi = suc zero }`; prove `r_hi : Prim.Id ℕ r.hi (suc zero)` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Range : Type 0 where\n  lo : ℕ\n  hi : ℕ\n\nabbrev r : Range\nr = record { lo = zero; hi = suc zero }\n\nabbrev r_hi : Prim.Id ℕ r.hi (suc zero)\nr_hi = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Range : Type 0 where\n  lo : ℕ\n  hi : ℕ\n\nabbrev r : Range\nr = record { lo = zero; hi = suc zero }\n\nabbrev r_hi : Prim.Id ℕ r.hi zero\nr_hi = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-abstract-id-bool",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "train",
+      "title": "Unfold an abstract Bool identity",
+      "skills": [
+        "abstract definition",
+        "unfolding"
+      ],
+      "prompt": "Declare Bool and the self-contained path library; declare an abstract `id_bool : Bool → Bool` with `id_bool b = b`; prove `id_bool_true : id_bool true ≡ true` with `unfolding id_bool` and `refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nid_bool : Bool → Bool\nid_bool b = b\n\nabbrev id_bool_true : id_bool true ≡ true\nunfolding id_bool\nid_bool_true = refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nid_bool : Bool → Bool\nid_bool b = b\n\nabbrev id_bool_true : id_bool true ≡ false\nunfolding id_bool\nid_bool_true = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-bool-or-comm",
+      "level": 3,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "Disjunction commutativity by nested elim",
+      "skills": [
+        "nested elim",
+        "unfolding",
+        "path equality"
+      ],
+      "prompt": "Using the self-contained path library, declare Bool and `or_bool = elim [ true ↦ λ _. true | false ↦ λ b. b ]`; prove `or_comm : (a b : Bool) → or_bool a b ≡ or_bool b a` with `unfolding or_bool` and nested `elim` covering all four cases by `refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev or_bool : Bool → Bool → Bool\nor_bool = elim [ true ↦ λ _. true | false ↦ λ b. b ]\n\nabbrev or_comm : (a b : Bool) → or_bool a b ≡ or_bool b a\nunfolding or_bool\nor_comm = elim [ true ↦ elim [ true ↦ refl | false ↦ refl ] | false ↦ elim [ true ↦ refl | false ↦ refl ] ]\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev or_bool : Bool → Bool → Bool\nor_bool = elim [ true ↦ λ _. true | false ↦ λ b. b ]\n\nabbrev or_comm : (a b : Bool) → or_bool a b ≡ or_bool b a\nunfolding or_bool\nor_comm = elim [ true ↦ elim [ true ↦ refl | false ↦ refl ] ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-nat-zero-mul",
+      "level": 3,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "Zero multiplied on the left is zero",
+      "skills": [
+        "abstract multiplication",
+        "unfolding",
+        "path equality"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, declare abstract `◌*◌` with `zero * n = zero` and `suc m * n = n + (m * n)` (declare fixity and abstract `◌+◌` too); prove `zero_mul : (n : ℕ) → zero * n ≡ zero` with `unfolding ◌*◌` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\ninfixl 7 ◌*◌\n◌*◌ : ℕ → ℕ → ℕ\nzero * n = zero\nsuc m * n = n + (m * n)\n\nabbrev zero_mul : (n : ℕ) → zero * n ≡ zero\nunfolding ◌*◌\nzero_mul n = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ninfixl 6 ◌+◌\n◌+◌ : ℕ → ℕ → ℕ\nzero + n = n\nsuc m + n = suc (m + n)\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\ninfixl 7 ◌*◌\n◌*◌ : ℕ → ℕ → ℕ\nzero * n = zero\nsuc m * n = n + (m * n)\n\nabbrev zero_mul : (n : ℕ) → zero * n ≡ suc zero\nunfolding ◌*◌\nzero_mul n = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-path-ap-id",
+      "level": 6,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "ap of identity on a reflexivity path",
+      "skills": [
+        "ap",
+        "path equality"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, prove `ap_id : (p : refl {A = ℕ} {x = zero} ≡ refl) → ap (λ (x : ℕ). x) (refl {A = ℕ} {x = zero}) ≡ refl` with `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev ap_id : (p : refl {A = ℕ} {x = zero} ≡ refl) → ap (λ (x : ℕ). x) (refl {A = ℕ} {x = zero}) ≡ refl\nap_id p = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev ap_id : (p : refl {A = ℕ} {x = zero} ≡ refl) → ap (λ (x : ℕ). x) (refl {A = ℕ} {x = zero}) ≡ refl\nap_id p = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-path-ap-refl",
+      "level": 6,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "ap on refl computes to refl",
+      "skills": [
+        "ap",
+        "refl"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, prove `ap_refl : ap (λ (x : ℕ). suc x) (refl {A = ℕ} {x = zero}) ≡ refl` with `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev ap_refl : ap (λ (x : ℕ). suc x) (refl {A = ℕ} {x = zero}) ≡ refl\nap_refl = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev ap_refl : ap (λ (x : ℕ). suc x) (refl {A = ℕ} {x = zero}) ≡ refl\nap_refl = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-bool-xor-self",
+      "level": 3,
+      "difficulty": "hard",
+      "split": "train",
+      "title": "XOR with itself is false",
+      "skills": [
+        "xor",
+        "elim",
+        "path equality"
+      ],
+      "prompt": "Declare Bool, the self-contained path library, `not = elim [ true ↦ false | false ↦ true ]`, and `xor = elim [ true ↦ λ b. not b | false ↦ λ b. b ]`; prove `xor_self : (b : Bool) → xor b b ≡ false` with `unfolding xor not` and `elim [ true ↦ refl | false ↦ refl ]`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev not : Bool → Bool\nnot = elim [ true ↦ false | false ↦ true ]\n\nabbrev xor : Bool → Bool → Bool\nxor = elim [ true ↦ λ b. not b | false ↦ λ b. b ]\n\nabbrev xor_self : (b : Bool) → xor b b ≡ false\nunfolding xor not\nxor_self = elim [ true ↦ refl | false ↦ refl ]\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev not : Bool → Bool\nnot = elim [ true ↦ false | false ↦ true ]\n\nabbrev xor : Bool → Bool → Bool\nxor = elim [ true ↦ λ b. not b | false ↦ λ b. b ]\n\nabbrev xor_self : (b : Bool) → xor b b ≡ true\nunfolding xor not\nxor_self = elim [ true ↦ refl | false ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-path-ap-comp",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "train",
+      "title": "ap respects composition of functions",
+      "skills": [
+        "ap",
+        "path algebra"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, prove `ap_comp : {x y : ℕ} (p : x ≡ y) → ap (λ (z : ℕ). suc (suc z)) p ≡ ap (λ (z : ℕ). suc z) (ap (λ (z : ℕ). suc z) p)` with `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev ap_comp : {x y : ℕ} (p : x ≡ y) → ap (λ (z : ℕ). suc (suc z)) p ≡ ap (λ (z : ℕ). suc z) (ap (λ (z : ℕ). suc z) p)\nap_comp p = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev ap_comp : {x y : ℕ} (p : x ≡ y) → ap (λ (z : ℕ). suc (suc z)) p ≡ ap (λ (z : ℕ). suc z) (ap (λ (z : ℕ). suc z) p)\nap_comp p = ?\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-list-map-comp",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "train",
+      "title": "List map composes functions",
+      "skills": [
+        "List induction",
+        "map",
+        "ap"
+      ],
+      "prompt": "Using ℕ, List, and the self-contained path library, define abstract `map` by clauses and prove `map_comp : (A B C : Type 0) (f : A → B) (g : B → C) (xs : List A) → map A C (λ x. g (f x)) xs ≡ map B C g (map A B f xs)` with `unfolding map` and `elim [ nil ↦ refl | cons x (xs → h) ↦ ap (cons (g (f x))) h ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nmap : (A B : Type 0) → (A → B) → List A → List B\nmap A B f nil = nil\nmap A B f (cons x xs) = cons (f x) (map A B f xs)\n\nabbrev map_comp : (A B C : Type 0) (f : A → B) (g : B → C) (xs : List A) → map A C (λ x. g (f x)) xs ≡ map B C g (map A B f xs)\nunfolding map\nmap_comp A B C f g = elim [ nil ↦ refl | cons x (xs → h) ↦ ap (cons (g (f x))) h ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nmap : (A B : Type 0) → (A → B) → List A → List B\nmap A B f nil = nil\nmap A B f (cons x xs) = cons (f x) (map A B f xs)\n\nabbrev map_comp : (A B C : Type 0) (f : A → B) (g : B → C) (xs : List A) → map A C (λ x. g (f x)) xs ≡ map B C g (map A B f xs)\nunfolding map\nmap_comp A B C f g = elim [ nil ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-list-map-append",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "train",
+      "title": "List map distributes over append",
+      "skills": [
+        "List induction",
+        "map",
+        "append",
+        "ap"
+      ],
+      "prompt": "Using ℕ, List, and the self-contained path library, define abstract `map` and `append` by clauses; prove `map_append : (A B : Type 0) (f : A → B) (xs ys : List A) → map A B f (append A xs ys) ≡ append B (map A B f xs) (map A B f ys)` with `unfolding map append` and `elim [ nil ↦ λ ys. refl | cons x (xs → h) ↦ λ ys. ap (cons (f x)) (h ys) ]`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nmap : (A B : Type 0) → (A → B) → List A → List B\nmap A B f nil = nil\nmap A B f (cons x xs) = cons (f x) (map A B f xs)\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev map_append : (A B : Type 0) (f : A → B) (xs ys : List A) → map A B f (append A xs ys) ≡ append B (map A B f xs) (map A B f ys)\nunfolding map append\nmap_append A B f = elim [ nil ↦ λ ys. refl | cons x (xs → h) ↦ λ ys. ap (cons (f x)) (h ys) ]\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nmap : (A B : Type 0) → (A → B) → List A → List B\nmap A B f nil = nil\nmap A B f (cons x xs) = cons (f x) (map A B f xs)\n\nappend : (A : Type 0) → List A → List A → List A\nappend A nil ys = ys\nappend A (cons x xs) ys = cons x (append A xs ys)\n\nabbrev map_append : (A B : Type 0) (f : A → B) (xs ys : List A) → map A B f (append A xs ys) ≡ append B (map A B f xs) (map A B f ys)\nunfolding map append\nmap_append A B f = elim [ nil ↦ λ ys. refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-maybe-map-comp",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "train",
+      "title": "Maybe map composes functions",
+      "skills": [
+        "Maybe",
+        "unfolding",
+        "elim"
+      ],
+      "prompt": "Using Maybe (`nothing`, `just`) and the self-contained path library, define abstract `map_maybe`; prove `map_maybe_comp : (A B C : Type 0) (f : A → B) (g : B → C) (m : Maybe A) → map_maybe B C g (map_maybe A B f m) ≡ map_maybe A C (λ x. g (f x)) m` with `unfolding map_maybe` and `elim [ nothing ↦ refl | just x ↦ refl ]`. Do not use axioms.",
+      "reference": "data Maybe (A : Type 0) : Type 0 where\n  nothing : Maybe A\n  just : A → Maybe A\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_maybe : (A B : Type 0) → (A → B) → Maybe A → Maybe B\nmap_maybe A B f nothing = nothing\nmap_maybe A B f (just x) = just (f x)\n\nabbrev map_maybe_comp : (A B C : Type 0) (f : A → B) (g : B → C) (m : Maybe A) → map_maybe B C g (map_maybe A B f m) ≡ map_maybe A C (λ x. g (f x)) m\nunfolding map_maybe\nmap_maybe_comp A B C f g = elim [ nothing ↦ refl | just x ↦ refl ]\n",
+      "rejected": "data Maybe (A : Type 0) : Type 0 where\n  nothing : Maybe A\n  just : A → Maybe A\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_maybe : (A B : Type 0) → (A → B) → Maybe A → Maybe B\nmap_maybe A B f nothing = nothing\nmap_maybe A B f (just x) = just (f x)\n\nabbrev map_maybe_comp : (A B C : Type 0) (f : A → B) (g : B → C) (m : Maybe A) → map_maybe B C g (map_maybe A B f m) ≡ map_maybe A C (λ x. g (f x)) m\nunfolding map_maybe\nmap_maybe_comp A B C f g = elim [ nothing ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-heldout-nat-four-refl",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "heldout",
+      "title": "Four equals itself",
+      "skills": [
+        "ℕ",
+        "Prim.refl"
+      ],
+      "prompt": "Declare ℕ and prove `four_refl : Prim.Id ℕ (suc (suc (suc (suc zero)))) (suc (suc (suc (suc zero))))` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev four_refl : Prim.Id ℕ (suc (suc (suc (suc zero)))) (suc (suc (suc (suc zero))))\nfour_refl = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nabbrev four_refl : Prim.Id ℕ (suc (suc (suc (suc zero)))) zero\nfour_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-heldout-box-bool-false",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "heldout",
+      "title": "Box/unbox on false",
+      "skills": [
+        "Box",
+        "Bool",
+        "Prim.refl"
+      ],
+      "prompt": "Declare Bool and `Box (A : Type 0)` with `box`/`unbox`; prove `unbox_false : Prim.Id Bool (unbox Bool (box false)) false` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\ndata Box (A : Type 0) : Type 0 where\n  box : A → Box A\n\nabbrev unbox : (A : Type 0) → Box A → A\nunbox A (box x) = x\n\nabbrev unbox_false : Prim.Id Bool (unbox Bool (box false)) false\nunbox_false = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\n\ndata Box (A : Type 0) : Type 0 where\n  box : A → Box A\n\nabbrev unbox : (A : Type 0) → Box A → A\nunbox A (box x) = x\n\nabbrev unbox_false : Prim.Id Bool (unbox Bool (box false)) true\nunbox_false = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-heldout-pair-bool-snd",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "heldout",
+      "title": "Second projection of a Bool pair",
+      "skills": [
+        "Pair",
+        "pattern matching"
+      ],
+      "prompt": "Declare Bool and `Pair (A B : Type 0)` with `pair`; define `second : (A B : Type 0) → Pair A B → B` and prove `second_false : Prim.Id Bool (second Bool Bool (pair true false)) false` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ndata Pair (A B : Type 0) : Type 0 where\n  pair : A → B → Pair A B\n\nabbrev second : (A B : Type 0) → Pair A B → B\nsecond A B (pair a b) = b\n\nabbrev second_false : Prim.Id Bool (second Bool Bool (pair true false)) false\nsecond_false = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ndata Pair (A B : Type 0) : Type 0 where\n  pair : A → B → Pair A B\n\nabbrev second : (A B : Type 0) → Pair A B → B\nsecond A B (pair a b) = b\n\nabbrev second_false : Prim.Id Bool (second Bool Bool (pair true false)) true\nsecond_false = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-heldout-list-nil-refl",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "heldout",
+      "title": "Nil constructor equality",
+      "skills": [
+        "List",
+        "Bool",
+        "Prim.refl"
+      ],
+      "prompt": "Declare Bool and parameterized List (`nil`, `cons`); prove `nil_refl : Prim.Id (List Bool) nil nil` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev nil_refl : Prim.Id (List Bool) nil nil\nnil_refl = Prim.refl\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ndata List (A : Type 0) : Type 0 where\n  nil : List A\n  cons : A → List A → List A\n\nabbrev nil_refl : Prim.Id (List Bool) nil (cons true nil)\nnil_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l1-heldout-flag-on",
+      "level": 1,
+      "difficulty": "easy",
+      "split": "heldout",
+      "title": "Flag constructor reflexivity",
+      "skills": [
+        "data type",
+        "Prim.refl"
+      ],
+      "prompt": "Declare `data Flag : Type 0` with constructors `on` and `off`; prove `on_refl : Prim.Id Flag on on` with `Prim.refl`. Do not use axioms.",
+      "reference": "data Flag : Type 0 where\n  on : Flag\n  off : Flag\n\nabbrev on_refl : Prim.Id Flag on on\non_refl = Prim.refl\n",
+      "rejected": "data Flag : Type 0 where\n  on : Flag\n  off : Flag\n\nabbrev on_refl : Prim.Id Flag on off\non_refl = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-heldout-tree-size-two",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "heldout",
+      "title": "Tree size at a node",
+      "skills": [
+        "Tree data",
+        "pattern clauses"
+      ],
+      "prompt": "Declare ℕ and `Tree (A : Type 0)` with `leaf`/`node`; define `size : (A : Type 0) → Tree A → ℕ` with `size A (leaf x) = suc zero` and `size A (node l r) = suc zero`; prove `size_node : Prim.Id ℕ (size ℕ (node (leaf zero) (leaf zero))) (suc zero)` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Tree (A : Type 0) : Type 0 where\n  leaf : A → Tree A\n  node : Tree A → Tree A → Tree A\n\nabbrev size : (A : Type 0) → Tree A → ℕ\nsize A (leaf x) = suc zero\nsize A (node l r) = suc zero\n\nabbrev size_node : Prim.Id ℕ (size ℕ (node (leaf zero) (leaf zero))) (suc zero)\nsize_node = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\ndata Tree (A : Type 0) : Type 0 where\n  leaf : A → Tree A\n  node : Tree A → Tree A → Tree A\n\nabbrev size : (A : Type 0) → Tree A → ℕ\nsize A (leaf x) = suc zero\nsize A (node l r) = suc zero\n\nabbrev size_node : Prim.Id ℕ (size ℕ (node (leaf zero) (leaf zero))) zero\nsize_node = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-heldout-record-range-min",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "heldout",
+      "title": "Range min projection",
+      "skills": [
+        "record type",
+        "projection"
+      ],
+      "prompt": "Declare ℕ and `record Range : Type 0` with fields `lo`, `hi`; define `r = record { lo = zero; hi = suc zero }`; prove `r_lo : Prim.Id ℕ r.lo zero` with `Prim.refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Range : Type 0 where\n  lo : ℕ\n  hi : ℕ\n\nabbrev r : Range\nr = record { lo = zero; hi = suc zero }\n\nabbrev r_lo : Prim.Id ℕ r.lo zero\nr_lo = Prim.refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\n\nrecord Range : Type 0 where\n  lo : ℕ\n  hi : ℕ\n\nabbrev r : Range\nr = record { lo = zero; hi = suc zero }\n\nabbrev r_lo : Prim.Id ℕ r.lo (suc zero)\nr_lo = Prim.refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l2-heldout-bool-and-right",
+      "level": 2,
+      "difficulty": "medium",
+      "split": "heldout",
+      "title": "and_bool b true reduces to b",
+      "skills": [
+        "Bool",
+        "unfolding",
+        "path equality"
+      ],
+      "prompt": "Declare Bool, `and_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]`, and the self-contained path library; prove `and_right : (b : Bool) → and_bool b true ≡ b` with a `refl` proof after appropriate unfolding (hint: split on b or use elim). Do not use axioms.",
+      "reference": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_right : (b : Bool) → and_bool b true ≡ b\nunfolding and_bool\nand_right = elim [ true ↦ refl | false ↦ refl ]\n",
+      "rejected": "data Bool : Type 0 where\n  true : Bool\n  false : Bool\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nabbrev and_bool : Bool → Bool → Bool\nand_bool = elim [ true ↦ λ b. b | false ↦ λ _. false ]\n\nabbrev and_right : (b : Bool) → and_bool b true ≡ b\nunfolding and_bool\nand_right = elim [ true ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l3-heldout-abstract-shut-two",
+      "level": 3,
+      "difficulty": "medium",
+      "split": "heldout",
+      "title": "Unfold abstract shut at two",
+      "skills": [
+        "abstract definition",
+        "unfolding"
+      ],
+      "prompt": "Using ℕ and the self-contained path library, declare abstract `shut : ℕ → ℕ` with `shut n = n`; prove `shut_two : shut (suc (suc zero)) ≡ suc (suc zero)` with `unfolding shut` and `refl`. Do not use axioms.",
+      "reference": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nshut : ℕ → ℕ\nshut n = n\n\nabbrev shut_two : shut (suc (suc zero)) ≡ suc (suc zero)\nunfolding shut\nshut_two = refl\n",
+      "rejected": "data ℕ : Type 0 where\n  zero : ℕ\n  suc : ℕ → ℕ\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nshut : ℕ → ℕ\nshut n = n\n\nabbrev shut_two : shut (suc (suc zero)) ≡ zero\nunfolding shut\nshut_two = refl\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
+    },
+    {
+      "id": "l6-heldout-either-map-comp",
+      "level": 6,
+      "difficulty": "phd",
+      "split": "heldout",
+      "title": "Either map composes functions",
+      "skills": [
+        "Either",
+        "unfolding",
+        "elim"
+      ],
+      "prompt": "Using Either (`inl`, `inr`) and the self-contained path library, define abstract `map_either`; prove `map_either_comp : (A B C D E F : Type 0) (f : A → C) (g : B → D) (h : C → E) (k : D → F) (e : Either A B) → map_either C D E F h k (map_either A B C D f g e) ≡ map_either A B E F (λ x. h (f x)) (λ y. k (g y)) e` with `unfolding map_either` and `elim [ inl x ↦ refl | inr y ↦ refl ]`. Do not use axioms.",
+      "reference": "data Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_either : (A B C D : Type 0) → (A → C) → (B → D) → Either A B → Either C D\nmap_either A B C D f g (inl x) = inl (f x)\nmap_either A B C D f g (inr y) = inr (g y)\n\nabbrev map_either_comp : (A B C D E F : Type 0) (f : A → C) (g : B → D) (h : C → E) (k : D → F) (e : Either A B) → map_either C D E F h k (map_either A B C D f g e) ≡ map_either A B E F (λ x. h (f x)) (λ y. k (g y)) e\nunfolding map_either\nmap_either_comp A B C D E F f g h k = elim [ inl x ↦ refl | inr y ↦ refl ]\n",
+      "rejected": "data Either (A B : Type 0) : Type 0 where\n  inl : A → Either A B\n  inr : B → Either A B\ninfix 4 ◌≡◌\nabbrev ◌≡◌ {ℓ} : {A : Type ℓ} → A → A → Type ℓ\n◌≡◌ {A = A} x y = (i : 𝕀) → A [ i = 0 ↦ x | i = 1 ↦ y ]\n\nabbrev refl {ℓ} : {A : Type ℓ} {x : A} → x ≡ x\nrefl {x = x} = λ _. x\n\nabbrev ap {ℓ ℓ'} : {A : Type ℓ} {B : Type ℓ'} (f : A → B) {x y : A} → x ≡ y → f x ≡ f y\nap f p = λ i. f (p i)\n\ninfixr 30 ◌∙◌\nabbrev ◌∙◌ {ℓ} : {A : Type ℓ} {a b c : A} → a ≡ b → b ≡ c → a ≡ c\n◌∙◌ {a = a} p q = λ i. hcom 0 1 (p i) [ i = 0 ↦ j. a | i = 1 ↦ j. q j ]\n\n\nmap_either : (A B C D : Type 0) → (A → C) → (B → D) → Either A B → Either C D\nmap_either A B C D f g (inl x) = inl (f x)\nmap_either A B C D f g (inr y) = inr (g y)\n\nabbrev map_either_comp : (A B C D E F : Type 0) (f : A → C) (g : B → D) (h : C → E) (k : D → F) (e : Either A B) → map_either C D E F h k (map_either A B C D f g e) ≡ map_either A B E F (λ x. h (f x)) (λ y. k (g y)) e\nunfolding map_either\nmap_either_comp A B C D E F f g h k = elim [ inl x ↦ refl ]\n",
+      "expected": {
+        "reference_verdict": "accepted",
+        "rejected_verdict": "rejected"
+      }
     }
   ]
 }

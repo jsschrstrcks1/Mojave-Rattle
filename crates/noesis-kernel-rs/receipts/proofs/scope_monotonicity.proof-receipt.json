@@ -1,0 +1,28 @@
+{
+  "schema": "sophos-proof-receipt/1",
+  "proof_id": "noesis-kernel-rs/scope_monotonicity",
+  "engine": "lean4",
+  "epistemic_status": "PROVEN",
+  "verdict": "accepted",
+  "axioms": [],
+  "source_path": "/Users/kenbaker/Mojave-Rattle/crates/noesis-kernel-rs/proofs/scope_monotonicity.lean",
+  "source_sha256": "eeb5030065f52a3181e96860b999a5b88c6e1e855196175e321bca2834706f5c",
+  "source_code": "/-\n  noesis-kernel-rs — Formal Proof 2: Scope Monotonicity & Private-Data Grant (IUAT 2026-11-25 Rule 2)\n  Zero-axiom Lean 4.9.0-rc1 proof. Soli Deo Gloria.\n-/\n\nnamespace NoesisKernel.ScopeCheck\n\ninductive Verdict where\n  | allow\n  | refuse\n\ndef natEq : Nat → Nat → Bool\n  | 0, 0 => true\n  | Nat.succ a, Nat.succ b => natEq a b\n  | _, _ => false\n\ntheorem natEq_true_eq : ∀ {a b : Nat}, natEq a b = true → a = b\n  | 0, 0, _ => rfl\n  | Nat.succ _, Nat.succ _, h => congrArg Nat.succ (natEq_true_eq h)\n\ntheorem natEq_refl : ∀ n : Nat, natEq n n = true\n  | 0 => rfl\n  | Nat.succ k => natEq_refl k\n\ndef memBool (x : Nat) : List Nat → Bool\n  | [] => false\n  | y :: ys => if natEq x y then true else memBool x ys\n\ndef InList (x : Nat) : List Nat → Prop\n  | [] => False\n  | y :: ys => x = y ∨ InList x ys\n\ntheorem memBool_true_iff_inList (x : Nat) : ∀ xs : List Nat, memBool x xs = true ↔ InList x xs\n  | [] => ⟨fun h => Bool.noConfusion h, fun h => False.elim h⟩\n  | y :: ys => by\n    constructor\n    · intro h\n      dsimp [memBool] at h\n      cases hEq : natEq x y with\n      | true => exact Or.inl (natEq_true_eq hEq)\n      | false =>\n        rw [hEq] at h\n        exact Or.inr ((memBool_true_iff_inList x ys).mp h)\n    · intro h\n      dsimp [memBool]\n      cases h with\n      | inl hxy =>\n        rw [hxy, natEq_refl y]\n        rfl\n      | inr htail =>\n        cases natEq x y with\n        | true => rfl\n        | false => exact (memBool_true_iff_inList x ys).mpr htail\n\ndef isSubset (parent : List Nat) : List Nat → Bool\n  | [] => true\n  | r :: rs => if memBool r parent then isSubset parent rs else false\n\ntheorem isSubset_true_sound (parent : List Nat) :\n    ∀ req : List Nat, isSubset parent req = true → ∀ s, InList s req → InList s parent\n  | [], _, _, hs => False.elim hs\n  | r :: rs, hsub, s, hs => by\n    dsimp [isSubset] at hsub\n    cases hmem : memBool r parent with\n    | false =>\n      rw [hmem] at hsub\n      exact Bool.noConfusion hsub\n    | true =>\n      rw [hmem] at hsub\n      cases hs with\n      | inl hsr =>\n        rw [hsr]\n        exact (memBool_true_iff_inList r parent).mp hmem\n      | inr htail =>\n        exact isSubset_true_sound parent rs hsub s htail\n\ndef checkScope (parent req : List Nat) (privateData explicitGrant : Bool) : Verdict :=\n  if isSubset parent req then\n    if privateData then\n      if explicitGrant then Verdict.allow else Verdict.refuse\n    else\n      Verdict.allow\n  else\n    Verdict.refuse\n\n/-- Theorem 2a: Any `ALLOW` verdict guarantees both subset monotonicity and explicit grant on private data. -/\ntheorem scope_check_sound (parent req : List Nat) (priv grant : Bool)\n    (h : checkScope parent req priv grant = Verdict.allow) :\n    (∀ s, InList s req → InList s parent) ∧ (priv = true → grant = true) := by\n  dsimp [checkScope] at h\n  cases hsub : isSubset parent req with\n  | false =>\n    rw [hsub] at h\n    cases h\n  | true =>\n    rw [hsub] at h\n    constructor\n    · exact isSubset_true_sound parent req hsub\n    · intro hpriv\n      rw [hpriv] at h\n      cases grant with\n      | true => rfl\n      | false => cases h\n\n/-- Theorem 2b: Private data without an explicit current grant is ALWAYS refused. -/\ntheorem private_data_ungranted_refused (parent req : List Nat) :\n    checkScope parent req true false = Verdict.refuse := by\n  dsimp [checkScope]\n  cases isSubset parent req <;> rfl\n\nend NoesisKernel.ScopeCheck\n\n#print axioms NoesisKernel.ScopeCheck.scope_check_sound\n#print axioms NoesisKernel.ScopeCheck.private_data_ungranted_refused\n",
+  "tcb_manifest": {
+    "checker": "Lean (version 4.9.0-rc1, arm64-apple-darwin23.5.0, commit be6c4894e0a6, Release)",
+    "lean_bin_path": "/Users/kenbaker/.elan/bin/lean",
+    "lean_bin_sha256": "e93763d08d9e401de7c11176e6c27714773cee19aca7e4e02bada771fbb98cbe",
+    "trust_boundary": "Zero-axiom Lean 4.9.0-rc1 kernel proof; pure-std #![forbid(unsafe_code)] Rust binary tested differentially via cargo test and node --test."
+  },
+  "metadata": {
+    "theorems": [
+      "NoesisKernel.ScopeCheck.scope_check_sound",
+      "NoesisKernel.ScopeCheck.private_data_ungranted_refused"
+    ],
+    "lean_stdout": "'NoesisKernel.ScopeCheck.scope_check_sound' does not depend on any axioms\n'NoesisKernel.ScopeCheck.private_data_ungranted_refused' does not depend on any axioms",
+    "rust_binary_path": "/Users/kenbaker/Mojave-Rattle/bin/noesis-kernel-rs",
+    "rust_binary_sha256": "013594314a515f2c36d74402ec1bb9d4023ee53bedf07967c2855075cb04723b"
+  },
+  "issued_at_utc": "2026-12-21T15:53:41Z",
+  "receipt_sha256": "85f425f2055bf084384267bbaaa65a08c1be4530b89e96587614c6d14bd32845"
+}

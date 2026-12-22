@@ -1,0 +1,26 @@
+{
+  "antt_accepted": true,
+  "antt_axioms": [],
+  "antt_report_sha256": "fff8cd96ea3e14df981656d439992fbcbca97439c3549755257109d2a50d61fd",
+  "antt_sha256": "0d310716cb8c84786171fd7d3cc2066fff3a6452dbbe4efdd956295e925a4e57",
+  "antt_verdict": "accepted",
+  "decision_verdict": "approve",
+  "differential_vectors_checked": 6,
+  "epistemic_status": "PROVEN",
+  "ir_sha256": "dfc0d59485ac5f4a4aaba11196190abff3db50bb108915ea83e9fc78b696b7c0",
+  "module": "SophosVerdictAlgebra",
+  "rust_sha256": "c30fcbce56305ec40559f868269ded139e280c065657ff921c389af356fd4215",
+  "rustc_compiled": true,
+  "rustc_tests_passed": true,
+  "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "schema": "mojave-ir-receipt-v1",
+  "theorem_count": 19,
+  "theorem_differential_tests_checked": 18,
+  "tool": "mojave-ir",
+  "tool_version": "0.1.0",
+  "translation_boundary": {
+    "antt_kernel_proves": "Formal equality theorems over lowered unary Peano IrNat, IrBool, nominal Enum, and nominal Record definitions checked in memory by AnTT with zero axioms.",
+    "rust_runtime_semantics": "Emitted Rust uses #![forbid(unsafe_code)], u64 with checked_add (panics on overflow past u64::MAX), saturating_sub (clamps at 0), and rustc -C overflow-checks=yes.",
+    "unverified_boundary": "The IR->AnTT and IR->Rust translators and the u64 upper bound (2^64 - 1 vs unbounded Peano IrNat) are outside the AnTT kernel; behavioral correspondence is corroborated by finite differential tests (eval_fn vs rustc --test), not mechanically proved."
+  }
+}

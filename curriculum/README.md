@@ -6,14 +6,14 @@ Graded exercises for the AnTT proof surface, graded by the **real native oracle*
 
 ## Contents
 
-- `curriculum.json` — 6 levels, 60 tasks (45 `train`, 15 `heldout`), with explicit difficulty bands (`easy` 22, `medium` 24, `hard` 10, `phd` 4); each task carries prompt, reference solution, rejected negative, expected verdicts, skills and provenance.
-- `../scripts/curriculum.mjs` — zero-dependency oracle runner/harvester/scorer/auditor.
-- `../docs/REMAINING-TASKS.md` — cross-repo outstanding work.
-- `../receipts/curriculum-validation.json` — validation result over all 60 tasks with per-answer receipt digests.
+- `curriculum.json` - 6 levels, 100 tasks (75 `train`, 25 `heldout`), with explicit difficulty bands (`easy` 38, `medium` 38, `hard` 15, `phd` 9); each task carries prompt, reference solution, rejected negative, expected verdicts, skills and provenance.
+- `../scripts/curriculum.mjs` - zero-dependency oracle runner/harvester/scorer/auditor.
+- `../docs/REMAINING-TASKS.md` - cross-repo outstanding work.
+- `../receipts/curriculum-validation.json` - validation result over all 100 tasks with per-answer receipt digests.
 
 ## Levels and difficulty
 
-Every task carries both a progression `level` and a difficulty band (`easy`, `medium`, `hard`, `phd`). Level counts: L1=12, L2=18, L3=12, L4=7, L5=5, L6=6.
+Every task carries both a progression `level` and a difficulty band (`easy`, `medium`, `hard`, `phd`). Level counts: L1=28, L2=30, L3=17, L4=7, L5=5, L6=13.
 
 | Level | Name | Skills |
 |---|---|---|
@@ -24,7 +24,7 @@ Every task carries both a progression `level` and a difficulty band (`easy`, `me
 | 5 | Repair and policy limits | hole repair, axiom-disallowing policy, finite case-exhaustion safety |
 | 6 | Path algebra and commutativity (PhD) | `sym`/`◌∙◌` by hcom, function extensionality, associativity/commutativity by induction |
 
-The 15 `heldout` tasks span levels 1–6 and all four difficulty bands. The held-out split is sealed from training exports: `seed` and `harvest` refuse it, `benchmark` emits only prompts, library context and expected verdicts, and `audit` checks for leaks.
+The 25 `heldout` tasks span levels 1-6 and all four difficulty bands. The held-out split is sealed from training exports: `seed` and `harvest` refuse it, `benchmark` emits only prompts, library context and expected verdicts, and `audit` checks for leaks.
 
 ## Oracle commands
 

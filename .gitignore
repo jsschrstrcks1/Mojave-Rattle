@@ -1,5 +1,10 @@
 .DS_Store
 vendor/antt/target/
+crates/*/target/
 curriculum/generated/
 
 /target/
+crates/*/target/
+
+# Local compiled binaries (rebuilt via rustc per crate)
+bin/

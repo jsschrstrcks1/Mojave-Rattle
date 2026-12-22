@@ -1,0 +1,24 @@
+[package]
+name = "synedrion-policy-rs"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Zero-dependency pure-std Rust capability policy evaluator, linear-time Aho-Corasick secret/PII redactor, and fail-closed exfiltration barrier for Synedrion"
+
+[lib]
+name = "synedrion_policy_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "synedrion-policy-rs"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+overflow-checks = true
+
+[workspace]

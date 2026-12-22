@@ -1,0 +1,20 @@
+[package]
+name = "mojave-ir"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Restricted total typed computational IR with AnTT formal proof lowering and safe Rust differential emission"
+
+[dependencies]
+antt-bridge = { path = "../antt-bridge" }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.dev]
+opt-level = 1
+debug = 0
+
+[profile.release]
+overflow-checks = true
+
+[workspace]

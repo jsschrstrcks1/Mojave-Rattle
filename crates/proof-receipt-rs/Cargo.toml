@@ -1,0 +1,24 @@
+[package]
+name = "proof-receipt-rs"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Zero-dependency pure-std Rust verifier for sophos-proof-receipt/1 files and apodeixis hash-chained ledgers"
+
+[lib]
+name = "proof_receipt_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "proof-receipt-rs"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+overflow-checks = true
+
+[workspace]
