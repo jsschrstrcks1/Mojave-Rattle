@@ -5,3 +5,6 @@ curriculum/generated/
 
 /target/
 crates/*/target/
+
+# Local compiled binaries (rebuilt via rustc per crate)
+bin/

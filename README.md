@@ -62,7 +62,7 @@ per folder).
   1 (rejected), 2 (usage/read error); a `.core.antt` FILE is checked as core text (`--module`,
   `--lib` and `--allow-holes` are surface-only and refused on core files); `--receipt` also writes
   a digest-bound `mojave-rattle-verification-receipt-v1` JSON (SHA-256 of the source and of the
-  canonical JSON report, verdict, declaration count, axioms) — see
+  canonical JSON report, verdict, declaration count, axioms); see
   `receipts/antt-bridge-receipt-sample.json`.
 - Workspace root `Cargo.toml` excludes `vendor/antt` (its own Cargo workspace) and enables
   `overflow-checks = true` in release.
@@ -104,6 +104,26 @@ node --test curriculum/tests/curriculum.test.mjs
 See `curriculum/README.md` for levels, row schemas (SFT/DPO), the sealed held-out split, and the
 receipt format. This curriculum covers AnTT proofs; Rattle's Rust compiler backend remains
 x86-64 Linux only.
+
+## Compiled Household Guard Binaries (`bin/`) and Live Wiring Map
+
+In addition to `antt-bridge`, `mojave-ir`, and `mojave-rust-contracts`, Mojave-Rattle compiles nine zero-crate / pure-std native Rust guard binaries under `bin/` (`#![forbid(unsafe_code)]`, fail-closed exit `3` on refusal, exit `0` on allow):
+
+| Binary (`bin/`) | Crate (`crates/`) | Domain | Live Wiring / Node Bridge |
+|---|---|---|---|
+| `bin/noesis-kernel-rs` | `crates/noesis-kernel-rs` | Noesis model-switch admission, scope monotonicity, private-data consent, claim-scope bounds, connector reality isolation | `Project-Sophos/admin/lib/noesis-rust-bridge.mjs` |
+| `bin/sophos-gate-rs` | `crates/sophos-gate-rs` | Event-chain & Tekton receipt DAG verification, canonical JSON hashing, linear-time Aho-Corasick leak scan | `Project-Sophos/admin/lib/rust-gate-bridge.mjs` |
+| `bin/proof-receipt-rs` | `crates/proof-receipt-rs` | Standalone `sophos-proof-receipt/1` digest verifier and Apodeixis ledger chain auditor | `Project-Sophos/admin/apodeixis/apodeixis.mjs` |
+| `bin/sophos-verdict-core` | `crates/sophos-verdict-core` | AnTT-proved (58 zero-axiom theorems) verdict algebra, Tack-Room breaker, mailbox fence, Tekton quorum | `Project-Sophos/sophos/src/kernel/rattle-verdict-bridge.mjs` |
+| `bin/tekton-custody-rs` | `crates/tekton-custody-rs` | Single-custody lease exclusivity, monotonic mailbox generation fencing, atomic lockfile-guarded receipt ledgers | `Project-Sophos/admin/lib/tekton-custody-bridge.mjs` |
+| `bin/synedrion-policy-rs` | `crates/synedrion-policy-rs` | Linear-time secret/PII redaction (`syn1.surrogate`), fail-closed capability policy, cell-boundary exfiltration barrier | `Project-Sophos/synedrion/src/synedrion-policy-bridge.mjs` |
+| `bin/atlas-fence-rs` | `crates/atlas-fence-rs` | UL-121 untrusted-content fence sanitizer, fail-closed SSRF validator, static HTML/headers CSP check | `Project-Sophos/atlas/server/lib/atlas-fence-bridge.mjs` |
+| `bin/fence-splitter-rs` | `crates/fence-splitter-rs` | Deterministic mixed-language (JS/TS, Markdown, HTML) fenced region decomposition | `ocs-work/dialekton-training/tools/household-verify/lib/fence-splitter-rs.mjs` |
+| `bin/argus-index-rs` | `crates/argus-index-rs` | Semantic verification graph indexing, `sophos-proof-receipt/1` coverage check, transitive proof invalidation | Standalone CLI (`argus-index-rs index \| check-proofs \| invalidate`) |
+
+**Dual-tier fallback guarantee:** Every Node bridge above uses its compiled Mojave-Rattle Rust binary as Tier 1 primary. When a binary cannot be read yet (`ENOENT`/`EACCES`/`EPERM`) and `SOPHOS_REQUIRE_RUST_GATES !== "1"`, the bridge automatically executes its pure-JS fallback guard (`fallback_used: true`, structured warning) while staying fail-closed on every violation. Setting `SOPHOS_REQUIRE_RUST_GATES=1` enforces strict native-only execution, and a refusal from any Rust binary (exit `3`) NEVER falls back to JS.
+
+For the full agent handbook covering all household guards, CLI commands, and admission rules, see `Project-Sophos/docs/GUARD-USAGE-GUIDE.md`.
 
 ## License
 

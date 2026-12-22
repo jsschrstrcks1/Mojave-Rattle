@@ -1,0 +1,152 @@
+{
+  "schema": "sophos-phase2-enforcement-receipt/1",
+  "verdict": "APPROVE",
+  "verified_at_utc": "2026-12-21T16:06:36Z",
+  "verifier": "phase2-enforce-verifier",
+  "constraints": {
+    "git_push": false,
+    "gpu_mlx_used": false,
+    "forbid_unsafe_code_all": true,
+    "compiler_warnings_total": 0
+  },
+  "deliverables": {
+    "wire_sophos_gate_hooks": {
+      "worker": "wire-sophos-gate-hooks",
+      "board_seq": 588,
+      "status": "PASS",
+      "binary": "/Users/kenbaker/Mojave-Rattle/bin/sophos-gate-rs",
+      "binary_sha256": "9368f5b8c47d4d7e88d09e2a8aff33b171bcfc9886c58acd1e217cee7e8c6d4b",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "rust_tests": "16/16 lib + 16/16 bin PASS",
+      "node_tests": "46/46 PASS",
+      "wired_callers": [
+        "/Users/kenbaker/Project-Sophos/.githooks/pre-commit",
+        "/Users/kenbaker/Project-Sophos/admin/lib/rust-gate-bridge.mjs",
+        "/Users/kenbaker/Project-Sophos/admin/hls-chain-ci-gate.mjs",
+        "/Users/kenbaker/Project-Sophos/admin/tekton-anchor-check.mjs"
+      ],
+      "negative_tests_verified": [
+        "direct broken event-chain stdin -> exit 3 (partial_chain_fields)",
+        "1-byte tamper on temp event chain & Tekton chain -> exit 3",
+        "secret/eval leak injection -> exit 3",
+        "SOPHOS_REQUIRE_RUST_GATES=1 missing binary -> fail-closed"
+      ]
+    },
+    "wire_verdict_apodeixis": {
+      "worker": "wire-verdict-apodeixis",
+      "board_seq": 595,
+      "status": "PASS",
+      "binaries": [
+        {
+          "path": "/Users/kenbaker/Mojave-Rattle/bin/proof-receipt-rs",
+          "sha256": "a321170ac220c9080cbba5e093dc559c24b8a09822c5988e6913899b89fe85ae",
+          "forbid_unsafe_code": true,
+          "external_crates": 0,
+          "compiler_warnings": 0,
+          "rust_tests": "4/4 PASS"
+        },
+        {
+          "path": "/Users/kenbaker/Mojave-Rattle/bin/sophos-verdict-core",
+          "sha256": "91320e7e1f50e7c8b0742a65932ccb81d09d0498b2423c1c4f710187169cb2c1",
+          "forbid_unsafe_code": true,
+          "compiler_warnings": 0,
+          "rust_tests": "PASS (AnTT models + differential Rust)"
+        }
+      ],
+      "node_tests": "49/49 PASS",
+      "wired_callers": [
+        "/Users/kenbaker/Project-Sophos/admin/apodeixis/apodeixis.mjs",
+        "/Users/kenbaker/Project-Sophos/sophos/src/kernel/rattle-verdict-bridge.mjs",
+        "/Users/kenbaker/Project-Sophos/sophos/src/core/verdict-algebra.mjs",
+        "/Users/kenbaker/Project-Sophos/sophos/src/tack-room/breaker.mjs"
+      ],
+      "negative_tests_verified": [
+        "corrupted receipt -> proof-receipt-rs exit 3 / proof_receipt_v1.py exit 1",
+        "tampered apodeixis ledger -> refuse",
+        "forged JS/Rust verdict divergence & invalid breaker transition -> RattleEnforcementError",
+        "mailbox-fence & tekton-quorum violations -> refuse"
+      ]
+    },
+    "wire_ichyrus_head": {
+      "worker": "wire-ichyrus-head",
+      "board_seq": 589,
+      "status": "PASS",
+      "binary": "/Users/kenbaker/Ichyrus/native/rust/certified-head-rs/bin/certified-head-rs",
+      "binary_sha256": "a0ce26be403baf412e806d33c06713e1aca4978c17e567fee6597648eab1a932",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "rust_tests": "8/8 PASS + --selftest PASS",
+      "node_tests": "74/74 PASS",
+      "wired_callers": [
+        "/Users/kenbaker/Ichyrus/src/inference/certified-head-bridge.mjs",
+        "/Users/kenbaker/Ichyrus/src/inference/certified-head.mjs",
+        "/Users/kenbaker/Ichyrus/src/inference/schema-mask.mjs"
+      ],
+      "negative_tests_verified": [
+        "all-masked dead end logits -> schema_mask_dead_end refusal",
+        "NaN/Inf/-0.0/subnormal adversarial logits -> 0 mismatches",
+        "malformed shapes & missing binary -> fail-closed (zero JS fallback)"
+      ]
+    },
+    "build_fence_splitter_rs": {
+      "worker": "build-fence-splitter-rs",
+      "board_seq": 593,
+      "status": "PASS",
+      "binary": "/Users/kenbaker/Mojave-Rattle/bin/fence-splitter-rs",
+      "binary_sha256": "0daa00751d36573b560e2273174991053c605e59dc39800de289422abf8b68cf",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "rust_tests": "5/5 PASS",
+      "node_tests": "58/58 PASS",
+      "wired_callers": [
+        "/Users/kenbaker/ocs-work/dialekton-training/tools/household-verify/lib/fence-splitter-rs.mjs",
+        "/Users/kenbaker/ocs-work/dialekton-training/tools/household-verify/lib/fence-splitter.mjs",
+        "/Users/kenbaker/ocs-work/dialekton-training/tools/household-verify/lib/decompose.mjs",
+        "/Users/kenbaker/ocs-work/dialekton-training/tools/household-verify/lib/boundary.mjs"
+      ],
+      "negative_tests_verified": [
+        "direct unclosed markdown fence -> MarkdownFenceSyntax error",
+        "close-delimiter breakout, unclosed HTML script, unterminated template -> fail-closed",
+        "missing binary -> FenceSplitterUnavailable (ERROR)"
+      ]
+    },
+    "build_argus_index_rs": {
+      "worker": "build-argus-index-rs",
+      "board_seq": 590,
+      "status": "PASS",
+      "binary": "/Users/kenbaker/Mojave-Rattle/bin/argus-index-rs",
+      "binary_sha256": "e9891a88eea71665f92c706d259d9933053c3d6a6766dea31a0d7d3537dbb159",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "rust_tests": "10/10 PASS",
+      "node_tests": "5/5 PASS",
+      "wired_callers": [
+        "/Users/kenbaker/Project-Sophos/admin/verify-graph.mjs"
+      ],
+      "negative_tests_verified": [
+        "1-byte source file mutation -> STALE exit 3",
+        "corrupted proof receipt -> TAMPERED exit 3",
+        "upstream dependency change -> transitive invalidation + STALE exit 3",
+        "missing binary -> fail-closed"
+      ]
+    }
+  },
+  "standalone_proof_receipt_parity": {
+    "roots_scanned": [
+      "/Users/kenbaker/Mojave-Rattle",
+      "/Users/kenbaker/Ichyrus",
+      "/Users/kenbaker/ocs-work"
+    ],
+    "total_receipts": 131,
+    "python_verifier_exit": 0,
+    "rust_verifier_exit": 0,
+    "parity_failures": 0,
+    "tamper_test_python_exit": 1,
+    "tamper_test_rust_exit": 3
+  }
+}

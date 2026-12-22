@@ -1,0 +1,29 @@
+{
+  "schema": "sophos-verify-graph-receipt/1",
+  "engine": "argus-index-rs",
+  "binary_path": "/Users/kenbaker/Mojave-Rattle/bin/argus-index-rs",
+  "binary_sha256": "e9891a88eea71665f92c706d259d9933053c3d6a6766dea31a0d7d3537dbb159",
+  "issued_at_utc": "2026-12-21T15:52:09Z",
+  "graph_path": "/Users/kenbaker/Mojave-Rattle/ARGUS_GRAPH_RECEIPT.json",
+  "graph_root": "/Users/kenbaker/Mojave-Rattle",
+  "node_count": 9800,
+  "edge_count": 4250,
+  "graph_merkle_sha256": "111dfe09f7f5eb0fce706cdfcdf9c1d5d359b3257591fb67b1f44ca3a653ee07",
+  "receipt_dirs": [
+    "/Users/kenbaker/Mojave-Rattle/crates/sophos-verdict-core/receipts/proofs",
+    "/Users/kenbaker/ocs-work/dialekton-training/wave9-packs/sophos-theorems/receipts/proofs",
+    "/Users/kenbaker/ocs-work/dialekton-training/wave9-packs/mojave-rust-proofs/receipts/proofs",
+    "/Users/kenbaker/ocs-work/dialekton-training/wave9-packs/long-horizon/receipts/proofs",
+    "/Users/kenbaker/ocs-work/dialekton-training/goedel-unique-strengths/receipts",
+    "/Users/kenbaker/ocs-work/dialekton-training/goedel-unique-strengths/siblings/receipts/proofs",
+    "/Users/kenbaker/Ichyrus/native/rust/certified-head-rs/receipts/proofs"
+  ],
+  "receipts_checked": 92,
+  "fresh": 92,
+  "stale": 0,
+  "tampered": 0,
+  "unproven": 0,
+  "verdict": "PASS",
+  "exit_code": 0,
+  "non_fresh_entries": []
+}

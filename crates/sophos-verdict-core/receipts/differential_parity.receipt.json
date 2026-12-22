@@ -1,0 +1,20 @@
+{
+  "schema": "sophos-verdict-core-differential-parity-v1",
+  "status": "PASS",
+  "decision_verdict": "approve",
+  "rust_binary": "/tmp/mojave-ir-target/debug/sophos-verdict-core",
+  "rust_binary_sha256": "4c391702e588a3f863a8dd71a71863c2e7d2cb89a5ed09ca84fa2ff0b4b27045",
+  "verdict_algebra": {
+    "cases_checked": 7004,
+    "mismatches": 0,
+    "node_ms": 7.26,
+    "rust_cli_ms": 54.81
+  },
+  "tack_room_breaker": {
+    "scenarios_checked": 75,
+    "turns_checked": 449,
+    "mismatches": 0,
+    "node_ms": 1.44,
+    "rust_cli_ms": 8.52
+  }
+}

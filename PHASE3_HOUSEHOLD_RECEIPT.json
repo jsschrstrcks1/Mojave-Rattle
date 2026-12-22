@@ -1,0 +1,179 @@
+{
+  "schema": "mojave-rattle-phase3-household-receipt/1",
+  "verdict": "APPROVE",
+  "verified_at_utc": "2026-12-21T16:43:30Z",
+  "verifier": "phase3-rest-verifier",
+  "policy": {
+    "git_push": false,
+    "gpu_mlx_touched": false,
+    "independent_replay": true
+  },
+  "crates": {
+    "ichyrus-plane-rs": {
+      "crate_dir": "/Users/kenbaker/Ichyrus/native/rust/ichyrus-plane-rs",
+      "binary_path": "/Users/kenbaker/Ichyrus/native/rust/ichyrus-plane-rs/bin/ichyrus-plane-rs",
+      "binary_sha256": "4c24e2a821ab48a1ea575a5eea077185e56459b5129d69ff76b152446dd2ecf0",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "compile_flags": "rustc --edition=2021 -C opt-level=2 -D warnings",
+      "rust_unit_tests": { "pass": 11, "fail": 0 },
+      "selftest": "PASS"
+    },
+    "tekton-custody-rs": {
+      "crate_dir": "/Users/kenbaker/Mojave-Rattle/crates/tekton-custody-rs",
+      "binary_path": "/Users/kenbaker/Mojave-Rattle/bin/tekton-custody-rs",
+      "binary_sha256": "020fe382fea605e8b801f79351d891c076580079476d08150b4c71a3b34498b0",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "compile_flags": "RUSTFLAGS='-D warnings' cargo test --offline",
+      "rust_unit_tests": { "pass": 22, "fail": 0 }
+    },
+    "synedrion-policy-rs": {
+      "crate_dir": "/Users/kenbaker/Mojave-Rattle/crates/synedrion-policy-rs",
+      "binary_path": "/Users/kenbaker/Mojave-Rattle/bin/synedrion-policy-rs",
+      "binary_sha256": "77c40dc7eae65ec3b0b311b06b0ae137c69188e53cb552f25c17401583ef6816",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "compile_flags": "RUSTFLAGS='-D warnings' cargo test --offline",
+      "rust_unit_tests": { "pass": 6, "fail": 0 }
+    },
+    "atlas-fence-rs": {
+      "crate_dir": "/Users/kenbaker/Mojave-Rattle/crates/atlas-fence-rs",
+      "binary_path": "/Users/kenbaker/Mojave-Rattle/bin/atlas-fence-rs",
+      "binary_sha256": "9dd20db89f3335cc89808d7bb5759103a50ecf83fcefed5fc1f069ca93fa7452",
+      "forbid_unsafe_code": true,
+      "external_crates": 0,
+      "compiler_warnings": 0,
+      "compile_flags": "RUSTFLAGS='-D warnings' cargo test --offline",
+      "rust_unit_tests": { "pass": 10, "fail": 0 }
+    }
+  },
+  "node_enforcement_and_neighbor_suites": {
+    "ichyrus": {
+      "files": [
+        "/Users/kenbaker/Ichyrus/test/ichyrus-plane-enforcement.test.mjs",
+        "/Users/kenbaker/Ichyrus/test/certified-head-enforcement.test.mjs",
+        "/Users/kenbaker/Ichyrus/test/schema-mask.test.mjs",
+        "/Users/kenbaker/Ichyrus/test/quant.test.mjs",
+        "/Users/kenbaker/Ichyrus/test/learned-router.test.mjs",
+        "/Users/kenbaker/Ichyrus/test/expert-exec-router.test.mjs"
+      ],
+      "pass": 52,
+      "fail": 0
+    },
+    "tekton_admin": {
+      "files": [
+        "/Users/kenbaker/Project-Sophos/admin/tests/tekton-custody-enforcement.test.mjs",
+        "/Users/kenbaker/Project-Sophos/admin/tests/rust-gate-enforcement.test.mjs",
+        "/Users/kenbaker/Project-Sophos/admin/tests/noesis-kernel-enforcement.test.mjs"
+      ],
+      "tekton_standalone": { "pass": 7, "fail": 0 },
+      "neighbors_pass": 13,
+      "fail": 0
+    },
+    "atlas": {
+      "files": [
+        "/Users/kenbaker/Project-Sophos/atlas/tests/atlas-fence-enforcement.test.mjs",
+        "/Users/kenbaker/Project-Sophos/atlas/tests/untrusted-content-fence.test.mjs",
+        "/Users/kenbaker/Project-Sophos/atlas/tests/untrusted-fence-adversarial.test.mjs",
+        "/Users/kenbaker/Project-Sophos/atlas/tests/trojan-source-charset.test.mjs",
+        "/Users/kenbaker/Project-Sophos/atlas/tests/crane-csp.test.mjs",
+        "/Users/kenbaker/Project-Sophos/atlas/tests/tv-ssrf.test.mjs"
+      ],
+      "pass": 52,
+      "fail": 0
+    },
+    "synedrion": {
+      "enforcement_suite": {
+        "file": "/Users/kenbaker/Project-Sophos/synedrion/tests/synedrion-policy-enforcement.test.mjs",
+        "pass": 5,
+        "fail": 0
+      },
+      "full_npm_test": {
+        "pass": 137,
+        "fail": 0,
+        "skipped_linux_or_live": 14
+      }
+    }
+  },
+  "negative_fail_closed_cli_checks": {
+    "pass": 9,
+    "total": 9,
+    "checks": [
+      { "name": "ichyrus_nan_router", "exit_code": 3, "code": "router_nonfinite_logit" },
+      { "name": "ichyrus_corrupt_ixp1", "exit_code": 3, "code": "ixp1_frame_corrupt" },
+      { "name": "ichyrus_grammar_dead_end", "exit_code": 3, "code": "grammar_invalid_document" },
+      { "name": "tekton_stale_mailbox_gen", "exit_code": 3, "code": "mailbox_generation_stale" },
+      { "name": "tekton_custody_conflict", "exit_code": 3, "code": "custody_conflict" },
+      { "name": "synedrion_exfil_unredacted_cred", "exit_code": 3, "verdict": "refuse" },
+      { "name": "synedrion_deny_overrides_allow", "exit_code": 3, "reason": "explicit_deny" },
+      { "name": "atlas_ssrf_ipv4_mapped_v6", "exit_code": 3, "code": "net_guard_forbidden_address" },
+      { "name": "atlas_ul121_breakout", "exit_code": 3, "breakout_detected": true }
+    ]
+  },
+  "lean4_independent_replay": {
+    "lean_binary": "/Users/kenbaker/.elan/bin/lean",
+    "lean_version": "4.9.0-rc1",
+    "sorry_count": 0,
+    "axiom_count": 0,
+    "files_verified": [
+      {
+        "path": "/Users/kenbaker/Mojave-Rattle/crates/tekton-custody-rs/proofs/single_custody_exclusivity.lean",
+        "theorems": [
+          "TektonCustody.SingleCustody.single_custody_exclusivity",
+          "TektonCustody.SingleCustody.expired_lease_never_authorizes",
+          "TektonCustody.SingleCustody.conflicting_active_patrons_refused"
+        ],
+        "axioms": 0
+      },
+      {
+        "path": "/Users/kenbaker/Mojave-Rattle/crates/tekton-custody-rs/proofs/mailbox_generation_monotonic.lean",
+        "theorems": [
+          "TektonCustody.MailboxFence.mailbox_generation_monotonic",
+          "TektonCustody.MailboxFence.stale_generation_always_fenced",
+          "TektonCustody.MailboxFence.mismatched_consumer_always_fenced",
+          "TektonCustody.MailboxFence.generation_advance_fences_prior"
+        ],
+        "axioms": 0
+      },
+      {
+        "path": "/Users/kenbaker/Mojave-Rattle/crates/tekton-custody-rs/proofs/receipt_chain_append_only.lean",
+        "theorems": [
+          "TektonCustody.ReceiptChain.receipt_chain_append_only",
+          "TektonCustody.ReceiptChain.broken_prev_link_refused",
+          "TektonCustody.ReceiptChain.tampered_entry_hash_refused"
+        ],
+        "axioms": 0
+      },
+      {
+        "path": "/Users/kenbaker/Mojave-Rattle/crates/synedrion-policy-rs/proofs/synedrion_policy_nonbypass.lean",
+        "theorems": [
+          "SynedrionPolicy.NonBypass.deny_overrides_allow",
+          "SynedrionPolicy.NonBypass.default_deny_soundness",
+          "SynedrionPolicy.NonBypass.empty_policy_default_deny",
+          "SynedrionPolicy.NonBypass.no_matching_allow_denies",
+          "SynedrionPolicy.NonBypass.prepend_rule_cannot_bypass_deny"
+        ],
+        "axioms": 0
+      }
+    ]
+  },
+  "household_proof_receipts_dual_parity": {
+    "scanned_roots": [
+      "/Users/kenbaker/Mojave-Rattle",
+      "/Users/kenbaker/Project-Sophos",
+      "/Users/kenbaker/Ichyrus",
+      "/Users/kenbaker/ocs-work/dialekton-training"
+    ],
+    "python_verifier": "/Users/kenbaker/ocs-work/dialekton-training/tools/proof_receipt_v1.py --verify",
+    "rust_verifier": "/Users/kenbaker/Mojave-Rattle/bin/proof-receipt-rs verify",
+    "total_receipts": 135,
+    "python_pass": 135,
+    "rust_pass": 135,
+    "failures": 0,
+    "parity": "100%"
+  }
+}
